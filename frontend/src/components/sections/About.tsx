@@ -12,7 +12,7 @@ const PROMISES = [
 ] as const
 const LEGAL: [string, PanelId][] = [['Privacy', 'privacy'], ['Terms', 'terms'], ['Medical disclaimer', 'medical']]
 
-export function About({ onOpen }: { onOpen: (p: PanelId) => void }) {
+export function About() {
   return (
     <section id="about" className="hero-wall py-16 lg:py-24">
       <div className="wrap">
@@ -32,8 +32,8 @@ export function About({ onOpen }: { onOpen: (p: PanelId) => void }) {
           <span className="block h-36 w-36 overflow-hidden rounded-full border-4 border-card bg-lavender shadow-lift">
             <Guide pose="listen" viewBox="92 24 200 200" overflow="hidden" className="h-full w-full" aria-hidden />
           </span>
-          <p className="mt-8 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-tight">Your reports have a story.<br /><em>Let’s understand it.</em></p>
-          <button type="button" onClick={() => onOpen('start')} className="group mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-plum px-8 text-sm font-semibold text-porcelain hover:bg-plum-soft">Get started <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></button>
+          <p className="mt-8 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-tight">Your health.<br /><em>Better understood.</em></p>
+          <a href="#/start" className="group mt-8 inline-flex min-h-13 items-center gap-3 rounded-full bg-plum px-8 text-sm font-semibold text-porcelain hover:bg-plum-soft">Get started <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></a>
         </div>
       </div>
     </section>
@@ -44,7 +44,7 @@ export function Footer({ onOpen }: { onOpen: (p: PanelId) => void }) {
   return (
     <footer className="on-dark bg-plum py-16 text-porcelain">
       <div className="wrap grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
-        <div><FullLogo className="h-36 w-auto" /></div>
+        <div><FullLogo className="h-36 w-auto" /><p className="mt-4 font-serif text-2xl italic">Your health. Better understood.</p></div>
         <nav aria-label="Sections">
           <ul className="text-sm">{LINKS.map((l) => <li key={l.href}><a href={l.href} className="inline-flex min-h-9 items-center underline-offset-4 hover:underline">{l.label}</a></li>)}</ul>
         </nav>

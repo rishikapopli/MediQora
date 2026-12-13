@@ -28,6 +28,21 @@ Earlier designs are kept in `../design/archive/`.
 
 Shared sample values are in `src/components/sections/sample.ts`.
 
+## Pages
+
+`#/login` and `#/start` (`src/components/auth/`) are screens only: mobile number
+and one-time code, no password. No code is sent, nothing is stored and no account
+is created. The backend must add real code delivery, rate limits and sessions.
+`#/app` (`src/components/app/`) is the dashboard: home, reports, trends,
+medicine research, glossary, questions and settings, all on made-up data in `data.ts`. State lives in memory
+only. It is open to anyone; the backend must require a real session, and must
+replace the hand-written explanations.
+
+Medicine entries (`medicineList.ts`, no doses, summarised from NHS pages) and glossary words
+(`terms.ts`) are hand-written and need review by a pharmacist or clinician.
+
+Next: the backend.
+
 ## Before this goes public
 
 - Terms and privacy text are short placeholders for a preview, not legal documents.

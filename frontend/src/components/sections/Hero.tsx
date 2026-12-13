@@ -3,9 +3,8 @@ import { ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { CHAPTERS } from '../hero/chapters'
 import { Scene } from '../hero/Scene'
-import type { PanelId } from './Panels'
 
-export function Hero({ onOpen }: { onOpen: (p: PanelId) => void }) {
+export function Hero() {
   const [on, setOn] = useState(0)
   const [touched, setTouched] = useState(false)
   const still = useReducedMotion()
@@ -28,15 +27,13 @@ export function Hero({ onOpen }: { onOpen: (p: PanelId) => void }) {
       {/* words */}
       <div className="wrap hero-words relative z-10 pt-8 lg:flex lg:h-full lg:items-center lg:pt-0">
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="lg:w-[29rem] xl:w-[35rem]">
-          <h1>
-            <span className="block text-[clamp(3.3rem,5.8vw,6.6rem)] lg:short:text-[clamp(3.2rem,5.2vw,4.8rem)] leading-[0.94] tracking-[-0.025em]">
-              Your reports have a <em className="text-emph">story.</em>
-            </span>
-            <span className="mt-3 block text-[clamp(1.9rem,2.9vw,3rem)] leading-tight italic">Let’s understand it.</span>
+          <h1 className="text-[clamp(3.6rem,6.6vw,7.4rem)] leading-[0.94] tracking-[-0.028em] lg:short:text-[clamp(3.4rem,5.8vw,5.4rem)]">
+            <span className="block">Your health.</span>
+            <em className="block text-emph">Better understood.</em>
           </h1>
           <p className="mt-5 max-w-md text-[1.05rem] leading-relaxed text-soft lg:short:mt-3 lg:short:text-[0.95rem]">Turn complex medical reports, lab results and clinical notes into clear explanations, meaningful insights and better questions for your next doctor visit.</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 lg:short:mt-5">
-            <button type="button" onClick={() => onOpen('start')} className="group inline-flex min-h-13 items-center gap-3 rounded-full bg-plum px-8 text-sm font-semibold text-porcelain hover:bg-plum-soft">Get started <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></button>
+            <a href="#/start" className="group inline-flex min-h-13 items-center gap-3 rounded-full bg-plum px-8 text-sm font-semibold text-porcelain hover:bg-plum-soft">Get started <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /></a>
             <a href="#how" className="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-plum/30 decoration-2 underline-offset-8 hover:decoration-plum">See how it works</a>
           </div>
           <dl className="mt-9 grid lg:max-xl:hidden max-w-lg grid-cols-3 border-t border-plum/25 pt-4 lg:short:mt-4 lg:short:pt-3">
