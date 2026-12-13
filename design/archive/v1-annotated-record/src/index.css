@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* The annotated record: warm paper, forest ink, one highlighter. */
+@theme {
+  --color-paper: #f3efe4;
+  --color-sheet: #fcfaf4;
+  --color-bone: #e8e2d2;
+  --color-rule: #d6cfbc;
+  --color-ink: #132e23;
+  --color-ink-soft: #46584e;
+  --color-moss: #5d6b60;
+  --color-sage: #a9bba0;
+  --color-mist: #dfe6d6;
+  --color-teal: #2a615d;
+  --color-mark: #d9e6a8;
+  --color-ochre: #875508;
+  --color-ochre-wash: #f4e4c2;
+
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --shadow-sheet: 0 1px 0 rgb(19 46 35 / 0.04), 0 24px 60px -32px rgb(19 46 35 / 0.35);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 380; letter-spacing: -0.02em; text-wrap: balance; }
+  h1, h2, h3 { font-optical-sizing: auto; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 4px; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-mark); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-moss); }
+  .marker { background: linear-gradient(transparent 58%, var(--color-mark) 58%, var(--color-mark) 92%, transparent 92%); box-decoration-break: clone; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .grain { background-image: radial-gradient(rgb(19 46 35 / 0.07) 0.7px, transparent 0.8px); background-size: 14px 14px; }
+}
+
+dialog { margin: auto; padding: 0; border: 0; background: transparent; max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
+dialog::backdrop { background: rgb(19 46 35 / 0.45); }

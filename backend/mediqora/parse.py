@@ -1,0 +1,158 @@
+"""Turn report text into result rows. Plain rules, no AI."""
+
+import re
+from dataclasses import dataclass, field
+from difflib import SequenceMatcher
+
+from .catalog import LIMITS, TESTS, UNITS
+
+NUMBER = r"\d+(?:,\d{2,3})*(?:\.\d+)?"
+RANGE = re.compile(
+    rf"(?:(?<![^\s(\[|:*])({NUMBER})\s*[-–—一]\s*({NUMBER}))|(?:([<>])\s*({NUMBER}))"
+)
+VALUE = re.compile(rf"(?<![\w.]){NUMBER}(?![\w.])")
+
+
+@dataclass
+class Row:
+    test: str
+    value: float
+    unit: str | None
+    low: float | None
+    high: float | None
+    review: list[str] = field(default_factory=list)  # why a person must check it
+
+
+def _number(text: str) -> float:
+    return float(text.replace(",", ""))
+
+
+def _squash(text: str) -> str:
+    return re.sub(r"[^a-z0-9%/]", "", text.lower())
+
+
+def _unit_key(text: str) -> str:
+    # OCR reads µ as u, p or y, and often confuses l/I/1.
+    key = _squash(text.replace("µ", "u").replace("μ", "u"))
+    return key.replace("1", "l").replace("i", "l")
+
+
+UNIT_KEYS = {_unit_key(u): u for u in UNITS if u != "%"}
+for _u in ("µIU/mL", "µg/dL"):
+    for _wrong in ("p", "y"):
+        UNIT_KEYS[_unit_key(_u.replace("µ", _wrong))] = _u
+
+ALIASES = sorted(
+    ((_squash(a), name, len(a)) for name, (aliases, _) in TESTS.items() for a in aliases),
+    key=lambda item: -len(item[0]),
+)
+
+
+def match_test(line: str) -> tuple[str, str] | None:
+    """Return (test name, rest of line) if the line starts with a known test."""
+    line = line.strip().lstrip("*•|. ")
+    best: tuple[float, int, str, int] | None = None
+    # Candidate split points: every place where a name could end.
+    ends = [m.start() for m in re.finditer(r"(?<=[^\s])(?=\s|:|\|)", line)] + [len(line)]
+    for end in ends:
+        head = _squash(line[:end])
+        if not head:
+            continue
+        for alias, name, _ in ALIASES:
+            if head == alias:
+                score = 1.0
+            elif len(alias) >= 8 and abs(len(head) - len(alias)) <= 2:
+                score = SequenceMatcher(None, head, alias).ratio()
+            else:
+                continue
+            if score >= 0.9 and (best is None or (score, len(alias)) > best[:2]):
+                best = (score, len(alias), name, end)
+    if best is None:
+        return None
+    return best[2], line[best[3]:]
+
+
+def parse_row(line: str) -> Row | None:
+    matched = match_test(line)
+    if matched is None:
+        return None
+    test, rest = matched
+    expected_unit = TESTS[test][1]
+
+    unit = None
+    for token in re.split(r"[\s|]+", rest):
+        if token.strip("()[]:") == "%":
+            unit = "%"
+        elif (key := _unit_key(token)) in UNIT_KEYS:
+            unit = UNIT_KEYS[key]
+        if unit:
+            rest = rest.replace(token, " ", 1)
+            break
+
+    low = high = None
+    if m := RANGE.search(rest):
+        if m[1]:
+            low, high = _number(m[1]), _number(m[2])
+        elif m[3] == "<":
+            high = _number(m[4])
+        else:
+            low = _number(m[4])
+        rest = rest[: m.start()] + " " + rest[m.end():]
+
+    values = VALUE.findall(rest)
+    if not values:
+        return None
+    row = Row(test, _number(values[0]), unit, low, high)
+
+    if len(values) > 1:
+        row.review.append("more than one number on the line")
+    if unit != expected_unit:
+        row.review.append("unit missing or unexpected")
+    if low is None and high is None:
+        row.review.append("no reference range found")
+    elif low is not None and high is not None and low >= high:
+        row.review.append("range looks wrong")
+    else:
+        # A dropped or added decimal point usually lands far outside the range.
+        if high is not None and row.value > high * 4:
+            row.review.append("far above the range")
+        if low and row.value < low / 4:
+            row.review.append("far below the range")
+
+    smallest, largest = LIMITS[test]
+    if any(n is not None and not smallest <= n <= largest for n in (row.value, low, high)):
+        row.review.append("number is not believable for this test")
+    return row
+
+
+def cross_check(main: list[Row], second: list[Row], strict: bool = False) -> list[Row]:
+    """Flag rows that an independent reader contradicts or cannot confirm.
+
+    The value must be read identically by both. For unit and range limits, strict
+    also flags a field the second reader failed to read; otherwise only a
+    different reading counts. Rows only the second reader found are kept, flagged.
+    """
+    other = {r.test: r for r in second}
+    for row in main:
+        match = other.pop(row.test, None)
+        if match is None or match.value != row.value:
+            row.review.append("second reader did not confirm the value")
+            continue
+        for name in ("unit", "low", "high"):
+            mine, theirs = getattr(row, name), getattr(match, name)
+            if mine != theirs and (strict or (mine is not None and theirs is not None)):
+                row.review.append(f"second reader disagrees on {name}")
+    for row in other.values():
+        row.review.append("found by the second reader only")
+    return main + list(other.values())
+
+
+def parse(text: str) -> list[Row]:
+    rows: dict[str, Row] = {}
+    for line in text.splitlines():
+        if row := parse_row(line):
+            if row.test in rows:
+                rows[row.test].review.append("test appears twice")
+            else:
+                rows[row.test] = row
+    return list(rows.values())

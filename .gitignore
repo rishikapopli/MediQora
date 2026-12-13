@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+backend/evals/data/
+# Never commit real medical reports.
+*.pdf
+*.jpg
+*.png
+
+# web and brand assets are source, not medical documents
+!frontend/public/**
+!design/brand/**
+frontend/node_modules/
+frontend/dist/
