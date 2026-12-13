@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/dm-sans/opsz.css";
+
+/* Plum carries the brand, porcelain gives air, lavender adds depth, coral is the warm voice. */
+@theme {
+  --color-plum: #30243b;
+  --color-plum-deep: #241a2d;
+  --color-plum-soft: #493859;
+  --color-lavender: #d8c9e5;
+  --color-lilac: #ebe3f1;
+  --color-coral: #f0a78f;
+  --color-coral-deep: #d9846c;
+  --color-blush: #fadbce;
+  --color-emph: #a14529; /* coral dark enough to read on light paper */
+  --color-porcelain: #f7f0e8;
+  --color-card: #fffaf5;
+  --color-oat: #f3e9d9;
+  --color-clay: #d9b8a6;
+  --color-moss: #c7cfb1;
+  --color-espresso: #49302d;
+  --color-rule: #e0d3c8;
+  --color-soft: #53465c;
+  --color-muted: #6f6175;
+  --color-accent: #6d4a8c;
+
+  --font-serif: "Instrument Serif", "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow-lift: 0 2px 2px rgb(36 26 45 / 0.05), 0 30px 60px -28px rgb(36 26 45 / 0.45);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { background: var(--color-porcelain); color: var(--color-plum); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-coral); }
+  :root { --petal-dark: #30243b; --petal-light: #6b4e72; }
+  .on-dark { --petal-dark: #8a6e9e; --petal-light: #d8c9e5; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-coral); color: var(--color-plum-deep); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.5vw, 3rem); }
+  .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted); }
+  .display { font-size: clamp(2.9rem, 7vw, 5.75rem); line-height: 0.98; letter-spacing: -0.015em; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  /* Paper tooth, drawn by the browser: no image download. */
+  .paper { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .19 0 0 0 0 .14 0 0 0 0 .23 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .drift { animation: drift 9s ease-in-out infinite alternate; }
+  .drift-slow { animation: drift 13s ease-in-out -4s infinite alternate; }
+}
+
+@keyframes drift { from { translate: 0 -6px; } to { translate: 0 7px; } }
+
+dialog { margin: auto; padding: 0; border: 0; background: transparent; max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
+dialog::backdrop { background: rgb(36 26 45 / 0.6); }

@@ -1,17 +1,15 @@
 import { MotionConfig } from 'framer-motion'
 import { useState } from 'react'
-import { Audiences } from './components/sections/Audiences'
-import { FinalCta } from './components/sections/FinalCta'
-import { Footer } from './components/sections/Footer'
+import { About, Footer } from './components/sections/About'
+import { Doctors } from './components/sections/Doctors'
+import { Explain } from './components/sections/Explain'
 import { Hero } from './components/sections/Hero'
+import { History } from './components/sections/History'
 import { How } from './components/sections/How'
 import { Nav } from './components/sections/Nav'
 import { Panels, type PanelId } from './components/sections/Panels'
-import { Showcase } from './components/sections/Showcase'
-import { Story } from './components/sections/Story'
-import { Strip } from './components/sections/Strip'
-import { Timeline } from './components/sections/Timeline'
-import { Trust } from './components/sections/Trust'
+import { Patients } from './components/sections/Patients'
+import { Privacy } from './components/sections/Privacy'
 
 export default function App() {
   const [panel, setPanel] = useState<PanelId | null>(null)
@@ -21,14 +19,13 @@ export default function App() {
       <Nav onOpen={setPanel} />
       <main id="main">
         <Hero onOpen={setPanel} />
-        <Strip />
-        <Story />
         <How />
-        <Showcase />
-        <Timeline />
-        <Audiences />
-        <Trust />
-        <FinalCta onOpen={setPanel} />
+        <Explain />
+        <History />
+        <Patients />
+        <Doctors />
+        <Privacy />
+        <About onOpen={setPanel} />
       </main>
       <Footer onOpen={setPanel} />
       <Panels open={panel} onClose={() => setPanel(null)} />

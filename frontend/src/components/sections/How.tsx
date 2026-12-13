@@ -1,139 +1,101 @@
-import { motion, useScroll, useSpring } from 'framer-motion'
-import { Check, Copy, FileImage, FileText, Upload } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { QUESTIONS, latest, position, result } from '../../data/sample'
-import { Button } from '../ui/Button'
-import { Reveal } from '../ui/Reveal'
+import { motion } from 'framer-motion'
+import type { ReactNode } from 'react'
+import { Guide } from '../character/Guide'
+import { ROWS } from './sample'
 
-const PHASES = ['Reading the page', 'Holding back personal details', 'Finding results and terms', 'Drafting plain explanations']
-const FOUND: [string, string][] = [['TSH', '6.8 µIU/mL'], ['HbA1c', '5.6 %'], ['LDL', '104 mg/dL'], ['Term', 'CLIA']]
-
-function UploadDemo() {
-  const [added, setAdded] = useState(false)
+/* 1. A page being photographed. */
+function Photo() {
   return (
-    <div className="bg-card p-5 shadow-lift sm:p-7">
-      <div className="border-2 border-dashed border-clay p-6 text-center">
-        <Upload className="mx-auto" size={28} strokeWidth={1.3} />
-        <p className="mt-3 font-serif text-2xl">{added ? 'Sample report added' : 'Add your reports'}</p>
-        <p className="mt-1 text-sm text-muted">{added ? 'citycare_nov2026.pdf · 4 pages' : 'This preview uses a sample file.'}</p>
-        <Button className="mt-4 !min-h-11" tone={added ? 'line' : 'solid'} onClick={() => setAdded(!added)}>
-          {added ? <><Check size={16} /> Added · undo</> : 'Use a sample report'}
-        </Button>
+    <div className="mx-auto w-48 rounded-t-[2rem] bg-plum-deep p-2.5 pb-0 shadow-lift">
+      <div className="relative h-72 overflow-hidden rounded-t-[1.5rem] bg-plum-soft">
+        <div className="absolute top-12 left-7 h-56 w-32 -rotate-6 rounded-sm bg-[linear-gradient(105deg,#fffdf9_44%,#e9e0d3_52%,#fbf8f2_60%)] p-3">
+          <p className="font-serif text-lg leading-none">Blood test</p>
+          {[88, 70, 80, 62, 76, 54, 68].map((w, i) => <span key={i} className={`mt-3 block h-1.5 rounded-full ${i === 3 ? 'bg-coral' : 'bg-lavender'}`} style={{ width: `${w}%` }} />)}
+        </div>
+        {['top-7 left-3 border-t-4 border-l-4', 'top-7 right-3 border-t-4 border-r-4', 'bottom-16 left-3 border-b-4 border-l-4', 'right-3 bottom-16 border-r-4 border-b-4'].map((c) => <span key={c} className={`absolute h-7 w-7 border-coral ${c}`} />)}
+        <span className="absolute bottom-3 left-1/2 h-11 w-11 -translate-x-1/2 rounded-full border-4 border-porcelain bg-coral" />
       </div>
-      <ul className="mt-4 flex flex-wrap gap-2 text-xs font-semibold" aria-label="File types">
-        <li className="flex items-center gap-1.5 bg-blush px-3 py-2"><FileText size={14} /> PDF</li>
-        <li className="flex items-center gap-1.5 bg-lilac px-3 py-2"><FileImage size={14} /> JPG</li>
-        <li className="flex items-center gap-1.5 bg-moss px-3 py-2"><FileImage size={14} /> PNG</li>
-        <li className="flex items-center gap-1.5 border border-dashed border-rule px-3 py-2 font-medium text-muted">DICOM · not yet supported</li>
-      </ul>
     </div>
   )
 }
 
-function AnalyseDemo() {
-  const [phase, setPhase] = useState(0)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    if (!seen || phase >= PHASES.length) return
-    const t = setTimeout(() => setPhase((p) => p + 1), 900)
-    return () => clearTimeout(t)
-  }, [seen, phase])
+/* 2. What was read, with one doubt. */
+function Check() {
   return (
-    <motion.div onViewportEnter={() => setSeen(true)} viewport={{ once: true, amount: 0.5 }} className="on-dark bg-plum p-5 text-porcelain shadow-lift sm:p-7">
-      <div className="flex items-center justify-between gap-3">
-        <p className="eyebrow !text-lavender">Example analysis</p>
-        <button type="button" onClick={() => setPhase(0)} className="min-h-9 text-xs font-semibold underline underline-offset-4">Replay</button>
-      </div>
-      <ul className="mt-3 space-y-2.5" aria-live="polite">
-        {PHASES.map((p, i) => (
-          <li key={p} className={`text-sm transition-opacity ${i > phase ? 'opacity-35' : ''}`}>
-            <span className="flex items-center justify-between gap-3">{p}{i < phase && <Check size={14} className="text-coral" />}</span>
-            <span className="mt-1.5 block h-1 bg-porcelain/15">
-              <span className="block h-full bg-coral transition-[width] duration-900 ease-linear" style={{ width: i < phase || (i === phase && seen) ? '100%' : '0%' }} />
-            </span>
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-5 flex min-h-20 flex-wrap content-start gap-2">
-        {FOUND.slice(0, Math.max(0, phase)).map(([k, v]) => (
-          <motion.li key={k} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="tnum bg-porcelain px-3 py-2 text-xs text-plum"><strong>{k}</strong> {v}</motion.li>
-        ))}
-      </ul>
-    </motion.div>
-  )
-}
-
-function UnderstandDemo() {
-  const [status, setStatus] = useState('')
-  const rows = ['tsh', 'ldl', 'hba1c', 'vitd'].map(result)
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(QUESTIONS.slice(0, 3).map((q, i) => `${i + 1}. ${q}`).join('\n'))
-      setStatus('Questions copied.')
-    } catch {
-      setStatus('Your browser blocked copying.')
-    }
-  }
-  return (
-    <div className="bg-card p-5 shadow-lift sm:p-7">
-      <p className="eyebrow">Your summary · example</p>
-      <p className="mt-2 font-serif text-2xl leading-snug">Two results are above this lab’s range. Two are inside it.</p>
-      <ul className="mt-4 space-y-2">
-        {rows.map((r) => {
-          const inside = position(r, latest(r)) === 'within'
-          const pct = Math.min(100, (latest(r) / ((r.high ?? latest(r)) * 1.5)) * 100)
-          return (
-            <li key={r.id} className="grid grid-cols-[6.5rem_1fr_3rem] items-center gap-3 text-sm">
-              <span className="truncate">{r.name}</span>
-              <span className="h-2.5 bg-oat"><span className={`block h-full ${inside ? 'bg-moss' : 'bg-coral'}`} style={{ width: `${pct}%` }} /></span>
-              <span className="tnum text-right font-mono text-xs">{latest(r)}</span>
+    <div className="relative mx-auto w-56 pb-14">
+      <div className="rounded-t-md bg-card p-4 pb-8 shadow-lift">
+        <p className="font-serif text-2xl">Blood test</p>
+        <ul className="mt-2 border-t-2 border-plum text-sm">
+          {ROWS.map((r) => (
+            <li key={r.name} className="flex justify-between border-b border-rule py-2.5">
+              <span>{r.name}</span>
+              <span className={r.name === 'Ferritin' ? 'rounded border-2 border-dashed border-emph px-1.5' : 'tnum'}>{r.name === 'Ferritin' ? `${r.value}?` : r.value}</span>
             </li>
-          )
-        })}
-      </ul>
-      <div className="mt-5 bg-lilac p-4">
-        <p className="eyebrow !text-accent">Ask your doctor</p>
-        <p className="mt-2 font-serif text-xl leading-snug">“{QUESTIONS[0]}”</p>
-        <button type="button" onClick={copy} className="mt-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4"><Copy size={14} /> Copy three questions</button>
-        <p role="status" className="min-h-4 text-xs text-accent">{status}</p>
+          ))}
+        </ul>
+      </div>
+      <p className="absolute -right-2 bottom-3 rotate-2 rounded-2xl rounded-tr-none bg-coral px-4 py-3 text-sm font-semibold shadow-lift">Is this 22? Please check.</p>
+    </div>
+  )
+}
+
+/* 3. One line, joined to its meaning. */
+function Plain() {
+  return (
+    <div className="mx-auto w-56 pb-8">
+      <div className="rounded-md bg-card p-4 shadow-lift">
+        <p className="text-[0.65rem] tracking-[0.18em] text-muted uppercase">From your report</p>
+        <p className="mt-2 flex items-baseline justify-between rounded-lg bg-blush px-3 py-2">
+          <span className="font-semibold">Vitamin D</span>
+          <span className="font-serif text-4xl">18</span>
+        </p>
+        <p className="mt-1 text-right text-xs text-muted">lab range 30–100</p>
+      </div>
+      <span className="mx-auto block h-9 w-[3px] bg-coral" />
+      <p className="rounded-2xl bg-card p-5 font-serif text-2xl leading-snug shadow-lift">This is below the range your lab printed.</p>
+    </div>
+  )
+}
+
+/* 4. The guide, and the question to take along. */
+function Ask() {
+  return (
+    <div className="relative mx-auto w-60">
+      <Guide pose="listen" viewBox="70 20 240 300" overflow="hidden" className="block w-full" aria-hidden />
+      <div className="relative -mt-12 mb-6 -rotate-3 bg-coral p-4 text-center shadow-lift">
+        <p className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase">Ask on Tuesday</p>
+        <p className="mt-1 font-serif text-2xl leading-snug">Should we check my vitamin D again?</p>
       </div>
     </div>
   )
 }
 
-const STEPS: { no: string; word: string; text: string; demo: ReactNode }[] = [
-  { no: '01', word: 'Upload', text: 'Bring your medical information together.', demo: <UploadDemo /> },
-  { no: '02', word: 'Analyse', text: 'Let MediQora organise and explain your information. You check what was read before it is saved.', demo: <AnalyseDemo /> },
-  { no: '03', word: 'Understand', text: 'Turn information into meaningful insights, and into questions for the person who can answer them.', demo: <UnderstandDemo /> },
+const STEPS: { when: string; title: string; body: string; wall: string; art: ReactNode }[] = [
+  { when: 'First', title: 'Add the page', body: 'A photo or a file, even creased or tilted.', wall: 'bg-lavender', art: <Photo /> },
+  { when: 'Then', title: 'Check what was read', body: 'Anything unclear is asked, not guessed.', wall: 'bg-[#f6d8c9]', art: <Check /> },
+  { when: 'Next', title: 'Read it plainly', body: 'Each explanation stays joined to its line.', wall: 'bg-oat', art: <Plain /> },
+  { when: 'Last', title: 'Take your questions', body: 'One page to carry into the room.', wall: 'bg-plum', art: <Ask /> },
 ]
 
 export function How() {
-  const ref = useRef<HTMLOListElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.7', 'end 0.7'] })
-  const drawn = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
   return (
-    <section id="how" className="relative bg-oat py-24 lg:py-36">
-      <div aria-hidden className="paper absolute inset-0" />
-      <div className="wrap relative">
-        <Reveal className="text-center">
-          <p className="eyebrow">How MediQora works</p>
-          <h2 className="display mt-5">From reports to <em className="text-emph">real clarity.</em></h2>
-        </Reveal>
-        <ol ref={ref} className="relative mt-20 space-y-20 lg:space-y-28">
-          {/* One thread ties the three steps into a single journey. */}
-          <div aria-hidden className="absolute top-0 bottom-0 left-[1.1rem] w-px bg-clay lg:left-1/2">
-            <motion.div style={{ scaleY: drawn }} className="h-full w-full origin-top bg-plum" />
-          </div>
+    <section id="how" className="bg-porcelain py-16 lg:py-10">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="max-w-3xl text-[clamp(2.8rem,5.4vw,5rem)] leading-[0.96] tracking-[-0.02em]">One page, from <em className="text-emph">photo to question.</em></h2>
+          <p className="max-w-xs text-lg leading-snug text-soft">The same sample blood test, followed through four steps.</p>
+        </div>
+
+        <ol className="relative mt-8 grid gap-x-5 gap-y-12 md:grid-cols-2 xl:grid-cols-4">
           {STEPS.map((s, i) => (
-            <li key={s.no} className="relative grid gap-6 pl-14 lg:grid-cols-2 lg:gap-28 lg:pl-0">
-              <span aria-hidden className="absolute top-1 left-0 grid h-9 w-9 place-items-center rounded-full bg-plum font-serif text-sm text-porcelain lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">{i + 1}</span>
-              <Reveal className={`self-center ${i % 2 ? 'lg:order-2' : 'lg:text-right'}`}>
-                <p aria-hidden className="font-serif text-7xl leading-none text-clay italic lg:text-9xl">{s.no}</p>
-                <h3 className="mt-2 text-5xl">{s.word}</h3>
-                <p className={`mt-3 max-w-sm text-lg text-soft ${i % 2 ? '' : 'lg:ml-auto'}`}>{s.text}</p>
-              </Reveal>
-              <Reveal delay={0.1} className={`min-w-0 ${i % 2 ? 'lg:-rotate-1' : 'lg:rotate-1'}`}>{s.demo}</Reveal>
-            </li>
+            <motion.li key={s.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ delay: i * 0.12, duration: 0.55 }} className="mx-auto flex w-full max-w-sm flex-col">
+              <div className={`flex h-[25rem] flex-col justify-end overflow-hidden rounded-t-full rounded-b-3xl ${s.wall}`}>{s.art}</div>
+              <div className="mt-5 px-1">
+                <p className="flex items-center gap-3 font-serif text-2xl text-emph italic">{s.when}<span aria-hidden className="h-px flex-1 bg-coral-deep/60" /></p>
+                <h3 className="mt-1 text-3xl leading-tight">{s.title}</h3>
+                <p className="mt-2 leading-snug text-soft">{s.body}</p>
+              </div>
+            </motion.li>
           ))}
         </ol>
       </div>

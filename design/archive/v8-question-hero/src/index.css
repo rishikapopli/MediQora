@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/dm-sans/opsz.css";
+
+/* Plum carries the brand, porcelain gives air, lavender adds depth, coral is the warm voice. */
+/* Laptop screens with little height: the entrance tightens so the wall label stays in view. */
+@custom-variant short (@media (max-height: 820px));
+
+@theme {
+  --color-plum: #30243b;
+  --color-plum-deep: #241a2d;
+  --color-plum-soft: #493859;
+  --color-lavender: #d8c9e5;
+  --color-lilac: #ebe3f1;
+  --color-coral: #f0a78f;
+  --color-coral-deep: #d9846c;
+  --color-blush: #fadbce;
+  --color-emph: #a14529; /* coral dark enough to read on light paper */
+  --color-porcelain: #f7f0e8;
+  --color-card: #fffaf5;
+  --color-oat: #f3e9d9;
+  --color-clay: #d9b8a6;
+  --color-moss: #c7cfb1;
+  --color-espresso: #49302d;
+  --color-rule: #e0d3c8;
+  --color-soft: #53465c;
+  --color-muted: #6f6175;
+  --color-accent: #6d4a8c;
+
+  --font-serif: "Instrument Serif", "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow-lift: 0 2px 2px rgb(36 26 45 / 0.05), 0 30px 60px -28px rgb(36 26 45 / 0.45);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { background: var(--color-porcelain); color: var(--color-plum); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-coral); }
+  :root { --petal-dark: #30243b; --petal-light: #6b4e72; }
+  .on-dark { --petal-dark: #8a6e9e; --petal-light: #d8c9e5; }
+  button { cursor: pointer; }
+  ::selection { background: var(--color-coral); color: var(--color-plum-deep); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.5vw, 3rem); }
+  .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted); }
+  .tnum { font-variant-numeric: tabular-nums; }
+  /* The small brass-plate label used by every room and exhibit. */
+  .plate { display: inline-block; border-width: 1px; border-style: solid; padding: 0.35rem 0.8rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+  .plate b { margin-right: 0.6rem; }
+  .hero-wall { background: radial-gradient(40rem 30rem at 85% 8%, var(--color-lilac), transparent 70%), radial-gradient(34rem 28rem at 0% 100%, var(--color-porcelain), transparent 70%), radial-gradient(rgb(48 36 59 / .09) 1px, transparent 1.5px) 0 0 / 22px 22px, var(--color-blush); }
+  .bob { animation: bob 5s ease-in-out infinite alternate; }
+  .turn { transform-origin: 50% 45%; animation: turn 90s linear infinite; }
+  .march { animation: march 2s linear infinite; }
+  .tape { position: absolute; width: 3.5rem; height: 1.1rem; background: rgb(217 184 166 / .75); }
+  .ribbon-track { animation: ribbon 30s linear infinite; }
+  .ribbon:hover .ribbon-track { animation-play-state: paused; }
+  .beam { position: absolute; inset-inline: 0; height: 3px; background: var(--color-coral); box-shadow: 0 0 18px 6px rgb(240 167 143 / .55); animation: beam 1.6s ease-in-out 2 alternate both; }
+  .fade-in { animation: fade-in .5s ease both; }
+  /* A cone of light over the chosen exhibit. */
+  .spot { position: absolute; inset: -1rem -0.5rem 2.5rem; pointer-events: none; transition: opacity .6s; background: linear-gradient(rgb(247 240 232 / .2), rgb(247 240 232 / .02)); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+  /* Paper tooth, drawn by the browser: no image download. */
+  .paper { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .19 0 0 0 0 .14 0 0 0 0 .23 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+}
+
+/* "Print this guide" puts only the visit guide on paper. */
+@keyframes beam { from { top: 8%; } to { top: 92%; opacity: .7; } }
+@keyframes fade-in { from { opacity: 0; translate: 0 8px; } }
+
+@keyframes bob { from { translate: 0 -5px; } to { translate: 0 6px; } }
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes march { to { stroke-dashoffset: -6.8; } }
+@keyframes ribbon { to { translate: -50% 0; } }
+
+@media print {
+  html, body { height: 100vh; overflow: hidden; background: #fff; } /* one sheet, no blank pages */
+  body * { visibility: hidden; }
+  #ticket, #ticket * { visibility: visible; }
+  #ticket { position: absolute; inset: 0 0 auto; box-shadow: none; }
+  #root > header { display: none; }
+}
+
+dialog { margin: auto; padding: 0; border: 0; background: transparent; max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
+dialog::backdrop { background: rgb(36 26 45 / 0.6); }
