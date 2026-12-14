@@ -1,0 +1,212 @@
+"""The HTTP API, as a plain WSGI app."""
+
+import json
+import logging
+import re
+from http import HTTPStatus
+from http.cookies import CookieError, SimpleCookie
+
+from . import auth, read, reports
+from .errors import Problem
+from .store import Store
+
+log = logging.getLogger("mediqora")
+COOKIE = "mq_session"
+
+
+class Api:
+    def __init__(self, store: Store, deliver, origins: tuple[str, ...], secure_cookie: bool = True):
+        self.store, self.deliver, self.origins, self.secure = store, deliver, origins, secure_cookie
+        self.routes = [
+            (method, re.compile(pattern), handler)
+            for method, pattern, handler in (
+                ("GET", r"/api/health", self.health),
+                ("POST", r"/api/auth/code", self.code),
+                ("POST", r"/api/auth/verify", self.verify),
+                ("POST", r"/api/auth/logout", self.logout),
+                ("GET", r"/api/me", self.me),
+                ("PATCH", r"/api/me", self.update_me),
+                ("DELETE", r"/api/me", self.delete_me),
+                ("GET", r"/api/me/export", self.export),
+                ("GET", r"/api/questions", self.questions),
+                ("PUT", r"/api/questions", self.save_questions),
+                ("GET", r"/api/reports", self.list_reports),
+                ("POST", r"/api/reports", self.add_report),
+                ("GET", r"/api/reports/([\w-]+)", self.get_report),
+                ("PATCH", r"/api/reports/([\w-]+)", self.date_report),
+                ("DELETE", r"/api/reports/([\w-]+)", self.delete_report),
+            )
+        ]
+
+    def __call__(self, environ, start_response):
+        headers = [
+            ("Content-Type", "application/json; charset=utf-8"),
+            ("Cache-Control", "no-store"),
+            ("X-Content-Type-Options", "nosniff"),
+            ("Referrer-Policy", "no-referrer"),
+            ("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'"),
+        ]
+        try:
+            status, body = 200, self.handle(environ, headers)
+        except Problem as problem:
+            status, body = problem.status, {"error": problem.message}
+        except Exception as error:
+            # Log the kind of failure only: messages can contain report text.
+            log.error("request failed: %s", type(error).__name__)
+            status, body = 500, {"error": "Something went wrong."}
+        data = json.dumps(body, ensure_ascii=False).encode()
+        headers.append(("Content-Length", str(len(data))))
+        start_response(f"{status} {HTTPStatus(status).phrase}", headers)
+        return [data]
+
+    def handle(self, environ, headers):
+        method, path = environ["REQUEST_METHOD"], environ.get("PATH_INFO", "")
+        # Browsers send Origin on cross-site requests; refuse other sites' pages.
+        origin = environ.get("HTTP_ORIGIN")
+        if method != "GET" and origin is not None and origin not in self.origins:
+            raise Problem(403, "Request from an unknown site.")
+        for wanted, pattern, handler in self.routes:
+            if method == wanted and (match := pattern.fullmatch(path)):
+                return handler(environ, headers, *match.groups())
+        raise Problem(404, "Not found.")
+
+    # --- helpers
+    def body(self, environ, limit: int) -> bytes:
+        try:
+            length = int(environ.get("CONTENT_LENGTH") or 0)
+        except ValueError:
+            raise Problem(400, "Bad request.")
+        if length < 0:
+            raise Problem(400, "Bad request.")
+        if length > limit:
+            raise Problem(413, "That is too large.")
+        return environ["wsgi.input"].read(length)
+
+    def json_body(self, environ) -> dict:
+        # Requiring JSON also stops plain HTML forms on other sites from reaching these routes.
+        if environ.get("CONTENT_TYPE", "").split(";")[0] != "application/json":
+            raise Problem(415, "Send JSON.")
+        try:
+            value = json.loads(self.body(environ, 16_384))
+        except (ValueError, RecursionError):
+            raise Problem(400, "That is not valid JSON.")
+        if not isinstance(value, dict):
+            raise Problem(400, "Send a JSON object.")
+        return value
+
+    def token(self, environ) -> str | None:
+        try:
+            jar = SimpleCookie(environ.get("HTTP_COOKIE", ""))
+        except CookieError:
+            return None
+        return jar[COOKIE].value if COOKIE in jar else None
+
+    def user(self, environ) -> int:
+        return auth.user_for(self.store, self.token(environ))
+
+    def cookie(self, value: str, age: int) -> tuple[str, str]:
+        secure = "; Secure" if self.secure else ""
+        return "Set-Cookie", f"{COOKIE}={value}; HttpOnly; SameSite=Strict; Path=/api; Max-Age={age}{secure}"
+
+    def profile(self, user_id: int) -> dict:
+        with self.store.db() as db:
+            row = db.execute("SELECT profile FROM users WHERE id = ?", (user_id,)).fetchone()
+        return self.store.open_json(row["profile"], f"profile:{user_id}")
+
+    def public_profile(self, user_id: int) -> dict:
+        profile = self.profile(user_id)
+        return {"name": profile["name"], "lang": profile["lang"], "phone": "+91 ••••• ••" + profile["phone"][-3:]}
+
+    # --- routes
+    def health(self, environ, headers):
+        return {"ok": True}
+
+    def code(self, environ, headers):
+        body = self.json_body(environ)
+        auth.send_code(self.store, body.get("phone"), environ.get("REMOTE_ADDR", ""), self.deliver)
+        return {"sent": True}
+
+    def verify(self, environ, headers):
+        token, user_id = auth.verify(self.store, self.json_body(environ), environ.get("REMOTE_ADDR", ""))
+        headers.append(self.cookie(token, auth.SESSION_LIFE))
+        return self.public_profile(user_id)
+
+    def logout(self, environ, headers):
+        self.user(environ)
+        auth.logout(self.store, self.token(environ))
+        headers.append(self.cookie("", 0))
+        return {"ok": True}
+
+    def me(self, environ, headers):
+        return self.public_profile(self.user(environ))
+
+    def update_me(self, environ, headers):
+        user_id = self.user(environ)
+        body, profile = self.json_body(environ), self.profile(user_id)
+        if "name" in body:
+            profile["name"] = auth.clean_name(body["name"])
+        if "lang" in body:
+            if body["lang"] not in auth.LANGS:
+                raise Problem(400, "Unsupported language.")
+            profile["lang"] = body["lang"]
+        with self.store.db() as db:
+            db.execute("UPDATE users SET profile = ? WHERE id = ?", (self.store.seal_json(profile, f"profile:{user_id}"), user_id))
+        return self.public_profile(user_id)
+
+    def delete_me(self, environ, headers):
+        user_id = self.user(environ)
+        if self.json_body(environ).get("confirm") != "delete my account":
+            raise Problem(400, 'Send {"confirm": "delete my account"}.')
+        ids = [r["id"] for r in reports.all_for(self.store, user_id)]
+        with self.store.db() as db:
+            row = db.execute("SELECT phone_hash FROM users WHERE id = ?", (user_id,)).fetchone()
+            db.execute("DELETE FROM codes WHERE phone_hash = ?", (row["phone_hash"],))
+            db.execute("DELETE FROM users WHERE id = ?", (user_id,))  # sessions and reports go with it
+        for report_id in ids:
+            (self.store.files / report_id).unlink(missing_ok=True)
+        headers.append(self.cookie("", 0))
+        return {"deleted": True}
+
+    def stored_questions(self, user_id: int) -> list[str]:
+        with self.store.db() as db:
+            row = db.execute("SELECT questions FROM users WHERE id = ?", (user_id,)).fetchone()
+        return self.store.open_json(row["questions"], f"questions:{user_id}", [])
+
+    def questions(self, environ, headers):
+        return {"questions": self.stored_questions(self.user(environ))}
+
+    def save_questions(self, environ, headers):
+        user_id = self.user(environ)
+        items = self.json_body(environ).get("questions")
+        if not isinstance(items, list) or len(items) > 30 or not all(isinstance(q, str) and 0 < len(q.strip()) <= 200 for q in items):
+            raise Problem(400, "Send up to 30 questions of up to 200 characters.")
+        items = [q.strip() for q in items]
+        with self.store.db() as db:
+            db.execute("UPDATE users SET questions = ? WHERE id = ?", (self.store.seal_json(items, f"questions:{user_id}"), user_id))
+        return {"questions": items}
+
+    def export(self, environ, headers):
+        user_id = self.user(environ)
+        profile = self.profile(user_id)
+        return {"profile": profile, "questions": self.stored_questions(user_id), "reports": reports.all_for(self.store, user_id)}
+
+    def list_reports(self, environ, headers):
+        return {"reports": reports.all_for(self.store, self.user(environ))}
+
+    def add_report(self, environ, headers):
+        user_id = self.user(environ)  # before reading the upload
+        if not self.store.allow(f"upload:{user_id}", 20, 3600):
+            raise Problem(429, "Too many uploads. Please try again later.")
+        content = self.body(environ, read.MAX_BYTES)
+        return reports.add(self.store, user_id, environ.get("CONTENT_TYPE", ""), content)
+
+    def get_report(self, environ, headers, report_id):
+        return reports.one(self.store, self.user(environ), report_id)
+
+    def date_report(self, environ, headers, report_id):
+        user_id = self.user(environ)
+        return reports.set_date(self.store, user_id, report_id, self.json_body(environ).get("report_date"))
+
+    def delete_report(self, environ, headers, report_id):
+        reports.delete(self.store, self.user(environ), report_id)
+        return {"deleted": True}

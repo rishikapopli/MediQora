@@ -1,5 +1,6 @@
 import { MotionConfig } from 'framer-motion'
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { api, type Me } from './api'
 import { About, Footer } from './components/sections/About'
 import { Doctors } from './components/sections/Doctors'
 import { Explain } from './components/sections/Explain'
@@ -15,11 +16,34 @@ import { Start } from './components/auth/Start'
 import { Dashboard, type Person } from './components/app/Dashboard'
 import { useRoute } from './useRoute'
 
+const NOBODY: Person = { name: '', lang: 'en', own: [] }
+
 export default function App() {
   const [panel, setPanel] = useState<PanelId | null>(null)
   const route = useRoute()
-  // Held in memory only: a reload brings back the sample person.
-  const [person, setPerson] = useState<Person>({ name: 'Asha', lang: 'en', picked: [0, 1], own: [] })
+  const [person, setPerson] = useState<Person>(NOBODY)
+  const [me, setMe] = useState<Me | null>(null)
+  const [checked, setChecked] = useState(false) // have we asked whether someone is signed in?
+  const [notice, setNotice] = useState('')
+
+  const enter = useCallback(async (account: Me) => {
+    const { questions } = await api<{ questions: string[] }>('/questions')
+    setPerson({ name: account.name, lang: account.lang, own: questions })
+    setMe(account)
+  }, [])
+  const signedIn = (account: Me) => void enter(account).then(() => (location.hash = '#/app'))
+  const signOut = () => (setMe(null), setPerson(NOBODY), (location.hash = '#top'))
+  // Still signed in from before?
+  useEffect(() => void api<Me>('/me').then(enter).catch(() => {}).finally(() => setChecked(true)), [enter])
+  // Keep the account in step with what changes on screen, and say so if it could not be saved.
+  const save = useCallback((path: string, method: string, body: object) =>
+    void api(path, method, body).then(() => setNotice(''), (e: Error) => setNotice(`Not saved: ${e.message}`)), [])
+  useEffect(() => {
+    if (me) save('/questions', 'PUT', { questions: person.own })
+  }, [me, person.own, save])
+  useEffect(() => {
+    if (me) save('/me', 'PATCH', { lang: person.lang })
+  }, [me, person.lang, save])
   return (
     <MotionConfig reducedMotion="user">
       <a href="#main" onClick={(e) => (e.preventDefault(), document.getElementById('main')?.focus())} className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-coral focus:px-4 focus:py-2 focus:text-plum-deep">Skip to content</a>
@@ -39,11 +63,15 @@ export default function App() {
           <Footer onOpen={setPanel} />
         </>
       ) : route === 'login' ? (
-        <Login />
+        <Login onSignedIn={signedIn} />
       ) : route === 'start' ? (
-        <Start onOpen={setPanel} onDone={(name, lang) => (setPerson((p) => ({ ...p, name, lang })), (location.hash = '#/app'))} />
+        <Start onOpen={setPanel} onSignedIn={signedIn} />
+      ) : me ? (
+        <Dashboard view={route} person={person} setPerson={setPerson} me={me} onSignOut={signOut} notice={notice} />
+      ) : checked ? (
+        <Login onSignedIn={signedIn} />
       ) : (
-        <Dashboard view={route} person={person} setPerson={setPerson} />
+        <p role="status" className="p-10 text-center">Loading…</p>
       )}
       <Panels open={panel} onClose={() => setPanel(null)} />
     </MotionConfig>

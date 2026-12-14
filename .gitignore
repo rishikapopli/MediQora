@@ -13,3 +13,5 @@ backend/evals/data/
 !design/brand/**
 frontend/node_modules/
 frontend/dist/
+backend/var/
+backend/.env

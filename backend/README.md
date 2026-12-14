@@ -1,6 +1,68 @@
 # MediQora backend
 
-No web server or API yet. So far this folder holds the report reading and masking test.
+A small API: sign in with a mobile number and code, upload a report, have it read
+on this machine, and keep it encrypted. The frontend uses it through its `/api` proxy.
+
+    .venv/bin/python -m mediqora      # http://127.0.0.1:8787, data in backend/var/
+
+There is no SMS sender, so the sign-in code is printed in that terminal.
+
+To analyse a report without the server or an account:
+
+    .venv/bin/python -m mediqora.analyse report.pdf [older_report.pdf] [--explain en|hi|pa]
+
+It flags results against the lab's own range, compares with the older report and
+suggests questions. That part uses plain rules and nothing leaves the computer.
+
+## AI: explanations, translation and speech
+
+Copy `.env.example` to `.env`, add `GEMINI_API_KEY` and restart. Without a key these
+features say they are off. `ai.py` holds both providers: Gemini first; Claude
+(`claude-opus-5-5`) as a fallback if `ANTHROPIC_API_KEY` is set and `anthropic` is
+installed. Both get the same JSON schema and the same checks, with timeouts and retries.
+Speech is Gemini only.
+
+What leaves the computer, and only with `allow_ai: true`:
+
+- explanations: test names, values, units, ranges, earlier values, age, sex, pregnancy answer;
+- translation: the document's text with recognised personal details removed, which the
+  person can review and edit first. Recognition can miss things;
+- speech: the text being read aloud.
+
+Answers are rejected if they add numbers or doses, or if a translated line changes a
+number, unit or medical name. These checks catch slips, not every wrong sentence.
+
+| Route | Does |
+|---|---|
+| `POST /api/auth/code` `{phone}` | send a six-digit code |
+| `POST /api/auth/verify` `{phone, code, name?, lang?, consent?}` | log in, or sign up with consent; sets a cookie |
+| `POST /api/auth/logout` | end the session |
+| `GET`, `PATCH`, `DELETE /api/me` | profile; delete needs `{"confirm": "delete my account"}` |
+| `GET /api/me/export` | everything stored about you, except the original files |
+| `POST /api/reports?type=&pregnant=` | raw PDF, PNG or JPEG body, up to 10 MB |
+| `GET /api/reports`, `GET`, `PATCH`, `DELETE /api/reports/{id}` | list, read, set `report_date`, confirm values, delete |
+| `GET /api/reports/{id}/file` | the uploaded file, to its owner |
+| `GET /api/reports/{id}/analysis` | flags, urgency, related results, trend, questions |
+| `POST /api/reports/{id}/interpret` `{lang, allow_ai}` | explanation of every test; saved per language |
+| `GET /api/reports/{id}/translation-preview` | the text that would be sent |
+| `POST /api/reports/{id}/translate` `{lang, text?, allow_ai}` | translation and plain words, line by line |
+| `POST /api/speech` `{text, allow_ai}` | WAV audio |
+| `GET /api/trends`, `/api/glossary`, `/api/medicines`, `/api/status` | history, reference content, whether AI is on |
+| `GET`, `PUT /api/questions` `{questions}` | questions for the doctor |
+
+Results marked `needs_check` must be shown as unconfirmed, never as fact. Tests outside
+`catalog.py` are listed only when a line reads as name, value and range. The urgent limits
+(`interpret.py`), ranges, glossary, medicines and AI wording need a clinician's review.
+
+**Protections built in and tested:** codes expire, allow five tries, work once and
+are rate limited; cookies are HttpOnly and SameSite=Strict; reports, explanations,
+names, numbers and questions are encrypted (AES-256-GCM); every report lookup is
+limited to its owner; AI keys stay on the server.
+
+**Not ready for real people.** Still needed: an SMS provider; HTTPS and a production
+server; the encryption key held outside the data folder; backups; a security review.
+The AI features have been tested with a stand-in only, never the real services.
+Handwriting is not read, and pictures are read in English only.
 
 ## Extraction and masking test
 
@@ -30,5 +92,5 @@ Run:
 - Synthetic reports are cleaner and more regular than real ones.
 - Only page one of each report is turned into scans and photos.
 - Masking was checked against the kinds of personal detail the generator prints.
-- The allowlist sends only known test names, numbers, units, age and sex. Its
-  privacy strength comes from that design; unfamiliar tests are dropped.
+- `mask.payload` sends only known test names, numbers, units, age and sex. Translation
+  sends redacted text instead, which is weaker: that is why it is shown first.

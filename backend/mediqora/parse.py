@@ -89,6 +89,9 @@ def parse_row(line: str) -> Row | None:
             rest = rest.replace(token, " ", 1)
             break
 
+    if unit == "mEq/L" and expected_unit == "mmol/L":
+        unit = "mmol/L"  # the same amount for sodium, potassium and chloride
+
     low = high = None
     if m := RANGE.search(rest):
         if m[1]:
@@ -155,4 +158,25 @@ def parse(text: str) -> list[Row]:
                 rows[row.test].review.append("test appears twice")
             else:
                 rows[row.test] = row
+    return list(rows.values())
+
+
+# A test we do not know: a name, a number, an optional unit and a printed range, set out in columns.
+OTHER_ROW = re.compile(
+    rf"^\s*([A-Za-z][A-Za-z ()\-/.,]{{2,40}}?)\s{{2,}}[*:]?\s*({NUMBER})\s*[*HL]?\s+"
+    rf"(?:([A-Za-z%µ/][A-Za-z%µ/\d^.]{{0,11}})\s+)?({NUMBER})\s*[-–]\s*({NUMBER})\s*(?:[A-Za-z%µ/\d^.]{{0,12}})?\s*$"
+)
+PERSONAL = re.compile(r"(?i)name|age|sex|date|phone|mobile|address|doctor|\bdr\b|\bmr|\bmrs|\bms\b|patient|sample|lab\b|ref|uhid|id\b")
+
+
+def other_rows(text: str) -> list[Row]:
+    """Rows for tests outside the catalogue, so they are shown rather than silently dropped."""
+    rows: dict[str, Row] = {}
+    for line in text.splitlines():
+        if match_test(line) or not (m := OTHER_ROW.match(line)) or PERSONAL.search(m[1]):
+            continue
+        low, high = _number(m[4]), _number(m[5])
+        if low < high:
+            name = " ".join(m[1].split()).strip(" .,")
+            rows.setdefault(name, Row(name, _number(m[2]), m[3], low, high))
     return list(rows.values())

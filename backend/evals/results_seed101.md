@@ -5,11 +5,11 @@ A value counts as correct only if value, unit and both range limits all match.
 
 | Reader | Input | Correct | Missed | Wrong, flagged | Wrong, silent | Invented | Per report |
 |---|---|---|---|---|---|---|---|
-| PDF text | pdf | 100.0% | 0.0% | 0.0% | **0.0%** | 0 | 0.1s |
-| Tesseract | scan | 97.6% | 0.3% | 2.1% | **0.0%** | 0 | 1.2s |
+| PDF text | pdf | 100.0% | 0.0% | 0.0% | **0.0%** | 0 | 0.2s |
+| Tesseract | scan | 97.6% | 0.3% | 2.1% | **0.0%** | 0 | 1.1s |
 | Tesseract | photo | 88.5% | 2.1% | 9.4% | **0.0%** | 0 | 1.4s |
-| RapidOCR | scan | 88.2% | 0.7% | 10.8% | **0.3%** | 0 | 3.5s |
-| RapidOCR | photo | 85.4% | 1.4% | 13.2% | **0.0%** | 0 | 2.6s |
+| RapidOCR | scan | 88.2% | 0.7% | 10.8% | **0.3%** | 0 | 2.5s |
+| RapidOCR | photo | 85.4% | 1.4% | 13.2% | **0.0%** | 0 | 2.2s |
 
 ## Two readers cross-checked (Tesseract, verified by RapidOCR)
 | Input | Rule | Correct | Wrong, silent | Values the user must check |

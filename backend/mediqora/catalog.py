@@ -23,11 +23,36 @@ TESTS: dict[str, tuple[tuple[str, ...], str]] = {
     "Total Bilirubin": (("total bilirubin", "bilirubin total"), "mg/dL"),
     "Vitamin D": (("vitamin d (25-oh)", "25-oh vitamin d", "vitamin d total"), "ng/mL"),
     "Vitamin B12": (("vitamin b12", "vitamin b-12"), "pg/mL"),
+    "PCV": (("pcv", "packed cell volume", "haematocrit", "hematocrit"), "%"),
+    "MCV": (("mcv", "mean corpuscular volume"), "fL"),
+    "MCH": (("mch", "mean corpuscular haemoglobin"), "pg"),
+    "MCHC": (("mchc",), "g/dL"),
+    "Neutrophils": (("neutrophils",), "%"),
+    "Lymphocytes": (("lymphocytes",), "%"),
+    "Monocytes": (("monocytes",), "%"),
+    "Eosinophils": (("eosinophils",), "%"),
+    "ESR": (("esr", "erythrocyte sedimentation rate"), "mm/hr"),
+    "CRP": (("c-reactive protein", "c reactive protein", "crp"), "mg/L"),
+    "Ferritin": (("ferritin", "serum ferritin"), "ng/mL"),
+    "Serum Iron": (("serum iron",), "µg/dL"),
+    "Calcium": (("serum calcium", "calcium"), "mg/dL"),
+    "Sodium": (("serum sodium", "sodium"), "mmol/L"),
+    "Potassium": (("serum potassium", "potassium"), "mmol/L"),
+    "Chloride": (("serum chloride", "chloride"), "mmol/L"),
+    "Total Protein": (("total protein", "serum total protein"), "g/dL"),
+    "Albumin": (("serum albumin", "albumin"), "g/dL"),
+    "Alkaline Phosphatase": (("alkaline phosphatase",), "U/L"),
+    "Direct Bilirubin": (("direct bilirubin", "bilirubin direct"), "mg/dL"),
+    "VLDL Cholesterol": (("vldl cholesterol",), "mg/dL"),
+    "Post-meal Glucose": (("post prandial blood sugar", "glucose post prandial", "ppbs"), "mg/dL"),
+    "Free T3": (("free t3", "ft3"), "pg/mL"),
+    "Free T4": (("free t4", "ft4"), "ng/dL"),
 }
 
 UNITS = (
     "g/dL", "cells/cumm", "lakh/cumm", "million/cumm", "mg/dL", "%",
     "µIU/mL", "ng/dL", "µg/dL", "U/L", "ng/mL", "pg/mL",
+    "fL", "pg", "mm/hr", "mg/L", "mmol/L", "mEq/L",
 )
 
 # Widest believable numbers for a result or a range limit, in the unit above.
@@ -42,4 +67,11 @@ LIMITS: dict[str, tuple[float, float]] = {
     "Creatinine": (0.1, 30), "Urea": (3, 500), "Uric Acid": (0.5, 30),
     "SGOT (AST)": (2, 10_000), "SGPT (ALT)": (2, 10_000),
     "Total Bilirubin": (0.05, 60), "Vitamin D": (2, 400), "Vitamin B12": (30, 5000),
+    "PCV": (5, 75), "MCV": (40, 160), "MCH": (10, 60), "MCHC": (20, 45),
+    "Neutrophils": (0, 100), "Lymphocytes": (0, 100), "Monocytes": (0, 100), "Eosinophils": (0, 100),
+    "ESR": (0, 200), "CRP": (0, 600), "Ferritin": (0.5, 100_000), "Serum Iron": (5, 1000),
+    "Calcium": (3, 20), "Sodium": (90, 200), "Potassium": (1, 12), "Chloride": (50, 170),
+    "Total Protein": (2, 15), "Albumin": (0.5, 8), "Alkaline Phosphatase": (5, 5000),
+    "Direct Bilirubin": (0, 40), "VLDL Cholesterol": (1, 500), "Post-meal Glucose": (20, 1000),
+    "Free T3": (0.2, 50), "Free T4": (0.05, 15),
 }

@@ -1,10 +1,18 @@
 import { useState } from 'react'
+import { api, LANGS, type Me } from '../../api'
 import type { ViewProps } from './Dashboard'
-import { LANGS } from './data'
 import { Title } from './parts'
 
-export function Settings({ person, setPerson }: ViewProps) {
-  const [shown, setShown] = useState(false)
+export function Settings({ person, setPerson, me, onSignOut }: ViewProps & { me: Me; onSignOut: () => void }) {
+  const [error, setError] = useState('')
+  const leave = async (path: string, method: string, body?: object) => {
+    try {
+      await api(path, method, body)
+      onSignOut()
+    } catch (problem) {
+      setError((problem as Error).message)
+    }
+  }
   return (
     <>
       <Title note="Your language and your details.">Settings</Title>
@@ -23,18 +31,22 @@ export function Settings({ person, setPerson }: ViewProps) {
           <section className="rounded-3xl bg-card p-6 sm:p-7">
             <h2 className="text-3xl">Your details</h2>
             <dl className="mt-3">
-              {[['Name', person.name], ['Mobile', shown ? '+91 98XXX XX210' : '+91 ••••• ••210']].map(([k, v]) => (
+              {[['Name', person.name], ['Mobile', me.phone]].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 border-b border-rule py-3">
                   <dt className="text-muted">{k}</dt>
                   <dd className="tnum font-semibold">{v}</dd>
                 </div>
               ))}
             </dl>
-            <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)} className="mt-4 min-h-11 rounded-full border border-plum px-5 text-sm font-semibold hover:bg-oat">{shown ? 'Hide my number' : 'Show my number'}</button>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <button type="button" onClick={() => leave('/auth/logout', 'POST')} className="min-h-11 rounded-full border border-plum px-5 text-sm font-semibold hover:bg-oat">Log out</button>
+              <button type="button" onClick={() => window.confirm('Delete your account and every document? This cannot be undone.') && leave('/me', 'DELETE', { confirm: 'delete my account' })} className="min-h-11 text-sm font-semibold text-emph underline underline-offset-4">Delete my account</button>
+            </div>
+            <p role="alert" className="mt-2 text-sm font-semibold text-emph">{error}</p>
           </section>
           <section className="rounded-3xl bg-lavender p-6 sm:p-7">
             <h2 className="text-3xl">Privacy, today</h2>
-            <p className="mt-2 leading-relaxed">This preview saves nothing and uploads nothing. Reload the page and your choices are gone. Account, export and delete controls will arrive with real accounts.</p>
+            <p className="mt-2 leading-relaxed">Your name, number, questions, documents and explanations are stored encrypted on this computer. Deleting your account removes them. Text goes to an AI service only when you press a button that says so.</p>
           </section>
         </div>
       </div>

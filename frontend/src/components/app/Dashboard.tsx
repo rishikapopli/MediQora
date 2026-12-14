@@ -1,17 +1,15 @@
 import { BookOpen, ChartLine, FileText, House, LogOut, MessageCircleQuestion, Pill, Settings as Cog } from 'lucide-react'
 import type { Dispatch, SetStateAction } from 'react'
+import type { Lang, Me } from '../../api'
 import type { Route } from '../../useRoute'
 import { Logo } from '../brand/Logo'
-import type { Lang } from './data'
 import { Glossary } from './Glossary'
 import { Medicines } from './Medicines'
+import { MyReports, MyTrends } from './Mine'
 import { Questions } from './Questions'
-import { Reports } from './Reports'
 import { Settings } from './Settings'
-import { Today } from './Today'
-import { Trends } from './Trends'
 
-export type Person = { name: string; lang: Lang; picked: number[]; own: string[] }
+export type Person = { name: string; lang: Lang; own: string[] }
 export type ViewProps = { person: Person; setPerson: Dispatch<SetStateAction<Person>> }
 
 const NAV = [
@@ -26,8 +24,14 @@ const NAV = [
 /* A phone bar fits five; the other two sit in the top corner there. */
 const TOP = ['trends', 'settings']
 
-export function Dashboard({ view, ...props }: ViewProps & { view: Route }) {
-  const Screen = { today: Today, reports: Reports, trends: Trends, medicines: Medicines, glossary: Glossary, questions: Questions, settings: Settings }[view as 'today']
+export function Dashboard({ view, me, onSignOut, notice, ...props }: ViewProps & { view: Route; me: Me; onSignOut: () => void; notice: string }) {
+  const screen =
+    view === 'trends' ? <MyTrends /> :
+    view === 'medicines' ? <Medicines {...props} /> :
+    view === 'glossary' ? <Glossary {...props} /> :
+    view === 'questions' ? <Questions {...props} /> :
+    view === 'settings' ? <Settings {...props} me={me} onSignOut={onSignOut} /> :
+    <MyReports key={view} {...props} greet={view === 'today'} />
   return (
     <div className="min-h-dvh bg-porcelain lg:grid lg:grid-cols-[15rem_1fr]">
       <aside className="on-dark sticky top-0 hidden h-dvh flex-col bg-plum p-4 text-porcelain lg:flex">
@@ -39,7 +43,7 @@ export function Dashboard({ view, ...props }: ViewProps & { view: Route }) {
             </a>
           ))}
         </nav>
-        <a href="#top" className="mt-auto flex min-h-12 items-center gap-3 rounded-full px-5 text-sm text-lavender hover:bg-porcelain/10"><LogOut size={17} aria-hidden /> Leave preview</a>
+        <a href="#top" className="mt-auto flex min-h-12 items-center gap-3 rounded-full px-5 text-sm text-lavender hover:bg-porcelain/10"><LogOut size={17} aria-hidden /> Back to website</a>
       </aside>
 
       <div className="min-w-0 pb-24 lg:pb-0">
@@ -52,9 +56,10 @@ export function Dashboard({ view, ...props }: ViewProps & { view: Route }) {
             <a href="#top" className="ml-2 text-sm font-semibold underline underline-offset-4">Leave</a>
           </span>
         </header>
-        <p className="bg-blush px-5 py-2 text-center text-xs font-semibold lg:px-8">Preview with made-up reports. Nothing is uploaded or saved.</p>
+        <p className="bg-blush px-5 py-2 text-center text-xs font-semibold lg:px-8">Early version on this computer. Always check numbers against your paper report.</p>
+        <p role="alert" className="px-5 text-center text-sm font-semibold text-emph">{notice}</p>
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 py-7 outline-none lg:px-10 lg:py-9">
-          <Screen {...props} />
+          {screen}
         </main>
       </div>
 

@@ -4,7 +4,7 @@ import { Dialog } from '../ui/Dialog'
 export type PanelId = 'privacy' | 'terms' | 'medical'
 
 const PANELS: Record<PanelId, { title: string; body: string[] }> = {
-  privacy: { title: 'Privacy, in this preview', body: ['This preview has no accounts, no analytics and no upload. What you tap or type, including on the Log in and Get started screens, stays in your browser and is gone when you reload.', 'A full privacy policy will be published before any real data is accepted.'] },
+  privacy: { title: 'Privacy, in this preview', body: ['This early version runs on your own computer and has no analytics. If you create an account, your name, mobile number, questions and reports are stored encrypted on this computer. You can delete them in Settings.', 'Nothing is sent to an AI service unless you ask for an explanation, and then only test names, numbers, ranges, age and sex.', 'A full privacy policy will be published before MediQora is offered to other people.'] },
   terms: { title: 'Terms', body: ['This is a demonstration with fictional data, offered for viewing only. No service is being provided yet.', 'Terms of service will be published before accounts open.'] },
   medical: { title: 'Medical disclaimer', body: ['MediQora explains and organises health information. It does not diagnose conditions, recommend treatment or replace a qualified doctor.', 'Everything shown here is made up. If you have urgent symptoms, contact a doctor or emergency services. In India, dial 112.'] },
 }

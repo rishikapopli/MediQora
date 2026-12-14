@@ -1,7 +1,7 @@
 import { Check, ExternalLink, Plus, Search } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { api, type Medicine } from '../../api'
 import type { ViewProps } from './Dashboard'
-import { MEDICINES } from './medicineList'
 import { Title } from './parts'
 
 function Block({ title, items, tone = 'border border-rule', children }: { title: string; items: string[]; tone?: string; children?: ReactNode }) {
@@ -18,9 +18,12 @@ function Block({ title, items, tone = 'border border-rule', children }: { title:
 
 export function Medicines({ person, setPerson }: ViewProps) {
   const [query, setQuery] = useState('')
-  const [chosen, setChosen] = useState(MEDICINES[0].name)
+  const [chosen, setChosen] = useState('')
+  const [medicines, setMedicines] = useState<Medicine[]>()
+  const [error, setError] = useState('')
+  useEffect(() => void api<{ medicines: Medicine[] }>('/medicines').then((d) => setMedicines(d.medicines), (e: Error) => setError(e.message)), [])
   const q = query.trim().toLowerCase()
-  const found = MEDICINES.filter((m) => `${m.name} ${m.also ?? ''} ${m.kind} ${m.uses.join(' ')} ${m.symptoms.join(' ')}`.toLowerCase().includes(q))
+  const found = (medicines ?? []).filter((m) => `${m.name} ${m.also ?? ''} ${m.kind} ${m.uses.join(' ')} ${m.symptoms.join(' ')}`.toLowerCase().includes(q))
   const med = found.find((m) => m.name === chosen) ?? found[0]
   const question = med && `Can you tell me about ${med.name}, and whether it matters for me?`
   const added = !!question && person.own.includes(question)
@@ -35,8 +38,10 @@ export function Medicines({ person, setPerson }: ViewProps) {
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Name, use or symptom, such as heartburn" className="min-h-14 w-full rounded-full border border-rule bg-card pr-5 pl-13 text-lg" />
       </label>
 
-      {!med ? (
-        <p role="status" className="rounded-3xl bg-card p-7">“{query}” is not in this sample list of {MEDICINES.length} medicines. Ask your pharmacist or doctor about it.</p>
+      {!medicines ? (
+        <p role="status" className="rounded-3xl bg-card p-7">{error || 'Loading…'}</p>
+      ) : !med ? (
+        <p role="status" className="rounded-3xl bg-card p-7">“{query}” is not in this sample list of {medicines.length} medicines. Ask your pharmacist or doctor about it.</p>
       ) : (
         <div className="grid items-start gap-5 lg:grid-cols-[18rem_1fr]">
           <ul className="flex gap-2 overflow-x-auto pb-2 lg:block lg:space-y-1 lg:overflow-visible lg:rounded-3xl lg:bg-card lg:p-3">

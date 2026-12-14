@@ -30,22 +30,12 @@ Shared sample values are in `src/components/sections/sample.ts`.
 
 ## Pages
 
-`#/login` and `#/start` (`src/components/auth/`) are screens only: mobile number
-and one-time code, no password. No code is sent, nothing is stored and no account
-is created. The backend must add real code delivery, rate limits and sessions.
-`#/app` (`src/components/app/`) is the dashboard: home, reports, trends,
-medicine research, glossary, questions and settings, all on made-up data in `data.ts`. State lives in memory
-only. It is open to anyone; the backend must require a real session, and must
-replace the hand-written explanations.
+`#/login` and `#/start` (`src/components/auth/`) sign in with a mobile number and code.
+`#/app` (`src/components/app/`) needs a session and shows only the signed-in person's data:
+documents, explanations, MedTranslate, trends, medicines, glossary, questions and settings.
+There is no sample data in the dashboard; `src/api.ts` is the only door to the backend.
 
-Medicine entries (`medicineList.ts`, no doses, summarised from NHS pages) and glossary words
-(`terms.ts`) are hand-written and need review by a pharmacist or clinician.
+    cd ../backend && .venv/bin/python -m mediqora
 
-Next: the backend.
-
-## Before this goes public
-
-- Terms and privacy text are short placeholders for a preview, not legal documents.
-- The privacy section describes how the product is being designed, not what exists.
-- The plain-language wording needs review by a clinician.
-- Hindi and Punjabi text needs checking by a fluent speaker.
+Without it, sign-in says the backend is not running. The sample values on the landing page
+are illustrations only.

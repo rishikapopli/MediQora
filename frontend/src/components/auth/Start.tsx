@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { api, ApiError, type Me } from '../../api'
 import type { Pose } from '../character/Guide'
 import type { PanelId } from '../sections/Panels'
 import { Code } from './Code'
@@ -8,24 +9,47 @@ import { Shell } from './Shell'
 const LANGUAGES = [['English', 'Plain words', 'en'], ['हिन्दी', 'आसान शब्द', 'hi'], ['ਪੰਜਾਬੀ', 'ਸੌਖੇ ਸ਼ਬਦ', 'pa']] as const
 const GUIDE: [string, Pose][] = [['Let’s begin with you.', 'listen'], ['A quick check that it is you.', 'note'], ['Which words feel like home?', 'show'], ['Two things to agree on.', 'explain'], ['You are all set.', 'listen']]
 
-export function Start({ onOpen, onDone }: { onOpen: (p: PanelId) => void; onDone: (name: string, lang: 'en' | 'hi' | 'pa') => void }) {
+export function Start({ onOpen, onSignedIn }: { onOpen: (p: PanelId) => void; onSignedIn: (me: Me) => void }) {
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
   const [mobile, setMobile] = useState('')
   const [language, setLanguage] = useState(0)
   const [agreed, setAgreed] = useState([false, false])
+  const [code, setCode] = useState('')
+  const [account, setAccount] = useState<Me>()
   const [errors, setErrors] = useState<{ name?: string; mobile?: string; agree?: string }>({})
 
-  const aboutYou = (e: FormEvent) => {
+  const aboutYou = async (e: FormEvent) => {
     e.preventDefault()
     const next = { name: name.trim() ? undefined : 'Tell us what to call you.', mobile: isMobile(mobile) ? undefined : 'Enter a ten-digit Indian mobile number.' }
     setErrors(next)
-    if (!next.name && !next.mobile) setStep(1)
+    if (next.name || next.mobile) return
+    try {
+      await api('/auth/code', 'POST', { phone: mobile })
+      setStep(1)
+    } catch (problem) {
+      setErrors({ mobile: (problem as Error).message })
+    }
   }
-  const agree = (e: FormEvent) => {
+  // Without consent the server answers 409 for a new number: the code is right, so carry on.
+  const checkCode = async (entered: string) => {
+    try {
+      onSignedIn(await api<Me>('/auth/verify', 'POST', { phone: mobile, code: entered }))
+    } catch (problem) {
+      if (!(problem instanceof ApiError && problem.status === 409)) throw problem
+      setCode(entered)
+      setStep(2)
+    }
+  }
+  const agree = async (e: FormEvent) => {
     e.preventDefault()
-    if (agreed.every(Boolean)) setStep(4)
-    else setErrors({ agree: 'Please tick both to continue.' })
+    if (!agreed.every(Boolean)) return setErrors({ agree: 'Please tick both to continue.' })
+    try {
+      setAccount(await api<Me>('/auth/verify', 'POST', { phone: mobile, code, name, lang: LANGUAGES[language][2], consent: true }))
+      setStep(4)
+    } catch (problem) {
+      setErrors({ agree: `${(problem as Error).message} Go back to the start to get a new code.` })
+    }
   }
   const link = (id: PanelId, text: string) => <button type="button" onClick={() => onOpen(id)} className="font-semibold underline underline-offset-4">{text}</button>
 
@@ -47,7 +71,7 @@ export function Start({ onOpen, onDone }: { onOpen: (p: PanelId) => void; onDone
         </form>
       )}
 
-      {step === 1 && <Code mobile={mobile} onBack={() => setStep(0)} onDone={() => setStep(2)} />}
+      {step === 1 && <Code mobile={mobile} onBack={() => setStep(0)} onDone={checkCode} />}
 
       {step === 2 && (
         <form onSubmit={(e) => (e.preventDefault(), setStep(3))} className="space-y-5">
@@ -83,7 +107,7 @@ export function Start({ onOpen, onDone }: { onOpen: (p: PanelId) => void; onDone
 
       {step === 4 && (
         <div>
-          <Heading title={`Hello, ${name.trim()}.`}>No account has been created. You can look around the dashboard with made-up reports.</Heading>
+          <Heading title={`Hello, ${name.trim()}.`}>Your account is ready. Add a report to see what it says.</Heading>
           <dl className="mb-8">
             {[['Mobile', `+91 ${mobile}`], ['Explanations in', LANGUAGES[language][0]]].map(([k, v]) => (
               <div key={k} className="flex justify-between border-t border-rule py-3 last:border-b">
@@ -92,7 +116,7 @@ export function Start({ onOpen, onDone }: { onOpen: (p: PanelId) => void; onDone
               </div>
             ))}
           </dl>
-          <button type="button" onClick={() => onDone(name.trim(), LANGUAGES[language][2])} className="inline-flex min-h-14 items-center rounded-full bg-plum px-8 font-semibold text-porcelain hover:bg-plum-soft">Open the dashboard</button>
+          <button type="button" onClick={() => account && onSignedIn(account)} className="inline-flex min-h-14 items-center rounded-full bg-plum px-8 font-semibold text-porcelain hover:bg-plum-soft">Open the dashboard</button>
         </div>
       )}
     </Shell>

@@ -21,7 +21,7 @@ export function Shell({ says, pose, children }: { says: string; pose: Pose; chil
           </p>
           {children}
         </main>
-        <p className="text-center text-xs text-muted">Early preview. Nothing you type here is sent or saved.</p>
+        <p className="text-center text-xs text-muted">Early preview running on this computer. Please do not rely on it for medical decisions.</p>
       </div>
 
       <aside aria-hidden className="hero-wall sticky top-0 hidden h-dvh flex-col justify-end overflow-hidden lg:flex">
