@@ -7,7 +7,7 @@ import re
 from difflib import SequenceMatcher
 
 from .errors import Problem
-from .naming import INDIAN_NAME, ingredients as from_composition, looks_like_composition, us_name
+from .naming import INDIAN_NAME, ingredients as from_composition, looks_like_composition, plain_name, us_name
 from .sources import Sources
 
 RXNAV = "https://rxnav.nlm.nih.gov/REST"
@@ -71,7 +71,7 @@ class Medicines:
     def identify(self, name: str) -> dict | None:
         """An exact name (generic or brand) to one RxNorm concept. Misspellings are never guessed for you."""
         asked = clean(name)
-        name = clean(us_name(asked))
+        name = clean(us_name(plain_name(asked)))
         ids = self._rx("rxcui.json", name=name, search=2).get("idGroup", {}).get("rxnormId")
         if not ids:
             return None

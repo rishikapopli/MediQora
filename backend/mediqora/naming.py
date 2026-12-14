@@ -33,6 +33,15 @@ def us_name(name: str) -> str:
     return US_NAME.get(" ".join(name.lower().split()), name)
 
 
+def plain_name(text: str) -> str:
+    """'Tab. Paracetamol 650' -> 'Paracetamol': the strength and dose form are not part of the name."""
+    name = re.sub(r"(?i)^\s*(?:tab|tablet|cap|capsule|syp|syrup|inj)\b\.?\s*", "", text)
+    name = STRENGTH.sub(" ", name)
+    name = re.sub(r"(?i)\b(?:tablets?|capsules?|syrup|injection|drops|IP|BP|USP)\b", " ", name)
+    name = re.sub(r"(?<!\b[bB])\s+\d{2,4}\s*$", "", name.rstrip())
+    return " ".join(name.split()) or text.strip()
+
+
 def looks_like_composition(text: str) -> bool:
     return bool(re.search(r"\+|(?i:\bcomposition\b|\bcontains\b)|\b(?:IP|BP|USP)\b|\d\s*(?i:mg|mcg|µg)\b", text))
 
