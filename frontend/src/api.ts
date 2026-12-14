@@ -28,10 +28,59 @@ export type Result = {
 export type Analysis = { results: Result[]; counts: Record<Status, number>; questions: string[]; note: string }
 export type Trends = { tests: Record<string, { date: string; value: number; unit: string | null; status: Status }[]> }
 export type AiStatus = { text: string[]; voice: boolean }
-export type Term = { term: string; hi: string; pa: string; meaning: Record<Lang, string> }
+export type Term = {
+  id: string; term: string; full: string; aka: string[]; type: string; category: string; say: string
+  hi: string; pa: string; meaning: Record<Lang, string>
+}
+export type Glossary = { terms: Term[]; suggestions: string[]; categories: Record<string, string>; types: Record<string, string> }
+export type SourceRef = { title: string; url: string; publisher: string; date: string }
+export type TermDetail = {
+  term: Term | null; title: string; related: { id: string; term: string }[]; range_note: string; attention: string; problem: string
+  profile: { sections: { heading: string; paragraphs: string[] }[]; references: string[]; source: SourceRef } | null
+}
+export type Found = { results: { rxcui: string | null; name: string; note: string }[]; suggestions: string[]; missed?: string[]; page: number; more: boolean; source: string }
 export type Medicine = {
-  name: string; also?: string; slug: string; kind: string; uses: string[]; symptoms: string[]; precautions: string[]
-  common: string[]; serious: string[]; mixing: string[]; food: string; pregnancy: string
+  rxcui: string; name: string; indian_name: string | null; ingredients: string[]; classes: string[]; brands: string[]; products: string[]; manufacturer: string | null
+  sections: { key: string; heading: string; text: string; cut: boolean }[]; source: SourceRef | null
+  links: { title: string; url: string }[]; india: { status: string; links: { title: string; url: string }[] }
+}
+export type Check = {
+  identified: { asked: string; rxcui: string; name: string; ingredients: string[]; has_label: boolean }[]
+  unidentified: { name: string; suggestions: string[] }[]
+  pairs: {
+    between: string[]; status: 'known' | 'potential' | 'insufficient' | 'none_found'; explanation: string; same_ingredient: string[]
+    evidence: { section: string; quote: string; label_of: string }[]; sources: { title: string; url: string }[]
+  }[]
+  notes: { medicine: string; food: { section: string; quote: string }[]; conditions: { section: string; quote: string; condition: string }[]; source: { title: string; url: string } }[]
+  note: string
+}
+export type Paper = {
+  id: string; title: string; date: string; journal: string; doi: string | null; url: string; retracted: boolean
+  kind: { key: string; label: string; shows: string; limits: string }; abstract: string; summary: string; summary_is: string
+}
+export type Papers = { results: Paper[]; total: number; page: number; more: boolean; source: string }
+export type Trial = {
+  id: string; title: string; status: string; start: string | null; updated: string | null; type: string; phases: string[]
+  has_results: boolean; conditions: string[]; summary: string; url: string; limits: string
+}
+export type Trials = { results: Trial[]; total: number; next: string | null; source: string }
+export type Answer = {
+  points: { text: string; sources: string[] }[]; not_covered: string[]; enough: 'yes' | 'partly' | 'no'; note: string
+  sources: { id: string; kind: string; title: string; url: string; date: string; quote: string; used: boolean }[]
+}
+export type Explanation = {
+  summary: string; points: { heading: string; text: string }[]; ask_doctor: string[]; not_covered: string[]
+  lang: Lang; title: string; url: string; note: string
+}
+export type ReportAnswer = {
+  points: { heading: string; text: string; sources: string[] }[]; ask_doctor: string[]; not_covered: string[]; enough: 'yes' | 'partly' | 'no'
+  lang: Lang; question: string; urgent: string[]; note: string; sources: Answer['sources']
+}
+export type Saved = { ref: string; title: string; note: string }
+export type Context = {
+  links: Record<string, { id: string; term: string }>
+  patterns: { test: string; status: 'low' | 'high'; term: { id: string; term: string } | null }[][]
+  note: string
 }
 
 export class ApiError extends Error {

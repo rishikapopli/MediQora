@@ -17,6 +17,7 @@ class FakeProvider:
         payload = json.loads(prompt.split("\n\nYour last answer")[0])
         self.requests.append({"system": system, "payload": payload})
         lang = payload["language"].split()[0]
+        mark = {"English": "", "Hindi": " अनुवाद", "Punjabi": " ਅਨੁਵਾਦ"}[lang]
         if "results" in payload:
             answer = {
                 "summary": f"({lang}) Summary. {self.extra}",
@@ -31,7 +32,7 @@ class FakeProvider:
         else:
             translated = lang != "English"
             answer = {
-                "lines": [{"id": x["id"], "translation": (f"({lang}) " if translated else "") + x["text"], "plain": f"({lang}) plain words {self.extra}"} for x in payload["lines"]],
+                "lines": [{"id": x["id"], "translation": (f"({lang}) " if translated else "") + x["text"] + mark, "plain": f"({lang}) plain words {self.extra}"} for x in payload["lines"]],
                 "summary": f"({lang}) Summary.",
             }
             if self.spoil:

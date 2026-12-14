@@ -31,7 +31,9 @@ def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
             return json.loads(response.read())
     except urllib.error.HTTPError as error:
         raise Failed(f"HTTP {error.code}", retry=error.code == 429 or error.code >= 500)
-    except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as error:
+    except TimeoutError:
+        raise Failed("timed out", retry=False)  # waiting again rarely helps: try the next model
+    except (urllib.error.URLError, ConnectionError, ValueError) as error:
         raise Failed(type(error).__name__, retry=True)
 
 
@@ -39,13 +41,12 @@ class Gemini:
     name = "gemini"
     BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
-    def __init__(self, key: str, post=_post):
-        self.key, self.post = key, post
-        self.model = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
+    def __init__(self, key: str, post=_post, model: str = "gemini-3.1-flash-lite"):
+        self.key, self.post, self.model = key, post, model
         self.voice_model = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
 
     def _call(self, model: str, body: dict) -> dict:
-        data = self.post(f"{self.BASE}/{model}:generateContent", body, {"x-goog-api-key": self.key}, 120)
+        data = self.post(f"{self.BASE}/{model}:generateContent", body, {"x-goog-api-key": self.key}, 60)
         try:
             candidate = data["candidates"][0]
             if candidate.get("finishReason", "STOP") != "STOP":
@@ -133,7 +134,9 @@ class Service:
     def _from_environment() -> list:
         providers = []
         if key := os.environ.get("GEMINI_API_KEY"):
-            providers.append(Gemini(key))
+            # Tried in order, so one busy model does not stop the feature.
+            models = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite,gemini-3.8-flash,gemini-4-hydrogen")
+            providers += [Gemini(key, model=m.strip()) for m in models.split(",") if m.strip()]
         if os.environ.get("ANTHROPIC_API_KEY"):
             try:
                 import anthropic
@@ -144,14 +147,17 @@ class Service:
         return providers
 
     def status(self) -> dict:
-        return {"text": [p.name for p in self.providers], "voice": any(hasattr(p, "speak") for p in self.providers)}
+        return {"text": list(dict.fromkeys(p.name for p in self.providers)), "voice": any(hasattr(p, "speak") for p in self.providers)}
 
     def _attempt(self, providers: list, call):
         if not providers:
             raise Problem(503, NOT_SET_UP)
+        rejected, give_up = False, time.monotonic() + 100  # nobody waits longer than this
         for provider in providers:
             feedback = ""
             for attempt in range(3):
+                if time.monotonic() > give_up:
+                    break
                 try:
                     return call(provider, feedback), provider.name
                 except Failed as error:
@@ -161,8 +167,10 @@ class Service:
                     self.wait(2**attempt)
                 except ValueError as error:  # the answer did not pass our checks: say why and ask again
                     log.error("%s answer rejected: %s", provider.name, error)
+                    rejected = True
                     feedback = f"\n\nYour last answer was rejected: {error}. Follow the rules exactly."
-        raise Problem(502, "The AI service could not give an answer that passed our checks. Please try again.")
+        raise Problem(502, "The AI service gave answers that failed our safety checks, so nothing is shown. Please try again."
+                      if rejected else "The AI service is busy or did not answer. Please try again in a few minutes.")
 
     def generate(self, system: str, payload: dict, schema: dict, check) -> tuple[dict, str]:
         prompt = json.dumps(payload, ensure_ascii=False)

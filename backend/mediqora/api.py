@@ -7,8 +7,14 @@ from http import HTTPStatus
 from http.cookies import CookieError, SimpleCookie
 from urllib.parse import parse_qs
 
-from . import ai, analyse, auth, interpret, knowledge, read, reports, translate
+from . import ai, analyse, auth, glossary, interactions, interpret, library, read, reports, translate
+from .glossary import Glossary
+from .medicines import Medicines
+from .rag import Rag
+from .research import Research
+from .sources import Sources
 from .errors import Problem
+from .explain import Explain
 from .store import Store
 
 log = logging.getLogger("mediqora")
@@ -16,8 +22,10 @@ COOKIE = "mq_session"
 
 
 class Api:
-    def __init__(self, store: Store, deliver, origins: tuple[str, ...], secure_cookie: bool = True, service: ai.Service | None = None):
+    def __init__(self, store: Store, deliver, origins: tuple[str, ...], secure_cookie: bool = True, service: ai.Service | None = None, sources: Sources | None = None):
         self.ai = service or ai.Service()
+        sources = sources or Sources(store)
+        self.words, self.drugs, self.research = Glossary(sources), Medicines(sources), Research(sources)
         self.store, self.deliver, self.origins, self.secure = store, deliver, origins, secure_cookie
         self.routes = [
             (method, re.compile(pattern), handler)
@@ -38,7 +46,21 @@ class Api:
                 ("GET", r"/api/reports/([\w-]+)/analysis", self.analysis),
                 ("GET", r"/api/status", self.status),
                 ("GET", r"/api/glossary", self.glossary),
+                ("GET", r"/api/glossary/entry", self.glossary_entry),
+                ("GET", r"/api/glossary/topics", self.glossary_topics),
                 ("GET", r"/api/medicines", self.medicines),
+                ("GET", r"/api/medicines/(\d+)", self.medicine),
+                ("POST", r"/api/interactions", self.interactions),
+                ("GET", r"/api/research/papers", self.papers),
+                ("GET", r"/api/research/trials", self.trials),
+                ("POST", r"/api/translate", self.translate_public),
+                ("POST", r"/api/ask", self.ask),
+                ("POST", r"/api/explain", self.explain),
+                ("POST", r"/api/reports/([\w-]+)/ask", self.ask_report),
+                ("GET", r"/api/library/(\w+)", self.library_list),
+                ("POST", r"/api/library/(\w+)", self.library_add),
+                ("DELETE", r"/api/library/(\w+)", self.library_remove),
+                ("GET", r"/api/reports/([\w-]+)/context", self.context),
                 ("GET", r"/api/reports/([\w-]+)/file", self.file),
                 ("POST", r"/api/reports/([\w-]+)/interpret", self.interpret),
                 ("GET", r"/api/reports/([\w-]+)/translation-preview", self.translation_preview),
@@ -204,7 +226,8 @@ class Api:
     def export(self, environ, headers):
         user_id = self.user(environ)
         profile = self.profile(user_id)
-        return {"profile": profile, "questions": self.stored_questions(user_id), "reports": reports.all_for(self.store, user_id)}
+        return {"profile": profile, "questions": self.stored_questions(user_id), "reports": reports.all_for(self.store, user_id),
+                "library": {kind: library.items(self.store, user_id, kind) for kind in library.KINDS}}
 
     def list_reports(self, environ, headers):
         return {"reports": reports.all_for(self.store, self.user(environ))}
@@ -251,11 +274,124 @@ class Api:
     def status(self, environ, headers):
         return self.ai.status()
 
+    def params(self, environ) -> dict:
+        return {k: v[0] for k, v in parse_qs(environ.get("QUERY_STRING", "")).items()}
+
+    def seeker(self, environ) -> int:
+        """Signed in, and not asking the public sources too fast."""
+        user_id = self.user(environ)
+        if not self.store.allow(f"sources:{user_id}", 150, 600):
+            raise Problem(429, "Too many searches. Please wait a few minutes.")
+        return user_id
+
+    def page(self, params: dict) -> int:
+        return int(params["page"]) if params.get("page", "").isdigit() else 1
+
     def glossary(self, environ, headers):
-        return {"terms": knowledge.glossary()}
+        q = self.params(environ)
+        return glossary.search(q.get("q", ""), q.get("category", ""), q.get("type", ""))
+
+    def glossary_entry(self, environ, headers):
+        self.seeker(environ)
+        return self.words.detail(self.params(environ).get("id", ""))
+
+    def glossary_topics(self, environ, headers):
+        self.seeker(environ)
+        found = self.words.topics(self.params(environ).get("q", ""))
+        return {"topics": [{"id": "topic:" + t["title"], "title": t["title"], "url": t["url"]} for t in found], "source": "MedlinePlus, US National Library of Medicine"}
 
     def medicines(self, environ, headers):
-        return {"medicines": knowledge.medicines()}
+        self.seeker(environ)
+        q = self.params(environ)
+        return self.drugs.search(q.get("q", ""), q.get("by", "name"), self.page(q))
+
+    def medicine(self, environ, headers, rxcui):
+        self.seeker(environ)
+        return self.drugs.profile(rxcui)
+
+    def interactions(self, environ, headers):
+        self.seeker(environ)
+        body = self.json_body(environ)
+        return interactions.check(self.drugs, body.get("medicines"), body.get("conditions") or [])
+
+    def papers(self, environ, headers):
+        self.seeker(environ)
+        q = self.params(environ)
+        return self.research.papers(q.get("q", ""), q.get("type", ""), self.page(q), q.get("india") == "1")
+
+    def trials(self, environ, headers):
+        self.seeker(environ)
+        q = self.params(environ)
+        return self.research.trials(q.get("q", ""), q.get("india") == "1", q.get("token", ""))
+
+    def translate_public(self, environ, headers):
+        """Explain and translate text that came from a public source, such as a label section."""
+        user_id = self.seeker(environ)
+        body = self.json_body(environ, 40_000)
+        text, lang = body.get("text"), body.get("lang") or self.profile(user_id)["lang"]
+        if not isinstance(text, str) or not text.strip():
+            raise Problem(400, "There is no text to explain.")
+        self.allowed(environ, user_id, body)
+        lines, size = [], 0
+        for sentence in re.split(r"(?<=[.!?])\s+|\n+|\s*[•■]\s*", text):
+            sentence = " ".join(sentence.split())
+            if sentence:
+                if len(lines) == 40 or size + len(sentence) > 3500:
+                    break
+                lines.append(sentence)
+                size += len(sentence)
+        if not lines:
+            raise Problem(413, "That text is too long to explain at once.")
+        names = [n for n in body.get("names") or [] if isinstance(n, str) and 2 < len(n) <= 60][:12]
+        result = translate.translate("\n".join(lines), "", lang, self.ai, private=False, names=names)
+        return {**result, "cut": size < len(" ".join(text.split())) - len(lines) * 3}
+
+    def ask(self, environ, headers):
+        user_id = self.seeker(environ)
+        body = self.json_body(environ)
+        self.allowed(environ, user_id, body)
+        rag = Rag(self.ai, self.words, self.drugs, self.research)
+        return rag.ask(body.get("question"), body.get("lang") or self.profile(user_id)["lang"], self.profile(user_id)["name"])
+
+    def explain(self, environ, headers):
+        user_id = self.seeker(environ)
+        body = self.json_body(environ)
+        self.allowed(environ, user_id, body)
+        explainer = Explain(self.ai, self.words, self.drugs, self.research)
+        return explainer.explain(body.get("kind"), body.get("ref"), body.get("lang") or self.profile(user_id)["lang"])
+
+    def ask_report(self, environ, headers, report_id):
+        """An analysis of one report, or an answer about it, from the report and public sources."""
+        user_id = self.seeker(environ)
+        body = self.json_body(environ)
+        lang = body.get("lang") or self.profile(user_id)["lang"]
+        question = body.get("question") or ""
+        report, analysis = self.analysed(user_id, report_id)
+        key = f"rag:{lang}"
+        if not question and key in report["ai"]:
+            return report["ai"][key]
+        self.allowed(environ, user_id, body)
+        rag = Rag(self.ai, self.words, self.drugs, self.research)
+        result = rag.report(report, analysis, question, lang, self.profile(user_id)["name"])
+        if not question:
+            reports.keep_ai(self.store, user_id, report_id, key, result)
+        return result
+
+    def library_list(self, environ, headers, kind):
+        return {"items": library.items(self.store, self.user(environ), kind)}
+
+    def library_add(self, environ, headers, kind):
+        user_id = self.user(environ)
+        body = self.json_body(environ)
+        return library.add(self.store, user_id, kind, body.get("ref"), body.get("title"), body.get("note", ""))
+
+    def library_remove(self, environ, headers, kind):
+        library.remove(self.store, self.user(environ), kind, self.params(environ).get("ref"))
+        return {"ok": True}
+
+    def context(self, environ, headers, report_id):
+        _, analysis = self.analysed(self.user(environ), report_id)
+        return glossary.for_report(analysis["results"])
 
     def file(self, environ, headers, report_id):
         return reports.original(self.store, self.user(environ), report_id)

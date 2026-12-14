@@ -1,0 +1,272 @@
+[
+ {
+  "term": "Acute",
+  "hi": "तीव्र",
+  "pa": "ਤੀਬਰ",
+  "meaning": {
+   "en": "Started suddenly, and usually not long-lasting.",
+   "hi": "अचानक शुरू हुआ, और आमतौर पर लंबे समय तक नहीं रहता।",
+   "pa": "ਅਚਾਨਕ ਸ਼ੁਰੂ ਹੋਇਆ, ਅਤੇ ਆਮ ਤੌਰ 'ਤੇ ਬਹੁਤਾ ਸਮਾਂ ਨਹੀਂ ਰਹਿੰਦਾ।"
+  }
+ },
+ {
+  "term": "Anaemia",
+  "hi": "खून की कमी",
+  "pa": "ਖੂਨ ਦੀ ਕਮੀ",
+  "meaning": {
+   "en": "Less haemoglobin or fewer red blood cells than usual, so the blood carries less oxygen.",
+   "hi": "हीमोग्लोबिन या लाल रक्त कोशिकाएँ सामान्य से कम होना, जिससे खून कम ऑक्सीजन ले जाता है।",
+   "pa": "ਹੀਮੋਗਲੋਬਿਨ ਜਾਂ ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲ ਆਮ ਨਾਲੋਂ ਘੱਟ ਹੋਣਾ, ਜਿਸ ਨਾਲ ਖੂਨ ਘੱਟ ਆਕਸੀਜਨ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।"
+  }
+ },
+ {
+  "term": "Antibiotic",
+  "hi": "एंटीबायोटिक",
+  "pa": "ਐਂਟੀਬਾਇਓਟਿਕ",
+  "meaning": {
+   "en": "A medicine against bacteria. It does nothing to viruses.",
+   "hi": "बैक्टीरिया के ख़िलाफ़ दवा। यह वायरस पर काम नहीं करती।",
+   "pa": "ਬੈਕਟੀਰੀਆ ਦੇ ਵਿਰੁੱਧ ਦਵਾਈ। ਇਹ ਵਾਇਰਸ 'ਤੇ ਕੰਮ ਨਹੀਂ ਕਰਦੀ।"
+  }
+ },
+ {
+  "term": "Benign",
+  "hi": "सौम्य (कैंसर नहीं)",
+  "pa": "ਸਧਾਰਨ (ਕੈਂਸਰ ਨਹੀਂ)",
+  "meaning": {
+   "en": "Not cancer.",
+   "hi": "कैंसर नहीं है।",
+   "pa": "ਕੈਂਸਰ ਨਹੀਂ ਹੈ।"
+  }
+ },
+ {
+  "term": "Biopsy",
+  "hi": "बायोप्सी",
+  "pa": "ਬਾਇਓਪਸੀ",
+  "meaning": {
+   "en": "A small sample of tissue taken to be looked at closely.",
+   "hi": "जाँच के लिए शरीर के ऊतक का छोटा टुकड़ा लेना।",
+   "pa": "ਜਾਂਚ ਲਈ ਸਰੀਰ ਦੇ ਟਿਸ਼ੂ ਦਾ ਛੋਟਾ ਟੁਕੜਾ ਲੈਣਾ।"
+  }
+ },
+ {
+  "term": "Blood pressure",
+  "hi": "रक्तचाप",
+  "pa": "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ",
+  "meaning": {
+   "en": "How hard your blood pushes on the walls of your blood vessels.",
+   "hi": "खून नसों की दीवारों पर कितना ज़ोर डालता है।",
+   "pa": "ਖੂਨ ਨਾੜੀਆਂ ਦੀਆਂ ਕੰਧਾਂ 'ਤੇ ਕਿੰਨਾ ਜ਼ੋਰ ਪਾਉਂਦਾ ਹੈ।"
+  }
+ },
+ {
+  "term": "Cholesterol",
+  "hi": "कोलेस्ट्रॉल",
+  "pa": "ਕੋਲੈਸਟ੍ਰੋਲ",
+  "meaning": {
+   "en": "A fat in the blood. The body needs some; too much can narrow blood vessels.",
+   "hi": "खून में मौजूद एक चर्बी। शरीर को थोड़ी चाहिए; बहुत ज़्यादा होने पर नसें सिकुड़ सकती हैं।",
+   "pa": "ਖੂਨ ਵਿੱਚ ਇੱਕ ਚਰਬੀ। ਸਰੀਰ ਨੂੰ ਥੋੜ੍ਹੀ ਚਾਹੀਦੀ ਹੈ; ਬਹੁਤ ਜ਼ਿਆਦਾ ਹੋਣ 'ਤੇ ਨਾੜੀਆਂ ਤੰਗ ਹੋ ਸਕਦੀਆਂ ਹਨ।"
+  }
+ },
+ {
+  "term": "Chronic",
+  "hi": "दीर्घकालिक",
+  "pa": "ਲੰਮੇ ਸਮੇਂ ਦਾ",
+  "meaning": {
+   "en": "Lasting a long time. It does not mean severe.",
+   "hi": "लंबे समय तक रहने वाला। इसका मतलब गंभीर नहीं है।",
+   "pa": "ਲੰਮੇ ਸਮੇਂ ਤੱਕ ਰਹਿਣ ਵਾਲਾ। ਇਸ ਦਾ ਮਤਲਬ ਗੰਭੀਰ ਨਹੀਂ ਹੈ।"
+  }
+ },
+ {
+  "term": "Clinical correlation",
+  "hi": "लक्षणों के साथ मिलान",
+  "pa": "ਲੱਛਣਾਂ ਨਾਲ ਮਿਲਾਣ",
+  "meaning": {
+   "en": "The result should be read together with how you feel and what the doctor finds.",
+   "hi": "नतीजे को आपकी तबीयत और डॉक्टर की जाँच के साथ मिलाकर समझना चाहिए।",
+   "pa": "ਨਤੀਜੇ ਨੂੰ ਤੁਹਾਡੀ ਤਬੀਅਤ ਅਤੇ ਡਾਕਟਰ ਦੀ ਜਾਂਚ ਨਾਲ ਮਿਲਾ ਕੇ ਸਮਝਣਾ ਚਾਹੀਦਾ ਹੈ।"
+  }
+ },
+ {
+  "term": "Deficiency",
+  "hi": "कमी",
+  "pa": "ਘਾਟ",
+  "meaning": {
+   "en": "Not enough of something the body needs.",
+   "hi": "शरीर को ज़रूरी किसी चीज़ का कम होना।",
+   "pa": "ਸਰੀਰ ਨੂੰ ਲੋੜੀਂਦੀ ਕਿਸੇ ਚੀਜ਼ ਦਾ ਘੱਟ ਹੋਣਾ।"
+  }
+ },
+ {
+  "term": "Diagnosis",
+  "hi": "रोग की पहचान",
+  "pa": "ਬਿਮਾਰੀ ਦੀ ਪਛਾਣ",
+  "meaning": {
+   "en": "A doctor’s conclusion about what is causing a problem.",
+   "hi": "समस्या का कारण क्या है, इस पर डॉक्टर का निष्कर्ष।",
+   "pa": "ਸਮੱਸਿਆ ਦਾ ਕਾਰਨ ਕੀ ਹੈ, ਇਸ ਬਾਰੇ ਡਾਕਟਰ ਦਾ ਸਿੱਟਾ।"
+  }
+ },
+ {
+  "term": "Echocardiogram",
+  "hi": "दिल का अल्ट्रासाउंड",
+  "pa": "ਦਿਲ ਦਾ ਅਲਟਰਾਸਾਊਂਡ",
+  "meaning": {
+   "en": "An ultrasound picture of the heart.",
+   "hi": "दिल की अल्ट्रासाउंड तस्वीर।",
+   "pa": "ਦਿਲ ਦੀ ਅਲਟਰਾਸਾਊਂਡ ਤਸਵੀਰ।"
+  }
+ },
+ {
+  "term": "Ferritin",
+  "hi": "फेरिटिन",
+  "pa": "ਫੈਰੀਟਿਨ",
+  "meaning": {
+   "en": "A protein that shows how much iron the body has stored.",
+   "hi": "एक प्रोटीन जो बताता है कि शरीर में कितना आयरन जमा है।",
+   "pa": "ਇੱਕ ਪ੍ਰੋਟੀਨ ਜੋ ਦੱਸਦਾ ਹੈ ਕਿ ਸਰੀਰ ਵਿੱਚ ਕਿੰਨਾ ਆਇਰਨ ਜਮ੍ਹਾਂ ਹੈ।"
+  }
+ },
+ {
+  "term": "Follow-up",
+  "hi": "दोबारा जाँच",
+  "pa": "ਦੁਬਾਰਾ ਜਾਂਚ",
+  "meaning": {
+   "en": "Another visit or test later, to see how things are going.",
+   "hi": "हालत देखने के लिए बाद में फिर मिलना या जाँच कराना।",
+   "pa": "ਹਾਲਤ ਵੇਖਣ ਲਈ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਮਿਲਣਾ ਜਾਂ ਜਾਂਚ ਕਰਵਾਉਣੀ।"
+  }
+ },
+ {
+  "term": "Haemoglobin",
+  "hi": "हीमोग्लोबिन",
+  "pa": "ਹੀਮੋਗਲੋਬਿਨ",
+  "meaning": {
+   "en": "The part of red blood cells that carries oxygen.",
+   "hi": "लाल रक्त कोशिकाओं का वह हिस्सा जो ऑक्सीजन ले जाता है।",
+   "pa": "ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲਾਂ ਦਾ ਉਹ ਹਿੱਸਾ ਜੋ ਆਕਸੀਜਨ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।"
+  }
+ },
+ {
+  "term": "HbA1c",
+  "hi": "औसत शुगर की जाँच",
+  "pa": "ਔਸਤ ਸ਼ੂਗਰ ਦੀ ਜਾਂਚ",
+  "meaning": {
+   "en": "A blood test showing average blood sugar over the last few months.",
+   "hi": "पिछले कुछ महीनों की औसत ब्लड शुगर बताने वाली जाँच।",
+   "pa": "ਪਿਛਲੇ ਕੁਝ ਮਹੀਨਿਆਂ ਦੀ ਔਸਤ ਬਲੱਡ ਸ਼ੂਗਰ ਦੱਸਣ ਵਾਲੀ ਜਾਂਚ।"
+  }
+ },
+ {
+  "term": "Hypertension",
+  "hi": "उच्च रक्तचाप",
+  "pa": "ਹਾਈ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ",
+  "meaning": {
+   "en": "High blood pressure.",
+   "hi": "ब्लड प्रेशर का ज़्यादा होना।",
+   "pa": "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਦਾ ਵੱਧ ਹੋਣਾ।"
+  }
+ },
+ {
+  "term": "Hypothyroidism",
+  "hi": "थायरॉइड का कम काम करना",
+  "pa": "ਥਾਇਰਾਇਡ ਦਾ ਘੱਟ ਕੰਮ ਕਰਨਾ",
+  "meaning": {
+   "en": "An underactive thyroid, making too little hormone.",
+   "hi": "थायरॉइड का कम हार्मोन बनाना।",
+   "pa": "ਥਾਇਰਾਇਡ ਦਾ ਘੱਟ ਹਾਰਮੋਨ ਬਣਾਉਣਾ।"
+  }
+ },
+ {
+  "term": "Impression",
+  "hi": "निष्कर्ष",
+  "pa": "ਸਿੱਟਾ",
+  "meaning": {
+   "en": "On a report, the short summary of what the person reading it thinks.",
+   "hi": "रिपोर्ट में, उसे पढ़ने वाले डॉक्टर की संक्षिप्त राय।",
+   "pa": "ਰਿਪੋਰਟ ਵਿੱਚ, ਉਸ ਨੂੰ ਪੜ੍ਹਨ ਵਾਲੇ ਡਾਕਟਰ ਦੀ ਸੰਖੇਪ ਰਾਏ।"
+  }
+ },
+ {
+  "term": "Lipid profile",
+  "hi": "चर्बी की जाँच",
+  "pa": "ਚਰਬੀ ਦੀ ਜਾਂਚ",
+  "meaning": {
+   "en": "A set of blood tests for cholesterol and other fats.",
+   "hi": "कोलेस्ट्रॉल और दूसरी चर्बी की खून की जाँचें।",
+   "pa": "ਕੋਲੈਸਟ੍ਰੋਲ ਅਤੇ ਹੋਰ ਚਰਬੀ ਦੀਆਂ ਖੂਨ ਜਾਂਚਾਂ।"
+  }
+ },
+ {
+  "term": "Malignant",
+  "hi": "घातक (कैंसर)",
+  "pa": "ਘਾਤਕ (ਕੈਂਸਰ)",
+  "meaning": {
+   "en": "Cancerous.",
+   "hi": "कैंसर वाला।",
+   "pa": "ਕੈਂਸਰ ਵਾਲਾ।"
+  }
+ },
+ {
+  "term": "Platelets",
+  "hi": "प्लेटलेट्स",
+  "pa": "ਪਲੇਟਲੈਟਸ",
+  "meaning": {
+   "en": "Small cells that help blood to clot.",
+   "hi": "छोटी कोशिकाएँ जो खून को जमने में मदद करती हैं।",
+   "pa": "ਛੋਟੇ ਸੈੱਲ ਜੋ ਖੂਨ ਜੰਮਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।"
+  }
+ },
+ {
+  "term": "Prognosis",
+  "hi": "आगे का अनुमान",
+  "pa": "ਅੱਗੇ ਦਾ ਅੰਦਾਜ਼ਾ",
+  "meaning": {
+   "en": "What is expected to happen over time.",
+   "hi": "समय के साथ क्या होने की उम्मीद है।",
+   "pa": "ਸਮੇਂ ਨਾਲ ਕੀ ਹੋਣ ਦੀ ਉਮੀਦ ਹੈ।"
+  }
+ },
+ {
+  "term": "Reference range",
+  "hi": "सामान्य सीमा",
+  "pa": "ਆਮ ਹੱਦ",
+  "meaning": {
+   "en": "The values a lab treats as usual. It can differ from one lab to another.",
+   "hi": "वे मान जिन्हें लैब सामान्य मानती है। हर लैब में यह अलग हो सकती है।",
+   "pa": "ਉਹ ਮੁੱਲ ਜਿਨ੍ਹਾਂ ਨੂੰ ਲੈਬ ਆਮ ਮੰਨਦੀ ਹੈ। ਹਰ ਲੈਬ ਵਿੱਚ ਇਹ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ।"
+  }
+ },
+ {
+  "term": "Side effect",
+  "hi": "दुष्प्रभाव",
+  "pa": "ਮਾੜਾ ਅਸਰ",
+  "meaning": {
+   "en": "An unwanted effect of a medicine or treatment.",
+   "hi": "दवा या इलाज का अनचाहा असर।",
+   "pa": "ਦਵਾਈ ਜਾਂ ਇਲਾਜ ਦਾ ਅਣਚਾਹਿਆ ਅਸਰ।"
+  }
+ },
+ {
+  "term": "TSH",
+  "hi": "थायरॉइड को संकेत देने वाला हार्मोन",
+  "pa": "ਥਾਇਰਾਇਡ ਨੂੰ ਸੰਕੇਤ ਦੇਣ ਵਾਲਾ ਹਾਰਮੋਨ",
+  "meaning": {
+   "en": "A hormone that tells the thyroid how hard to work.",
+   "hi": "एक हार्मोन जो थायरॉइड को बताता है कि कितना काम करना है।",
+   "pa": "ਇੱਕ ਹਾਰਮੋਨ ਜੋ ਥਾਇਰਾਇਡ ਨੂੰ ਦੱਸਦਾ ਹੈ ਕਿ ਕਿੰਨਾ ਕੰਮ ਕਰਨਾ ਹੈ।"
+  }
+ },
+ {
+  "term": "WBC",
+  "hi": "सफ़ेद रक्त कोशिकाएँ",
+  "pa": "ਚਿੱਟੇ ਖੂਨ ਦੇ ਸੈੱਲ",
+  "meaning": {
+   "en": "White blood cells, which help fight infection.",
+   "hi": "सफ़ेद रक्त कोशिकाएँ, जो संक्रमण से लड़ती हैं।",
+   "pa": "ਚਿੱਟੇ ਖੂਨ ਦੇ ਸੈੱਲ, ਜੋ ਲਾਗ ਨਾਲ ਲੜਦੇ ਹਨ।"
+  }
+ }
+]

@@ -8,8 +8,10 @@ from .catalog import LIMITS, TESTS, UNITS
 
 NUMBER = r"\d+(?:,\d{2,3})*(?:\.\d+)?"
 RANGE = re.compile(
-    rf"(?:(?<![^\s(\[|:*])({NUMBER})\s*[-–—一]\s*({NUMBER}))|(?:([<>])\s*({NUMBER}))"
+    rf"(?:(?<![^\s(\[|:*])({NUMBER})\s*[-–—一=~]{{1,2}}\s*({NUMBER}))|(?:([<>])\s*({NUMBER}))"
 )
+# How Indian laboratories often write an upper or lower limit in words.
+WORDED = ((re.compile(r"(?i)\b(?:up\s*to|less\s+than|below)\b\s*:?"), "<"), (re.compile(r"(?i)\b(?:more\s+than|greater\s+than|above)\b\s*:?"), ">"))
 VALUE = re.compile(rf"(?<![\w.]){NUMBER}(?![\w.])")
 
 
@@ -41,6 +43,25 @@ UNIT_KEYS = {_unit_key(u): u for u in UNITS if u != "%"}
 for _u in ("µIU/mL", "µg/dL"):
     for _wrong in ("p", "y"):
         UNIT_KEYS[_unit_key(_u.replace("µ", _wrong))] = _u
+
+# Other ways the same unit is printed on Indian reports.
+for _unit, _ways in {
+    "g/dL": ("gm/dl", "gm%", "g%", "gms/dl", "gms%", "gms"),
+    "mg/dL": ("mg%", "mgs/dl"),
+    "U/L": ("iu/l",),
+    "lakh/cumm": ("lakhs/cumm", "lac/cumm", "lacs/cumm", "lakh/cmm", "lakhs/cmm"),
+    "million/cumm": ("millions/cumm", "mill/cumm", "mil/cumm", "million/cmm", "millions/cmm", "mill/cmm", "million/ul", "10^6/ul"),
+    "cells/cumm": ("/cumm", "/cu.mm", "/cmm", "cells/cu.mm", "cells/cmm", "cells/ul", "/ul"),
+    "mm/hr": ("mm/1sthr", "mm/1st", "mm/1hr"),
+    "µIU/mL": ("miu/l",),  # the same number
+    "thousand/cumm": ("10^3/ul", "x10^3/ul", "thou/cumm", "thousand/cumm", "thou/ul"),
+}.items():
+    for _way in _ways:
+        UNIT_KEYS[_unit_key(_way)] = _unit
+
+# Counts printed on another scale, turned into ours. The factor is exact, so nothing is estimated.
+RESCALE = {("Platelet Count", "cells/cumm"): 1e-5, ("Platelet Count", "thousand/cumm"): 1e-2,
+           ("Total Leucocyte Count", "thousand/cumm"): 1e3}
 
 ALIASES = sorted(
     ((_squash(a), name, len(a)) for name, (aliases, _) in TESTS.items() for a in aliases),
@@ -92,6 +113,8 @@ def parse_row(line: str) -> Row | None:
     if unit == "mEq/L" and expected_unit == "mmol/L":
         unit = "mmol/L"  # the same amount for sodium, potassium and chloride
 
+    for words, sign in WORDED:
+        rest = words.sub(f" {sign} ", rest)
     low = high = None
     if m := RANGE.search(rest):
         if m[1]:
@@ -106,6 +129,12 @@ def parse_row(line: str) -> Row | None:
     if not values:
         return None
     row = Row(test, _number(values[0]), unit, low, high)
+    # "1,50,000 /cumm" platelets is 1.5 lakh. A small number under that unit is left alone and flagged.
+    factor = RESCALE.get((test, unit))
+    if factor and not (factor == 1e-5 and row.value < 1000):
+        row.value, row.low, row.high = (None if n is None else round(n * factor, 4) for n in (row.value, row.low, row.high))
+        low, high, unit = row.low, row.high, expected_unit
+        row.unit = unit
 
     if len(values) > 1:
         row.review.append("more than one number on the line")
@@ -123,7 +152,8 @@ def parse_row(line: str) -> Row | None:
             row.review.append("far below the range")
 
     smallest, largest = LIMITS[test]
-    if any(n is not None and not smallest <= n <= largest for n in (row.value, low, high)):
+    # A lower limit of 0 is normal on a report, so it is not judged.
+    if any(n is not None and not smallest <= n <= largest for n in (row.value, low or None, high)):
         row.review.append("number is not believable for this test")
     return row
 

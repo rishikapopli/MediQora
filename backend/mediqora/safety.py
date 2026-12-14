@@ -34,12 +34,24 @@ def same_facts(source: str, translation: str) -> None:
         raise ValueError(f"keep these exactly as written: {', '.join(missing)}")
 
 
-def no_new_numbers(text: str, known: set[float], names: list[str]) -> None:
+SCRIPTS = {"hi": re.compile("[\u0900-\u097f]"), "pa": re.compile("[\u0a00-\u0a7f]")}
+
+
+def in_script(source: str, translation: str, lang: str) -> None:
+    """A line with ordinary English words must come back written in the language asked for."""
+    ordinary = re.findall(r"\b[a-z]{3,}\b", TERMS.sub(" ", source))
+    if ordinary and not SCRIPTS[lang].search(translation):
+        raise ValueError(f"this line was not translated, write it in the language's own script: {source!r}")
+
+
+def no_new_numbers(text: str, known: set[float], names: list[str], quoted: str = "") -> None:
+    """`quoted` is the document line being explained: its own doses may be repeated."""
     plain = plain_digits(text)
     for name in names:
         plain = plain.replace(name, "")
     plain = re.sub(r"(?i)type[ -]?[12]\b", "", plain)
-    if DOSE.search(plain):
+    source = plain_digits(quoted).lower().replace(" ", "")
+    if any(m.group().lower().replace(" ", "") not in source for m in DOSE.finditer(plain)):
         raise ValueError("do not give any dose or amount of medicine or supplement")
     if extra := [n for n in NUMBER.findall(plain) if float(n) not in known]:
         raise ValueError(f"do not state numbers that are not in the input ({', '.join(extra[:3])})")

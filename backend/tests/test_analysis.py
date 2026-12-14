@@ -125,6 +125,23 @@ def test_a_translation_that_changes_the_facts_is_never_shown(setup, spoil):
     assert client("GET", "/api/reports")[1]["reports"][0]["ai"] == {}
 
 
+def test_an_english_copy_is_not_a_translation():
+    from mediqora.safety import in_script
+
+    with pytest.raises(ValueError):
+        in_script("Tab Metformin 500 mg BD after food", "Tab Metformin 500 mg BD after food", "hi")
+    in_script("Tab Metformin 500 mg BD after food", "Tab Metformin 500 mg BD खाने के बाद", "hi")
+    in_script("SAMPLE DIAGNOSTICS LAB", "SAMPLE DIAGNOSTICS LAB", "pa")
+
+
+def test_a_dose_may_be_repeated_but_not_invented():
+    from mediqora.safety import no_new_numbers
+
+    no_new_numbers("यह 500 mg की गोली है", {500}, [], "Tab Metformin 500 mg BD")
+    with pytest.raises(ValueError):
+        no_new_numbers("Take 500 mg daily", {500}, [])
+
+
 def test_local_digits_count_as_the_same_number():
     same_facts("Sugar 110 mg/dL", "शुगर ११० mg/dL")
 
@@ -139,7 +156,7 @@ def test_speech_file_and_reference_endpoints(setup):
     assert signed_in(setup, "9000000002", "Ravi", "10.0.0.2")("GET", f"/api/reports/{report}/file")[0] == 404
     assert client("POST", "/api/speech", {"text": "नमस्ते"})[0] == 403
     assert client("POST", "/api/speech", {"text": "नमस्ते", "allow_ai": True})[1][:4] == b"RIFF"
-    assert len(client("GET", "/api/glossary")[1]["terms"]) == 27 and len(client("GET", "/api/medicines")[1]["medicines"]) == 10
+    assert len(client("GET", "/api/glossary")[1]["terms"]) == 93
 
 
 def test_without_a_key_the_app_says_so(setup):

@@ -1,7 +1,8 @@
 # MediQora backend
 
 A small API: sign in with a mobile number and code, upload a report, have it read
-on this machine, and keep it encrypted. The frontend uses it through its `/api` proxy.
+on this machine, and keep it encrypted. It also serves the medical glossary, medicine
+information and research from public sources. The frontend uses it through its `/api` proxy.
 
     .venv/bin/python -m mediqora      # http://127.0.0.1:8787, data in backend/var/
 
@@ -47,12 +48,23 @@ number, unit or medical name. These checks catch slips, not every wrong sentence
 | `GET /api/reports/{id}/translation-preview` | the text that would be sent |
 | `POST /api/reports/{id}/translate` `{lang, text?, allow_ai}` | translation and plain words, line by line |
 | `POST /api/speech` `{text, allow_ai}` | WAV audio |
-| `GET /api/trends`, `/api/glossary`, `/api/medicines`, `/api/status` | history, reference content, whether AI is on |
+| `GET /api/trends`, `/api/status` | history, whether AI is on |
+| `GET /api/glossary?q&category&type` | word list search (no sign-in needed) |
+| `GET /api/glossary/entry?id=`, `GET /api/glossary/topics?q=` | sourced profile; MedlinePlus topics |
+| `GET /api/medicines?q&by&page`, `GET /api/medicines/{rxcui}` | search by name, class or condition; label profile |
+| `POST /api/interactions` `{medicines, conditions?}` | label-based interaction check |
+| `GET /api/research/papers?q&type&page&india`, `/api/research/trials?q&india&token` | PubMed, ClinicalTrials.gov |
+| `POST /api/translate` `{text, lang, names?, allow_ai}` | plain words for public source text |
+| `POST /api/ask` `{question, lang, allow_ai}` | answer with citations to fetched sources |
+| `GET`, `POST`, `DELETE /api/library/{term,medicine,paper,viewed,search}` | saved items and history |
+| `GET /api/reports/{id}/context` | glossary links and results to read together |
+| `POST /api/explain` `{kind, ref, lang, allow_ai}` | AI explanation of a term, medicine label, paper or trial |
+| `POST /api/reports/{id}/ask` `{lang, question?, allow_ai}` | analysis of a report, or an answer about it, with sources |
 | `GET`, `PUT /api/questions` `{questions}` | questions for the doctor |
 
 Results marked `needs_check` must be shown as unconfirmed, never as fact. Tests outside
 `catalog.py` are listed only when a line reads as name, value and range. The urgent limits
-(`interpret.py`), ranges, glossary, medicines and AI wording need a clinician's review.
+(`interpret.py`), ranges, the glossary's own wording and the AI wording need a clinician's review.
 
 **Protections built in and tested:** codes expire, allow five tries, work once and
 are rate limited; cookies are HttpOnly and SameSite=Strict; reports, explanations,
@@ -61,7 +73,7 @@ limited to its owner; AI keys stay on the server.
 
 **Not ready for real people.** Still needed: an SMS provider; HTTPS and a production
 server; the encryption key held outside the data folder; backups; a security review.
-The AI features have been tested with a stand-in only, never the real services.
+Gemini has been tried on made-up data only; the Claude fallback never with the real service.
 Handwriting is not read, and pictures are read in English only.
 
 ## Extraction and masking test

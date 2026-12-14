@@ -15,7 +15,7 @@ const HEADS: Record<Lang, Record<keyof Card, string>> = {
   pa: { measures: 'ਇਹ ਜਾਂਚ ਕੀ ਮਾਪਦੀ ਹੈ', meaning: 'ਤੁਹਾਡਾ ਨਤੀਜਾ ਕੀ ਦੱਸਦਾ ਹੈ', why_low: 'ਇਹ ਘੱਟ ਕਿਉਂ ਹੋ ਸਕਦਾ ਹੈ', why_high: 'ਇਹ ਵੱਧ ਕਿਉਂ ਹੋ ਸਕਦਾ ਹੈ', implications: 'ਸਿਹਤ ਉੱਤੇ ਸੰਭਾਵੀ ਅਸਰ', symptoms: 'ਇਸ ਨਾਲ ਜੁੜੇ ਲੱਛਣ', related_tests: 'ਡਾਕਟਰ ਹੋਰ ਕਿਹੜੀਆਂ ਜਾਂਚਾਂ ਸੋਚ ਸਕਦੇ ਹਨ', next_steps: 'ਅੱਗੇ ਕੀ ਕਰੀਏ' },
 }
 
-export function ResultCard({ r, card, lang, ai, onConfirm }: { r: Result; card?: Card; lang: Lang; ai?: AiStatus; onConfirm: (test: string, value: string) => void }) {
+export function ResultCard({ r, card, lang, ai, onConfirm, term }: { r: Result; card?: Card; lang: Lang; ai?: AiStatus; onConfirm: (test: string, value: string) => void; term?: { id: string; term: string } }) {
   const flagged = r.status === 'low' || r.status === 'high' || r.status === 'check'
   const spoken = card ? [r.test, card.measures, card.meaning, card.implications].join('. ') : ''
   return (
@@ -33,6 +33,12 @@ export function ResultCard({ r, card, lang, ai, onConfirm }: { r: Result; card?:
       <p className="text-sm text-muted">Lab’s reference range: {range(r.low, r.high)}. {WHY[r.status]}</p>
       {r.change && <p className="mt-1 text-sm">Previous {r.change.previous}, now {r.value} ({r.change.difference > 0 ? '+' : ''}{r.change.difference}): {TRENDS[r.change.trend]}.</p>}
       {r.related.length > 0 && <p className="mt-1 text-sm">Read together with: {r.related.map((x) => `${x.test} ${x.value}${x.unit ? ` ${x.unit}` : ''} (${LABELS[x.status].toLowerCase()})`).join(', ')}.</p>}
+      <p className="flex flex-wrap gap-x-5">
+        {term && <a href={`#/app/glossary/${term.id}`} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Read about {term.term}</a>}
+        {/^(Vitamin|Calcium|Serum Iron|Ferritin)/.test(r.test) && r.status === 'low' && (
+          <a href={`#/app/medicines/find/${encodeURIComponent(/Iron|Ferritin/.test(r.test) ? 'iron' : r.test)}`} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Medicine information (not a recommendation)</a>
+        )}
+      </p>
       {r.status === 'check' && (
         <form className="mt-2 flex flex-wrap items-center gap-2 text-sm" onSubmit={(e) => (e.preventDefault(), onConfirm(r.test, new FormData(e.currentTarget).get('value') as string))}>
           <label>Read from your paper: <input name="value" inputMode="decimal" defaultValue={r.value} className="ml-1 min-h-11 w-28 rounded-full border border-rule bg-card px-4" /></label>

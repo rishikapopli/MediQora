@@ -25,6 +25,12 @@ CREATE TABLE IF NOT EXISTS reports (
   created REAL NOT NULL, data BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS hits (bucket TEXT NOT NULL, at REAL NOT NULL);
 CREATE INDEX IF NOT EXISTS hits_bucket ON hits (bucket, at);
+-- Added for the knowledge features. Public source answers, so not encrypted.
+CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, at REAL NOT NULL, body TEXT NOT NULL);
+-- Saved, viewed and searched items. `ref` is a keyed hash, `data` is encrypted.
+CREATE TABLE IF NOT EXISTS library (
+  user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE, kind TEXT NOT NULL, ref TEXT NOT NULL,
+  at REAL NOT NULL, data BLOB NOT NULL, PRIMARY KEY (user_id, kind, ref));
 """
 
 

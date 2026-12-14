@@ -1,272 +1,1889 @@
 [
  {
-  "term": "Acute",
-  "hi": "तीव्र",
-  "pa": "ਤੀਬਰ",
-  "meaning": {
-   "en": "Started suddenly, and usually not long-lasting.",
-   "hi": "अचानक शुरू हुआ, और आमतौर पर लंबे समय तक नहीं रहता।",
-   "pa": "ਅਚਾਨਕ ਸ਼ੁਰੂ ਹੋਇਆ, ਅਤੇ ਆਮ ਤੌਰ 'ਤੇ ਬਹੁਤਾ ਸਮਾਂ ਨਹੀਂ ਰਹਿੰਦਾ।"
-  }
- },
- {
-  "term": "Anaemia",
-  "hi": "खून की कमी",
-  "pa": "ਖੂਨ ਦੀ ਕਮੀ",
-  "meaning": {
-   "en": "Less haemoglobin or fewer red blood cells than usual, so the blood carries less oxygen.",
-   "hi": "हीमोग्लोबिन या लाल रक्त कोशिकाएँ सामान्य से कम होना, जिससे खून कम ऑक्सीजन ले जाता है।",
-   "pa": "ਹੀਮੋਗਲੋਬਿਨ ਜਾਂ ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲ ਆਮ ਨਾਲੋਂ ਘੱਟ ਹੋਣਾ, ਜਿਸ ਨਾਲ ਖੂਨ ਘੱਟ ਆਕਸੀਜਨ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।"
-  }
- },
- {
-  "term": "Antibiotic",
-  "hi": "एंटीबायोटिक",
-  "pa": "ਐਂਟੀਬਾਇਓਟਿਕ",
-  "meaning": {
-   "en": "A medicine against bacteria. It does nothing to viruses.",
-   "hi": "बैक्टीरिया के ख़िलाफ़ दवा। यह वायरस पर काम नहीं करती।",
-   "pa": "ਬੈਕਟੀਰੀਆ ਦੇ ਵਿਰੁੱਧ ਦਵਾਈ। ਇਹ ਵਾਇਰਸ 'ਤੇ ਕੰਮ ਨਹੀਂ ਕਰਦੀ।"
-  }
- },
- {
-  "term": "Benign",
-  "hi": "सौम्य (कैंसर नहीं)",
-  "pa": "ਸਧਾਰਨ (ਕੈਂਸਰ ਨਹੀਂ)",
-  "meaning": {
-   "en": "Not cancer.",
-   "hi": "कैंसर नहीं है।",
-   "pa": "ਕੈਂਸਰ ਨਹੀਂ ਹੈ।"
-  }
- },
- {
-  "term": "Biopsy",
-  "hi": "बायोप्सी",
-  "pa": "ਬਾਇਓਪਸੀ",
-  "meaning": {
-   "en": "A small sample of tissue taken to be looked at closely.",
-   "hi": "जाँच के लिए शरीर के ऊतक का छोटा टुकड़ा लेना।",
-   "pa": "ਜਾਂਚ ਲਈ ਸਰੀਰ ਦੇ ਟਿਸ਼ੂ ਦਾ ਛੋਟਾ ਟੁਕੜਾ ਲੈਣਾ।"
-  }
- },
- {
-  "term": "Blood pressure",
-  "hi": "रक्तचाप",
-  "pa": "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ",
-  "meaning": {
-   "en": "How hard your blood pushes on the walls of your blood vessels.",
-   "hi": "खून नसों की दीवारों पर कितना ज़ोर डालता है।",
-   "pa": "ਖੂਨ ਨਾੜੀਆਂ ਦੀਆਂ ਕੰਧਾਂ 'ਤੇ ਕਿੰਨਾ ਜ਼ੋਰ ਪਾਉਂਦਾ ਹੈ।"
-  }
- },
- {
-  "term": "Cholesterol",
-  "hi": "कोलेस्ट्रॉल",
-  "pa": "ਕੋਲੈਸਟ੍ਰੋਲ",
-  "meaning": {
-   "en": "A fat in the blood. The body needs some; too much can narrow blood vessels.",
-   "hi": "खून में मौजूद एक चर्बी। शरीर को थोड़ी चाहिए; बहुत ज़्यादा होने पर नसें सिकुड़ सकती हैं।",
-   "pa": "ਖੂਨ ਵਿੱਚ ਇੱਕ ਚਰਬੀ। ਸਰੀਰ ਨੂੰ ਥੋੜ੍ਹੀ ਚਾਹੀਦੀ ਹੈ; ਬਹੁਤ ਜ਼ਿਆਦਾ ਹੋਣ 'ਤੇ ਨਾੜੀਆਂ ਤੰਗ ਹੋ ਸਕਦੀਆਂ ਹਨ।"
-  }
- },
- {
-  "term": "Chronic",
-  "hi": "दीर्घकालिक",
-  "pa": "ਲੰਮੇ ਸਮੇਂ ਦਾ",
-  "meaning": {
-   "en": "Lasting a long time. It does not mean severe.",
-   "hi": "लंबे समय तक रहने वाला। इसका मतलब गंभीर नहीं है।",
-   "pa": "ਲੰਮੇ ਸਮੇਂ ਤੱਕ ਰਹਿਣ ਵਾਲਾ। ਇਸ ਦਾ ਮਤਲਬ ਗੰਭੀਰ ਨਹੀਂ ਹੈ।"
-  }
- },
- {
-  "term": "Clinical correlation",
-  "hi": "लक्षणों के साथ मिलान",
-  "pa": "ਲੱਛਣਾਂ ਨਾਲ ਮਿਲਾਣ",
-  "meaning": {
-   "en": "The result should be read together with how you feel and what the doctor finds.",
-   "hi": "नतीजे को आपकी तबीयत और डॉक्टर की जाँच के साथ मिलाकर समझना चाहिए।",
-   "pa": "ਨਤੀਜੇ ਨੂੰ ਤੁਹਾਡੀ ਤਬੀਅਤ ਅਤੇ ਡਾਕਟਰ ਦੀ ਜਾਂਚ ਨਾਲ ਮਿਲਾ ਕੇ ਸਮਝਣਾ ਚਾਹੀਦਾ ਹੈ।"
-  }
- },
- {
-  "term": "Deficiency",
-  "hi": "कमी",
-  "pa": "ਘਾਟ",
-  "meaning": {
-   "en": "Not enough of something the body needs.",
-   "hi": "शरीर को ज़रूरी किसी चीज़ का कम होना।",
-   "pa": "ਸਰੀਰ ਨੂੰ ਲੋੜੀਂਦੀ ਕਿਸੇ ਚੀਜ਼ ਦਾ ਘੱਟ ਹੋਣਾ।"
-  }
- },
- {
-  "term": "Diagnosis",
-  "hi": "रोग की पहचान",
-  "pa": "ਬਿਮਾਰੀ ਦੀ ਪਛਾਣ",
-  "meaning": {
-   "en": "A doctor’s conclusion about what is causing a problem.",
-   "hi": "समस्या का कारण क्या है, इस पर डॉक्टर का निष्कर्ष।",
-   "pa": "ਸਮੱਸਿਆ ਦਾ ਕਾਰਨ ਕੀ ਹੈ, ਇਸ ਬਾਰੇ ਡਾਕਟਰ ਦਾ ਸਿੱਟਾ।"
-  }
- },
- {
-  "term": "Echocardiogram",
-  "hi": "दिल का अल्ट्रासाउंड",
-  "pa": "ਦਿਲ ਦਾ ਅਲਟਰਾਸਾਊਂਡ",
-  "meaning": {
-   "en": "An ultrasound picture of the heart.",
-   "hi": "दिल की अल्ट्रासाउंड तस्वीर।",
-   "pa": "ਦਿਲ ਦੀ ਅਲਟਰਾਸਾਊਂਡ ਤਸਵੀਰ।"
-  }
- },
- {
-  "term": "Ferritin",
-  "hi": "फेरिटिन",
-  "pa": "ਫੈਰੀਟਿਨ",
-  "meaning": {
-   "en": "A protein that shows how much iron the body has stored.",
-   "hi": "एक प्रोटीन जो बताता है कि शरीर में कितना आयरन जमा है।",
-   "pa": "ਇੱਕ ਪ੍ਰੋਟੀਨ ਜੋ ਦੱਸਦਾ ਹੈ ਕਿ ਸਰੀਰ ਵਿੱਚ ਕਿੰਨਾ ਆਇਰਨ ਜਮ੍ਹਾਂ ਹੈ।"
-  }
- },
- {
-  "term": "Follow-up",
-  "hi": "दोबारा जाँच",
-  "pa": "ਦੁਬਾਰਾ ਜਾਂਚ",
-  "meaning": {
-   "en": "Another visit or test later, to see how things are going.",
-   "hi": "हालत देखने के लिए बाद में फिर मिलना या जाँच कराना।",
-   "pa": "ਹਾਲਤ ਵੇਖਣ ਲਈ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਮਿਲਣਾ ਜਾਂ ਜਾਂਚ ਕਰਵਾਉਣੀ।"
-  }
- },
- {
+  "id": "haemoglobin",
   "term": "Haemoglobin",
+  "full": "Hb",
+  "aka": [
+   "Hb",
+   "hemoglobin"
+  ],
+  "type": "test",
+  "category": "blood",
   "hi": "हीमोग्लोबिन",
   "pa": "ਹੀਮੋਗਲੋਬਿਨ",
+  "say": "HEE-muh-gloh-bin",
   "meaning": {
    "en": "The part of red blood cells that carries oxygen.",
    "hi": "लाल रक्त कोशिकाओं का वह हिस्सा जो ऑक्सीजन ले जाता है।",
    "pa": "ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲਾਂ ਦਾ ਉਹ ਹਿੱਸਾ ਜੋ ਆਕਸੀਜਨ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।"
-  }
+  },
+  "lab": "hemoglobin-test",
+  "topic": "",
+  "test": "Haemoglobin"
  },
  {
-  "term": "HbA1c",
-  "hi": "औसत शुगर की जाँच",
-  "pa": "ਔਸਤ ਸ਼ੂਗਰ ਦੀ ਜਾਂਚ",
+  "id": "mcv",
+  "term": "MCV",
+  "full": "Mean corpuscular volume",
+  "aka": [],
+  "type": "test",
+  "category": "blood",
+  "hi": "लाल कोशिका का औसत आकार",
+  "pa": "ਲਾਲ ਸੈੱਲ ਦਾ ਔਸਤ ਆਕਾਰ",
+  "say": "em-see-vee",
   "meaning": {
-   "en": "A blood test showing average blood sugar over the last few months.",
-   "hi": "पिछले कुछ महीनों की औसत ब्लड शुगर बताने वाली जाँच।",
-   "pa": "ਪਿਛਲੇ ਕੁਝ ਮਹੀਨਿਆਂ ਦੀ ਔਸਤ ਬਲੱਡ ਸ਼ੂਗਰ ਦੱਸਣ ਵਾਲੀ ਜਾਂਚ।"
-  }
+   "en": "The average size of your red blood cells.",
+   "hi": "आपकी लाल रक्त कोशिकाओं का औसत आकार।",
+   "pa": "ਤੁਹਾਡੇ ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲਾਂ ਦਾ ਔਸਤ ਆਕਾਰ।"
+  },
+  "lab": "mcv-mean-corpuscular-volume",
+  "topic": "",
+  "test": "MCV"
  },
  {
-  "term": "Hypertension",
-  "hi": "उच्च रक्तचाप",
-  "pa": "ਹਾਈ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ",
+  "id": "mch",
+  "term": "MCH",
+  "full": "Mean corpuscular haemoglobin",
+  "aka": [],
+  "type": "test",
+  "category": "blood",
+  "hi": "एक लाल कोशिका में औसत हीमोग्लोबिन",
+  "pa": "ਇੱਕ ਲਾਲ ਸੈੱਲ ਵਿੱਚ ਔਸਤ ਹੀਮੋਗਲੋਬਿਨ",
+  "say": "",
   "meaning": {
-   "en": "High blood pressure.",
-   "hi": "ब्लड प्रेशर का ज़्यादा होना।",
-   "pa": "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਦਾ ਵੱਧ ਹੋਣਾ।"
-  }
+   "en": "The average amount of haemoglobin in one red blood cell.",
+   "hi": "एक लाल रक्त कोशिका में हीमोग्लोबिन की औसत मात्रा।",
+   "pa": "ਇੱਕ ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲ ਵਿੱਚ ਹੀਮੋਗਲੋਬਿਨ ਦੀ ਔਸਤ ਮਾਤਰਾ।"
+  },
+  "lab": "red-blood-cell-rbc-indices",
+  "topic": "",
+  "test": "MCH"
  },
  {
-  "term": "Hypothyroidism",
-  "hi": "थायरॉइड का कम काम करना",
-  "pa": "ਥਾਇਰਾਇਡ ਦਾ ਘੱਟ ਕੰਮ ਕਰਨਾ",
+  "id": "mchc",
+  "term": "MCHC",
+  "full": "Mean corpuscular haemoglobin concentration",
+  "aka": [],
+  "type": "test",
+  "category": "blood",
+  "hi": "लाल कोशिका में हीमोग्लोबिन का गाढ़ापन",
+  "pa": "ਲਾਲ ਸੈੱਲ ਵਿੱਚ ਹੀਮੋਗਲੋਬਿਨ ਦੀ ਘਣਤਾ",
+  "say": "",
   "meaning": {
-   "en": "An underactive thyroid, making too little hormone.",
-   "hi": "थायरॉइड का कम हार्मोन बनाना।",
-   "pa": "ਥਾਇਰਾਇਡ ਦਾ ਘੱਟ ਹਾਰਮੋਨ ਬਣਾਉਣਾ।"
-  }
+   "en": "How concentrated the haemoglobin is inside red blood cells.",
+   "hi": "लाल रक्त कोशिकाओं के अंदर हीमोग्लोबिन कितना गाढ़ा है।",
+   "pa": "ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲਾਂ ਅੰਦਰ ਹੀਮੋਗਲੋਬਿਨ ਕਿੰਨਾ ਸੰਘਣਾ ਹੈ।"
+  },
+  "lab": "red-blood-cell-rbc-indices",
+  "topic": "",
+  "test": "MCHC"
  },
  {
-  "term": "Impression",
-  "hi": "निष्कर्ष",
-  "pa": "ਸਿੱਟਾ",
+  "id": "pcv",
+  "term": "PCV",
+  "full": "Packed cell volume",
+  "aka": [
+   "haematocrit",
+   "hematocrit",
+   "HCT"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "खून में लाल कोशिकाओं का हिस्सा",
+  "pa": "ਖੂਨ ਵਿੱਚ ਲਾਲ ਸੈੱਲਾਂ ਦਾ ਹਿੱਸਾ",
+  "say": "",
   "meaning": {
-   "en": "On a report, the short summary of what the person reading it thinks.",
-   "hi": "रिपोर्ट में, उसे पढ़ने वाले डॉक्टर की संक्षिप्त राय।",
-   "pa": "ਰਿਪੋਰਟ ਵਿੱਚ, ਉਸ ਨੂੰ ਪੜ੍ਹਨ ਵਾਲੇ ਡਾਕਟਰ ਦੀ ਸੰਖੇਪ ਰਾਏ।"
-  }
+   "en": "The share of your blood that is made of red blood cells.",
+   "hi": "खून का वह हिस्सा जो लाल रक्त कोशिकाओं से बना है।",
+   "pa": "ਖੂਨ ਦਾ ਉਹ ਹਿੱਸਾ ਜੋ ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲਾਂ ਤੋਂ ਬਣਿਆ ਹੈ।"
+  },
+  "lab": "hematocrit-test",
+  "topic": "",
+  "test": "PCV"
  },
  {
-  "term": "Lipid profile",
-  "hi": "चर्बी की जाँच",
-  "pa": "ਚਰਬੀ ਦੀ ਜਾਂਚ",
+  "id": "rbc-count",
+  "term": "RBC count",
+  "full": "Red blood cell count",
+  "aka": [
+   "RBC"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "लाल रक्त कोशिकाओं की गिनती",
+  "pa": "ਲਾਲ ਖੂਨ ਸੈੱਲਾਂ ਦੀ ਗਿਣਤੀ",
+  "say": "",
   "meaning": {
-   "en": "A set of blood tests for cholesterol and other fats.",
-   "hi": "कोलेस्ट्रॉल और दूसरी चर्बी की खून की जाँचें।",
-   "pa": "ਕੋਲੈਸਟ੍ਰੋਲ ਅਤੇ ਹੋਰ ਚਰਬੀ ਦੀਆਂ ਖੂਨ ਜਾਂਚਾਂ।"
-  }
+   "en": "The number of red blood cells, which carry oxygen.",
+   "hi": "ऑक्सीजन ले जाने वाली लाल रक्त कोशिकाओं की संख्या।",
+   "pa": "ਆਕਸੀਜਨ ਲੈ ਜਾਣ ਵਾਲੇ ਲਾਲ ਖੂਨ ਸੈੱਲਾਂ ਦੀ ਗਿਣਤੀ।"
+  },
+  "lab": "red-blood-cell-rbc-count",
+  "topic": "",
+  "test": "RBC Count"
  },
  {
-  "term": "Malignant",
-  "hi": "घातक (कैंसर)",
-  "pa": "ਘਾਤਕ (ਕੈਂਸਰ)",
-  "meaning": {
-   "en": "Cancerous.",
-   "hi": "कैंसर वाला।",
-   "pa": "ਕੈਂਸਰ ਵਾਲਾ।"
-  }
- },
- {
-  "term": "Platelets",
-  "hi": "प्लेटलेट्स",
-  "pa": "ਪਲੇਟਲੈਟਸ",
-  "meaning": {
-   "en": "Small cells that help blood to clot.",
-   "hi": "छोटी कोशिकाएँ जो खून को जमने में मदद करती हैं।",
-   "pa": "ਛੋਟੇ ਸੈੱਲ ਜੋ ਖੂਨ ਜੰਮਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।"
-  }
- },
- {
-  "term": "Prognosis",
-  "hi": "आगे का अनुमान",
-  "pa": "ਅੱਗੇ ਦਾ ਅੰਦਾਜ਼ਾ",
-  "meaning": {
-   "en": "What is expected to happen over time.",
-   "hi": "समय के साथ क्या होने की उम्मीद है।",
-   "pa": "ਸਮੇਂ ਨਾਲ ਕੀ ਹੋਣ ਦੀ ਉਮੀਦ ਹੈ।"
-  }
- },
- {
-  "term": "Reference range",
-  "hi": "सामान्य सीमा",
-  "pa": "ਆਮ ਹੱਦ",
-  "meaning": {
-   "en": "The values a lab treats as usual. It can differ from one lab to another.",
-   "hi": "वे मान जिन्हें लैब सामान्य मानती है। हर लैब में यह अलग हो सकती है।",
-   "pa": "ਉਹ ਮੁੱਲ ਜਿਨ੍ਹਾਂ ਨੂੰ ਲੈਬ ਆਮ ਮੰਨਦੀ ਹੈ। ਹਰ ਲੈਬ ਵਿੱਚ ਇਹ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ।"
-  }
- },
- {
-  "term": "Side effect",
-  "hi": "दुष्प्रभाव",
-  "pa": "ਮਾੜਾ ਅਸਰ",
-  "meaning": {
-   "en": "An unwanted effect of a medicine or treatment.",
-   "hi": "दवा या इलाज का अनचाहा असर।",
-   "pa": "ਦਵਾਈ ਜਾਂ ਇਲਾਜ ਦਾ ਅਣਚਾਹਿਆ ਅਸਰ।"
-  }
- },
- {
-  "term": "TSH",
-  "hi": "थायरॉइड को संकेत देने वाला हार्मोन",
-  "pa": "ਥਾਇਰਾਇਡ ਨੂੰ ਸੰਕੇਤ ਦੇਣ ਵਾਲਾ ਹਾਰਮੋਨ",
-  "meaning": {
-   "en": "A hormone that tells the thyroid how hard to work.",
-   "hi": "एक हार्मोन जो थायरॉइड को बताता है कि कितना काम करना है।",
-   "pa": "ਇੱਕ ਹਾਰਮੋਨ ਜੋ ਥਾਇਰਾਇਡ ਨੂੰ ਦੱਸਦਾ ਹੈ ਕਿ ਕਿੰਨਾ ਕੰਮ ਕਰਨਾ ਹੈ।"
-  }
- },
- {
+  "id": "wbc",
   "term": "WBC",
+  "full": "White blood cell count",
+  "aka": [
+   "TLC",
+   "leucocyte"
+  ],
+  "type": "test",
+  "category": "blood",
   "hi": "सफ़ेद रक्त कोशिकाएँ",
   "pa": "ਚਿੱਟੇ ਖੂਨ ਦੇ ਸੈੱਲ",
+  "say": "",
   "meaning": {
    "en": "White blood cells, which help fight infection.",
    "hi": "सफ़ेद रक्त कोशिकाएँ, जो संक्रमण से लड़ती हैं।",
    "pa": "ਚਿੱਟੇ ਖੂਨ ਦੇ ਸੈੱਲ, ਜੋ ਲਾਗ ਨਾਲ ਲੜਦੇ ਹਨ।"
-  }
+  },
+  "lab": "white-blood-count-wbc",
+  "topic": "",
+  "test": "Total Leucocyte Count"
+ },
+ {
+  "id": "platelets",
+  "term": "Platelets",
+  "full": "",
+  "aka": [
+   "platelet count"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "प्लेटलेट्स",
+  "pa": "ਪਲੇਟਲੈਟਸ",
+  "say": "PLAYT-lets",
+  "meaning": {
+   "en": "Small cells that help blood to clot.",
+   "hi": "छोटी कोशिकाएँ जो खून को जमने में मदद करती हैं।",
+   "pa": "ਛੋਟੇ ਸੈੱਲ ਜੋ ਖੂਨ ਜੰਮਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।"
+  },
+  "lab": "platelet-tests",
+  "topic": "",
+  "test": "Platelet Count"
+ },
+ {
+  "id": "cbc",
+  "term": "CBC",
+  "full": "Complete blood count",
+  "aka": [
+   "haemogram"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "खून की पूरी जाँच",
+  "pa": "ਖੂਨ ਦੀ ਪੂਰੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "A common test that counts the different cells in your blood.",
+   "hi": "खून की अलग-अलग कोशिकाओं को गिनने वाली आम जाँच।",
+   "pa": "ਖੂਨ ਦੇ ਵੱਖ-ਵੱਖ ਸੈੱਲ ਗਿਣਨ ਵਾਲੀ ਆਮ ਜਾਂਚ।"
+  },
+  "lab": "complete-blood-count-cbc",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "blood-differential",
+  "term": "Blood differential",
+  "full": "Differential leucocyte count",
+  "aka": [
+   "DLC",
+   "neutrophils",
+   "lymphocytes",
+   "monocytes",
+   "eosinophils"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "सफ़ेद कोशिकाओं के प्रकार की जाँच",
+  "pa": "ਚਿੱਟੇ ਸੈੱਲਾਂ ਦੀਆਂ ਕਿਸਮਾਂ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "Counts each kind of white blood cell.",
+   "hi": "हर प्रकार की सफ़ेद रक्त कोशिका की गिनती।",
+   "pa": "ਹਰ ਕਿਸਮ ਦੇ ਚਿੱਟੇ ਖੂਨ ਸੈੱਲ ਦੀ ਗਿਣਤੀ।"
+  },
+  "lab": "blood-differential",
+  "topic": "",
+  "test": "Neutrophils"
+ },
+ {
+  "id": "esr",
+  "term": "ESR",
+  "full": "Erythrocyte sedimentation rate",
+  "aka": [],
+  "type": "test",
+  "category": "immunology",
+  "hi": "सूजन का एक संकेत (ई.एस.आर.)",
+  "pa": "ਸੋਜਸ਼ ਦਾ ਇੱਕ ਸੰਕੇਤ (ਈ.ਐੱਸ.ਆਰ.)",
+  "say": "",
+  "meaning": {
+   "en": "How quickly red cells settle in a tube; it can rise with inflammation.",
+   "hi": "नली में लाल कोशिकाएँ कितनी जल्दी बैठती हैं; सूजन में यह बढ़ सकता है।",
+   "pa": "ਨਲੀ ਵਿੱਚ ਲਾਲ ਸੈੱਲ ਕਿੰਨੀ ਜਲਦੀ ਬੈਠਦੇ ਹਨ; ਸੋਜਸ਼ ਵਿੱਚ ਇਹ ਵੱਧ ਸਕਦਾ ਹੈ।"
+  },
+  "lab": "erythrocyte-sedimentation-rate-esr",
+  "topic": "",
+  "test": "ESR"
+ },
+ {
+  "id": "crp",
+  "term": "CRP",
+  "full": "C-reactive protein",
+  "aka": [],
+  "type": "test",
+  "category": "immunology",
+  "hi": "सूजन का एक प्रोटीन",
+  "pa": "ਸੋਜਸ਼ ਦਾ ਇੱਕ ਪ੍ਰੋਟੀਨ",
+  "say": "",
+  "meaning": {
+   "en": "A protein that rises when there is inflammation in the body.",
+   "hi": "एक प्रोटीन जो शरीर में सूजन होने पर बढ़ता है।",
+   "pa": "ਇੱਕ ਪ੍ਰੋਟੀਨ ਜੋ ਸਰੀਰ ਵਿੱਚ ਸੋਜਸ਼ ਹੋਣ 'ਤੇ ਵੱਧਦਾ ਹੈ।"
+  },
+  "lab": "c-reactive-protein-crp-test",
+  "topic": "",
+  "test": "CRP"
+ },
+ {
+  "id": "anaemia",
+  "term": "Anaemia",
+  "full": "",
+  "aka": [
+   "anemia"
+  ],
+  "type": "condition",
+  "category": "conditions",
+  "hi": "खून की कमी",
+  "pa": "ਖੂਨ ਦੀ ਕਮੀ",
+  "say": "uh-NEE-mee-uh",
+  "meaning": {
+   "en": "Less haemoglobin or fewer red blood cells than usual, so the blood carries less oxygen.",
+   "hi": "हीमोग्लोबिन या लाल रक्त कोशिकाएँ सामान्य से कम होना, जिससे खून कम ऑक्सीजन ले जाता है।",
+   "pa": "ਹੀਮੋਗਲੋਬਿਨ ਜਾਂ ਲਾਲ ਖੂਨ ਦੇ ਸੈੱਲ ਆਮ ਨਾਲੋਂ ਘੱਟ ਹੋਣਾ, ਜਿਸ ਨਾਲ ਖੂਨ ਘੱਟ ਆਕਸੀਜਨ ਲੈ ਕੇ ਜਾਂਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "Anemia",
+  "test": ""
+ },
+ {
+  "id": "ferritin",
+  "term": "Ferritin",
+  "full": "",
+  "aka": [
+   "serum ferritin"
+  ],
+  "type": "test",
+  "category": "vitamins",
+  "hi": "फेरिटिन",
+  "pa": "ਫੈਰੀਟਿਨ",
+  "say": "FAIR-ih-tin",
+  "meaning": {
+   "en": "A protein that shows how much iron the body has stored.",
+   "hi": "एक प्रोटीन जो बताता है कि शरीर में कितना आयरन जमा है।",
+   "pa": "ਇੱਕ ਪ੍ਰੋਟੀਨ ਜੋ ਦੱਸਦਾ ਹੈ ਕਿ ਸਰੀਰ ਵਿੱਚ ਕਿੰਨਾ ਆਇਰਨ ਜਮ੍ਹਾਂ ਹੈ।"
+  },
+  "lab": "ferritin-blood-test",
+  "topic": "",
+  "test": "Ferritin"
+ },
+ {
+  "id": "serum-iron",
+  "term": "Serum iron",
+  "full": "",
+  "aka": [
+   "iron",
+   "TIBC"
+  ],
+  "type": "test",
+  "category": "vitamins",
+  "hi": "खून में आयरन",
+  "pa": "ਖੂਨ ਵਿੱਚ ਆਇਰਨ",
+  "say": "",
+  "meaning": {
+   "en": "The amount of iron moving in your blood.",
+   "hi": "आपके खून में घूम रहे आयरन की मात्रा।",
+   "pa": "ਤੁਹਾਡੇ ਖੂਨ ਵਿੱਚ ਘੁੰਮ ਰਹੇ ਆਇਰਨ ਦੀ ਮਾਤਰਾ।"
+  },
+  "lab": "iron-tests",
+  "topic": "",
+  "test": "Serum Iron"
+ },
+ {
+  "id": "vitamin-b12",
+  "term": "Vitamin B12",
+  "full": "",
+  "aka": [
+   "cobalamin",
+   "B-12"
+  ],
+  "type": "test",
+  "category": "vitamins",
+  "hi": "विटामिन बी12",
+  "pa": "ਵਿਟਾਮਿਨ ਬੀ12",
+  "say": "",
+  "meaning": {
+   "en": "A vitamin needed for blood cells and nerves.",
+   "hi": "रक्त कोशिकाओं और नसों के लिए ज़रूरी विटामिन।",
+   "pa": "ਖੂਨ ਦੇ ਸੈੱਲਾਂ ਅਤੇ ਨਾੜਾਂ ਲਈ ਲੋੜੀਂਦਾ ਵਿਟਾਮਿਨ।"
+  },
+  "lab": "vitamin-b-test",
+  "topic": "",
+  "test": "Vitamin B12"
+ },
+ {
+  "id": "vitamin-d",
+  "term": "Vitamin D",
+  "full": "25-hydroxyvitamin D",
+  "aka": [
+   "25-OH"
+  ],
+  "type": "test",
+  "category": "vitamins",
+  "hi": "विटामिन डी",
+  "pa": "ਵਿਟਾਮਿਨ ਡੀ",
+  "say": "",
+  "meaning": {
+   "en": "A vitamin that helps the body use calcium for bones.",
+   "hi": "एक विटामिन जो हड्डियों के लिए कैल्शियम इस्तेमाल करने में मदद करता है।",
+   "pa": "ਇੱਕ ਵਿਟਾਮਿਨ ਜੋ ਹੱਡੀਆਂ ਲਈ ਕੈਲਸ਼ੀਅਮ ਵਰਤਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।"
+  },
+  "lab": "vitamin-d-test",
+  "topic": "",
+  "test": "Vitamin D"
+ },
+ {
+  "id": "calcium",
+  "term": "Calcium",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "vitamins",
+  "hi": "कैल्शियम",
+  "pa": "ਕੈਲਸ਼ੀਅਮ",
+  "say": "",
+  "meaning": {
+   "en": "A mineral for bones, muscles and nerves.",
+   "hi": "हड्डियों, मांसपेशियों और नसों के लिए एक खनिज।",
+   "pa": "ਹੱਡੀਆਂ, ਮਾਸਪੇਸ਼ੀਆਂ ਅਤੇ ਨਾੜਾਂ ਲਈ ਇੱਕ ਖਣਿਜ।"
+  },
+  "lab": "calcium-blood-test",
+  "topic": "",
+  "test": "Calcium"
+ },
+ {
+  "id": "sodium",
+  "term": "Sodium",
+  "full": "",
+  "aka": [
+   "Na"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "सोडियम",
+  "pa": "ਸੋਡੀਅਮ",
+  "say": "",
+  "meaning": {
+   "en": "A mineral that helps control the body's water balance.",
+   "hi": "एक खनिज जो शरीर में पानी का संतुलन रखता है।",
+   "pa": "ਇੱਕ ਖਣਿਜ ਜੋ ਸਰੀਰ ਵਿੱਚ ਪਾਣੀ ਦਾ ਸੰਤੁਲਨ ਰੱਖਦਾ ਹੈ।"
+  },
+  "lab": "sodium-blood-test",
+  "topic": "",
+  "test": "Sodium"
+ },
+ {
+  "id": "potassium",
+  "term": "Potassium",
+  "full": "",
+  "aka": [
+   "K"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "पोटैशियम",
+  "pa": "ਪੋਟਾਸ਼ੀਅਮ",
+  "say": "",
+  "meaning": {
+   "en": "A mineral the heart and muscles need to work properly.",
+   "hi": "दिल और मांसपेशियों के ठीक काम के लिए ज़रूरी खनिज।",
+   "pa": "ਦਿਲ ਅਤੇ ਮਾਸਪੇਸ਼ੀਆਂ ਦੇ ਸਹੀ ਕੰਮ ਲਈ ਲੋੜੀਂਦਾ ਖਣਿਜ।"
+  },
+  "lab": "potassium-blood-test",
+  "topic": "",
+  "test": "Potassium"
+ },
+ {
+  "id": "electrolytes",
+  "term": "Electrolytes",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "kidney",
+  "hi": "शरीर के ज़रूरी लवण",
+  "pa": "ਸਰੀਰ ਦੇ ਜ਼ਰੂਰੀ ਲੂਣ",
+  "say": "",
+  "meaning": {
+   "en": "Minerals such as sodium and potassium, measured together.",
+   "hi": "सोडियम और पोटैशियम जैसे खनिज, एक साथ मापे जाते हैं।",
+   "pa": "ਸੋਡੀਅਮ ਅਤੇ ਪੋਟਾਸ਼ੀਅਮ ਵਰਗੇ ਖਣਿਜ, ਇਕੱਠੇ ਮਾਪੇ ਜਾਂਦੇ ਹਨ।"
+  },
+  "lab": "electrolyte-panel",
+  "topic": "",
+  "test": "Chloride"
+ },
+ {
+  "id": "deficiency",
+  "term": "Deficiency",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "कमी",
+  "pa": "ਘਾਟ",
+  "say": "",
+  "meaning": {
+   "en": "Not enough of something the body needs.",
+   "hi": "शरीर को ज़रूरी किसी चीज़ का कम होना।",
+   "pa": "ਸਰੀਰ ਨੂੰ ਲੋੜੀਂਦੀ ਕਿਸੇ ਚੀਜ਼ ਦਾ ਘੱਟ ਹੋਣਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "tsh",
+  "term": "TSH",
+  "full": "Thyroid-stimulating hormone",
+  "aka": [],
+  "type": "test",
+  "category": "hormones",
+  "hi": "थायरॉइड को संकेत देने वाला हार्मोन",
+  "pa": "ਥਾਇਰਾਇਡ ਨੂੰ ਸੰਕੇਤ ਦੇਣ ਵਾਲਾ ਹਾਰਮੋਨ",
+  "say": "",
+  "meaning": {
+   "en": "A hormone that tells the thyroid how hard to work.",
+   "hi": "एक हार्मोन जो थायरॉइड को बताता है कि कितना काम करना है।",
+   "pa": "ਇੱਕ ਹਾਰਮੋਨ ਜੋ ਥਾਇਰਾਇਡ ਨੂੰ ਦੱਸਦਾ ਹੈ ਕਿ ਕਿੰਨਾ ਕੰਮ ਕਰਨਾ ਹੈ।"
+  },
+  "lab": "tsh-thyroid-stimulating-hormone-test",
+  "topic": "",
+  "test": "TSH"
+ },
+ {
+  "id": "t3",
+  "term": "T3",
+  "full": "Triiodothyronine",
+  "aka": [
+   "free T3"
+  ],
+  "type": "test",
+  "category": "hormones",
+  "hi": "थायरॉइड हार्मोन टी3",
+  "pa": "ਥਾਇਰਾਇਡ ਹਾਰਮੋਨ ਟੀ3",
+  "say": "",
+  "meaning": {
+   "en": "One of the two main thyroid hormones.",
+   "hi": "थायरॉइड के दो मुख्य हार्मोन में से एक।",
+   "pa": "ਥਾਇਰਾਇਡ ਦੇ ਦੋ ਮੁੱਖ ਹਾਰਮੋਨਾਂ ਵਿੱਚੋਂ ਇੱਕ।"
+  },
+  "lab": "triiodothyronine-t3-tests",
+  "topic": "",
+  "test": "Free T3"
+ },
+ {
+  "id": "t4",
+  "term": "T4",
+  "full": "Thyroxine",
+  "aka": [
+   "free T4"
+  ],
+  "type": "test",
+  "category": "hormones",
+  "hi": "थायरॉइड हार्मोन टी4",
+  "pa": "ਥਾਇਰਾਇਡ ਹਾਰਮੋਨ ਟੀ4",
+  "say": "",
+  "meaning": {
+   "en": "The main hormone made by the thyroid.",
+   "hi": "थायरॉइड का बनाया मुख्य हार्मोन।",
+   "pa": "ਥਾਇਰਾਇਡ ਦਾ ਬਣਾਇਆ ਮੁੱਖ ਹਾਰਮੋਨ।"
+  },
+  "lab": "thyroxine-t4-test",
+  "topic": "",
+  "test": "Free T4"
+ },
+ {
+  "id": "hypothyroidism",
+  "term": "Hypothyroidism",
+  "full": "",
+  "aka": [
+   "underactive thyroid"
+  ],
+  "type": "condition",
+  "category": "hormones",
+  "hi": "थायरॉइड का कम काम करना",
+  "pa": "ਥਾਇਰਾਇਡ ਦਾ ਘੱਟ ਕੰਮ ਕਰਨਾ",
+  "say": "hy-poh-THY-roy-diz-um",
+  "meaning": {
+   "en": "An underactive thyroid, making too little hormone.",
+   "hi": "थायरॉइड का कम हार्मोन बनाना।",
+   "pa": "ਥਾਇਰਾਇਡ ਦਾ ਘੱਟ ਹਾਰਮੋਨ ਬਣਾਉਣਾ।"
+  },
+  "lab": "",
+  "topic": "Hypothyroidism",
+  "test": ""
+ },
+ {
+  "id": "hba1c",
+  "term": "HbA1c",
+  "full": "Glycated haemoglobin",
+  "aka": [
+   "A1C"
+  ],
+  "type": "test",
+  "category": "hormones",
+  "hi": "औसत शुगर की जाँच",
+  "pa": "ਔਸਤ ਸ਼ੂਗਰ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "A blood test showing average blood sugar over the last few months.",
+   "hi": "पिछले कुछ महीनों की औसत ब्लड शुगर बताने वाली जाँच।",
+   "pa": "ਪਿਛਲੇ ਕੁਝ ਮਹੀਨਿਆਂ ਦੀ ਔਸਤ ਬਲੱਡ ਸ਼ੂਗਰ ਦੱਸਣ ਵਾਲੀ ਜਾਂਚ।"
+  },
+  "lab": "hemoglobin-a1c-hba1c-test",
+  "topic": "",
+  "test": "HbA1c"
+ },
+ {
+  "id": "blood-glucose",
+  "term": "Blood glucose",
+  "full": "Blood sugar",
+  "aka": [
+   "FBS",
+   "PPBS",
+   "fasting sugar"
+  ],
+  "type": "test",
+  "category": "hormones",
+  "hi": "खून में शुगर",
+  "pa": "ਖੂਨ ਵਿੱਚ ਸ਼ੂਗਰ",
+  "say": "",
+  "meaning": {
+   "en": "The amount of sugar in your blood.",
+   "hi": "आपके खून में शुगर की मात्रा।",
+   "pa": "ਤੁਹਾਡੇ ਖੂਨ ਵਿੱਚ ਸ਼ੂਗਰ ਦੀ ਮਾਤਰਾ।"
+  },
+  "lab": "blood-glucose-test",
+  "topic": "",
+  "test": "Fasting Glucose"
+ },
+ {
+  "id": "diabetes",
+  "term": "Diabetes",
+  "full": "Diabetes mellitus",
+  "aka": [
+   "sugar disease"
+  ],
+  "type": "condition",
+  "category": "conditions",
+  "hi": "मधुमेह (शुगर की बीमारी)",
+  "pa": "ਸ਼ੂਗਰ ਰੋਗ (ਡਾਇਬਟੀਜ਼)",
+  "say": "",
+  "meaning": {
+   "en": "A condition in which blood sugar stays too high.",
+   "hi": "ऐसी स्थिति जिसमें खून की शुगर ज़्यादा बनी रहती है।",
+   "pa": "ਅਜਿਹੀ ਹਾਲਤ ਜਿਸ ਵਿੱਚ ਖੂਨ ਦੀ ਸ਼ੂਗਰ ਵੱਧ ਰਹਿੰਦੀ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "Diabetes",
+  "test": ""
+ },
+ {
+  "id": "cholesterol",
+  "term": "Cholesterol",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "cardiovascular",
+  "hi": "कोलेस्ट्रॉल",
+  "pa": "ਕੋਲੈਸਟ੍ਰੋਲ",
+  "say": "",
+  "meaning": {
+   "en": "A fat in the blood. The body needs some; too much can narrow blood vessels.",
+   "hi": "खून में मौजूद एक चर्बी। शरीर को थोड़ी चाहिए; बहुत ज़्यादा होने पर नसें सिकुड़ सकती हैं।",
+   "pa": "ਖੂਨ ਵਿੱਚ ਇੱਕ ਚਰਬੀ। ਸਰੀਰ ਨੂੰ ਥੋੜ੍ਹੀ ਚਾਹੀਦੀ ਹੈ; ਬਹੁਤ ਜ਼ਿਆਦਾ ਹੋਣ 'ਤੇ ਨਾੜੀਆਂ ਤੰਗ ਹੋ ਸਕਦੀਆਂ ਹਨ।"
+  },
+  "lab": "cholesterol-levels",
+  "topic": "",
+  "test": "Total Cholesterol"
+ },
+ {
+  "id": "triglycerides",
+  "term": "Triglycerides",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "cardiovascular",
+  "hi": "ट्राइग्लिसराइड (खून की चर्बी)",
+  "pa": "ਟ੍ਰਾਈਗਲਿਸਰਾਈਡ (ਖੂਨ ਦੀ ਚਰਬੀ)",
+  "say": "try-GLIS-uh-rydz",
+  "meaning": {
+   "en": "A type of fat carried in the blood.",
+   "hi": "खून में मौजूद एक तरह की चर्बी।",
+   "pa": "ਖੂਨ ਵਿੱਚ ਮੌਜੂਦ ਇੱਕ ਕਿਸਮ ਦੀ ਚਰਬੀ।"
+  },
+  "lab": "triglycerides-test",
+  "topic": "",
+  "test": "Triglycerides"
+ },
+ {
+  "id": "lipid-profile",
+  "term": "Lipid profile",
+  "full": "",
+  "aka": [
+   "lipid panel",
+   "HDL",
+   "LDL"
+  ],
+  "type": "test",
+  "category": "cardiovascular",
+  "hi": "चर्बी की जाँच",
+  "pa": "ਚਰਬੀ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "A set of blood tests for cholesterol and other fats.",
+   "hi": "कोलेस्ट्रॉल और दूसरी चर्बी की खून की जाँचें।",
+   "pa": "ਕੋਲੈਸਟ੍ਰੋਲ ਅਤੇ ਹੋਰ ਚਰਬੀ ਦੀਆਂ ਖੂਨ ਜਾਂਚਾਂ।"
+  },
+  "lab": "cholesterol-levels",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "blood-pressure",
+  "term": "Blood pressure",
+  "full": "",
+  "aka": [
+   "BP"
+  ],
+  "type": "term",
+  "category": "cardiovascular",
+  "hi": "रक्तचाप",
+  "pa": "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ",
+  "say": "",
+  "meaning": {
+   "en": "How hard your blood pushes on the walls of your blood vessels.",
+   "hi": "खून नसों की दीवारों पर कितना ज़ोर डालता है।",
+   "pa": "ਖੂਨ ਨਾੜੀਆਂ ਦੀਆਂ ਕੰਧਾਂ 'ਤੇ ਕਿੰਨਾ ਜ਼ੋਰ ਪਾਉਂਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "High Blood Pressure",
+  "test": ""
+ },
+ {
+  "id": "hypertension",
+  "term": "Hypertension",
+  "full": "High blood pressure",
+  "aka": [
+   "HTN"
+  ],
+  "type": "condition",
+  "category": "cardiovascular",
+  "hi": "उच्च रक्तचाप",
+  "pa": "ਹਾਈ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ",
+  "say": "",
+  "meaning": {
+   "en": "High blood pressure.",
+   "hi": "ब्लड प्रेशर का ज़्यादा होना।",
+   "pa": "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਦਾ ਵੱਧ ਹੋਣਾ।"
+  },
+  "lab": "",
+  "topic": "High Blood Pressure",
+  "test": ""
+ },
+ {
+  "id": "ecg",
+  "term": "ECG",
+  "full": "Electrocardiogram",
+  "aka": [
+   "EKG"
+  ],
+  "type": "test",
+  "category": "cardiovascular",
+  "hi": "दिल की धड़कन की जाँच",
+  "pa": "ਦਿਲ ਦੀ ਧੜਕਣ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "A recording of the heart's electrical activity.",
+   "hi": "दिल की बिजली जैसी गतिविधि का रिकॉर्ड।",
+   "pa": "ਦਿਲ ਦੀ ਬਿਜਲਈ ਗਤੀਵਿਧੀ ਦਾ ਰਿਕਾਰਡ।"
+  },
+  "lab": "electrocardiogram",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "echocardiogram",
+  "term": "Echocardiogram",
+  "full": "Echocardiography",
+  "aka": [
+   "echo"
+  ],
+  "type": "procedure",
+  "category": "cardiovascular",
+  "hi": "दिल का अल्ट्रासाउंड",
+  "pa": "ਦਿਲ ਦਾ ਅਲਟਰਾਸਾਊਂਡ",
+  "say": "ek-oh-KAR-dee-oh-gram",
+  "meaning": {
+   "en": "An ultrasound picture of the heart.",
+   "hi": "दिल की अल्ट्रासाउंड तस्वीर।",
+   "pa": "ਦਿਲ ਦੀ ਅਲਟਰਾਸਾਊਂਡ ਤਸਵੀਰ।"
+  },
+  "lab": "echocardiography",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "heart-attack",
+  "term": "Heart attack",
+  "full": "Myocardial infarction",
+  "aka": [
+   "MI"
+  ],
+  "type": "condition",
+  "category": "cardiovascular",
+  "hi": "दिल का दौरा",
+  "pa": "ਦਿਲ ਦਾ ਦੌਰਾ",
+  "say": "",
+  "meaning": {
+   "en": "When blood flow to part of the heart is blocked. It is an emergency.",
+   "hi": "जब दिल के किसी हिस्से में खून रुक जाए। यह आपात स्थिति है।",
+   "pa": "ਜਦੋਂ ਦਿਲ ਦੇ ਕਿਸੇ ਹਿੱਸੇ ਵਿੱਚ ਖੂਨ ਰੁਕ ਜਾਵੇ। ਇਹ ਐਮਰਜੈਂਸੀ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "Heart Attack",
+  "test": ""
+ },
+ {
+  "id": "alt",
+  "term": "ALT",
+  "full": "Alanine transaminase",
+  "aka": [
+   "SGPT"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "लीवर एंज़ाइम ए.एल.टी.",
+  "pa": "ਜਿਗਰ ਐਂਜ਼ਾਈਮ ਏ.ਐੱਲ.ਟੀ.",
+  "say": "",
+  "meaning": {
+   "en": "A liver enzyme measured in the blood.",
+   "hi": "खून में मापा जाने वाला लीवर का एंज़ाइम।",
+   "pa": "ਖੂਨ ਵਿੱਚ ਮਾਪਿਆ ਜਾਣ ਵਾਲਾ ਜਿਗਰ ਦਾ ਐਂਜ਼ਾਈਮ।"
+  },
+  "lab": "alt-blood-test",
+  "topic": "",
+  "test": "SGPT (ALT)"
+ },
+ {
+  "id": "ast",
+  "term": "AST",
+  "full": "Aspartate aminotransferase",
+  "aka": [
+   "SGOT"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "लीवर एंज़ाइम ए.एस.टी.",
+  "pa": "ਜਿਗਰ ਐਂਜ਼ਾਈਮ ਏ.ਐੱਸ.ਟੀ.",
+  "say": "",
+  "meaning": {
+   "en": "An enzyme found in the liver and muscles.",
+   "hi": "लीवर और मांसपेशियों में पाया जाने वाला एंज़ाइम।",
+   "pa": "ਜਿਗਰ ਅਤੇ ਮਾਸਪੇਸ਼ੀਆਂ ਵਿੱਚ ਮਿਲਣ ਵਾਲਾ ਐਂਜ਼ਾਈਮ।"
+  },
+  "lab": "ast-test",
+  "topic": "",
+  "test": "SGOT (AST)"
+ },
+ {
+  "id": "bilirubin",
+  "term": "Bilirubin",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "liver",
+  "hi": "बिलीरुबिन (पीलिया से जुड़ा)",
+  "pa": "ਬਿਲੀਰੂਬਿਨ (ਪੀਲੀਏ ਨਾਲ ਜੁੜਿਆ)",
+  "say": "bil-ih-ROO-bin",
+  "meaning": {
+   "en": "A yellow substance made when old red cells break down.",
+   "hi": "पुरानी लाल कोशिकाओं के टूटने से बनने वाला पीला पदार्थ।",
+   "pa": "ਪੁਰਾਣੇ ਲਾਲ ਸੈੱਲ ਟੁੱਟਣ ਤੋਂ ਬਣਨ ਵਾਲਾ ਪੀਲਾ ਪਦਾਰਥ।"
+  },
+  "lab": "bilirubin-blood-test",
+  "topic": "",
+  "test": "Total Bilirubin"
+ },
+ {
+  "id": "alkaline-phosphatase",
+  "term": "Alkaline phosphatase",
+  "full": "",
+  "aka": [
+   "ALP"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "एल्कलाइन फॉस्फेटेज़ एंज़ाइम",
+  "pa": "ਐਲਕਲਾਈਨ ਫਾਸਫੇਟੇਜ਼ ਐਂਜ਼ਾਈਮ",
+  "say": "",
+  "meaning": {
+   "en": "An enzyme found mainly in the liver and bones.",
+   "hi": "मुख्य रूप से लीवर और हड्डियों में पाया जाने वाला एंज़ाइम।",
+   "pa": "ਮੁੱਖ ਤੌਰ 'ਤੇ ਜਿਗਰ ਅਤੇ ਹੱਡੀਆਂ ਵਿੱਚ ਮਿਲਣ ਵਾਲਾ ਐਂਜ਼ਾਈਮ।"
+  },
+  "lab": "alkaline-phosphatase",
+  "topic": "",
+  "test": "Alkaline Phosphatase"
+ },
+ {
+  "id": "albumin",
+  "term": "Albumin",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "liver",
+  "hi": "एल्ब्यूमिन प्रोटीन",
+  "pa": "ਐਲਬਿਊਮਿਨ ਪ੍ਰੋਟੀਨ",
+  "say": "al-BYOO-min",
+  "meaning": {
+   "en": "The main protein in blood, made by the liver.",
+   "hi": "खून का मुख्य प्रोटीन, जिसे लीवर बनाता है।",
+   "pa": "ਖੂਨ ਦਾ ਮੁੱਖ ਪ੍ਰੋਟੀਨ, ਜੋ ਜਿਗਰ ਬਣਾਉਂਦਾ ਹੈ।"
+  },
+  "lab": "albumin-blood-test",
+  "topic": "",
+  "test": "Albumin"
+ },
+ {
+  "id": "liver-function-tests",
+  "term": "Liver function tests",
+  "full": "LFT",
+  "aka": [
+   "liver panel"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "लीवर की जाँच",
+  "pa": "ਜਿਗਰ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "A set of blood tests that look at how the liver is doing.",
+   "hi": "लीवर का हाल देखने वाली खून की जाँचें।",
+   "pa": "ਜਿਗਰ ਦਾ ਹਾਲ ਵੇਖਣ ਵਾਲੀਆਂ ਖੂਨ ਜਾਂਚਾਂ।"
+  },
+  "lab": "liver-function-tests",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "fatty-liver",
+  "term": "Fatty liver",
+  "full": "",
+  "aka": [
+   "NAFLD",
+   "MASLD"
+  ],
+  "type": "condition",
+  "category": "liver",
+  "hi": "फैटी लीवर",
+  "pa": "ਫੈਟੀ ਲਿਵਰ",
+  "say": "",
+  "meaning": {
+   "en": "Extra fat stored in the liver.",
+   "hi": "लीवर में ज़्यादा चर्बी जमा होना।",
+   "pa": "ਜਿਗਰ ਵਿੱਚ ਵਾਧੂ ਚਰਬੀ ਜਮ੍ਹਾਂ ਹੋਣਾ।"
+  },
+  "lab": "",
+  "topic": "Steatotic Liver Disease",
+  "test": ""
+ },
+ {
+  "id": "creatinine",
+  "term": "Creatinine",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "kidney",
+  "hi": "क्रिएटिनिन (गुर्दे की जाँच)",
+  "pa": "ਕ੍ਰਿਏਟਿਨਿਨ (ਗੁਰਦੇ ਦੀ ਜਾਂਚ)",
+  "say": "kree-AT-ih-neen",
+  "meaning": {
+   "en": "A waste product the kidneys filter out.",
+   "hi": "एक बेकार पदार्थ जिसे गुर्दे छानकर निकालते हैं।",
+   "pa": "ਇੱਕ ਫਾਲਤੂ ਪਦਾਰਥ ਜਿਸ ਨੂੰ ਗੁਰਦੇ ਛਾਣ ਕੇ ਕੱਢਦੇ ਹਨ।"
+  },
+  "lab": "creatinine-test",
+  "topic": "",
+  "test": "Creatinine"
+ },
+ {
+  "id": "urea",
+  "term": "Urea",
+  "full": "Blood urea nitrogen",
+  "aka": [
+   "BUN"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "यूरिया",
+  "pa": "ਯੂਰੀਆ",
+  "say": "",
+  "meaning": {
+   "en": "A waste product from protein, removed by the kidneys.",
+   "hi": "प्रोटीन से बना बेकार पदार्थ, जिसे गुर्दे निकालते हैं।",
+   "pa": "ਪ੍ਰੋਟੀਨ ਤੋਂ ਬਣਿਆ ਫਾਲਤੂ ਪਦਾਰਥ, ਜਿਸ ਨੂੰ ਗੁਰਦੇ ਕੱਢਦੇ ਹਨ।"
+  },
+  "lab": "bun-blood-urea-nitrogen",
+  "topic": "",
+  "test": "Urea"
+ },
+ {
+  "id": "uric-acid",
+  "term": "Uric acid",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "kidney",
+  "hi": "यूरिक एसिड",
+  "pa": "ਯੂਰਿਕ ਐਸਿਡ",
+  "say": "",
+  "meaning": {
+   "en": "A waste product; high levels can be linked with gout.",
+   "hi": "एक बेकार पदार्थ; ज़्यादा होने पर गठिया (गाउट) से जुड़ सकता है।",
+   "pa": "ਇੱਕ ਫਾਲਤੂ ਪਦਾਰਥ; ਵੱਧ ਹੋਣ 'ਤੇ ਗਠੀਏ (ਗਾਊਟ) ਨਾਲ ਜੁੜ ਸਕਦਾ ਹੈ।"
+  },
+  "lab": "uric-acid-test",
+  "topic": "",
+  "test": "Uric Acid"
+ },
+ {
+  "id": "chronic-kidney-disease",
+  "term": "Chronic kidney disease",
+  "full": "CKD",
+  "aka": [
+   "kidney failure"
+  ],
+  "type": "condition",
+  "category": "kidney",
+  "hi": "लंबे समय की गुर्दे की बीमारी",
+  "pa": "ਲੰਮੇ ਸਮੇਂ ਦੀ ਗੁਰਦੇ ਦੀ ਬਿਮਾਰੀ",
+  "say": "",
+  "meaning": {
+   "en": "Kidneys that have been working less well for months or longer.",
+   "hi": "महीनों या उससे अधिक समय से गुर्दों का कम काम करना।",
+   "pa": "ਮਹੀਨਿਆਂ ਜਾਂ ਵੱਧ ਸਮੇਂ ਤੋਂ ਗੁਰਦਿਆਂ ਦਾ ਘੱਟ ਕੰਮ ਕਰਨਾ।"
+  },
+  "lab": "",
+  "topic": "Chronic Kidney Disease",
+  "test": ""
+ },
+ {
+  "id": "acidity",
+  "term": "Acidity",
+  "full": "Gastro-oesophageal reflux",
+  "aka": [
+   "GERD",
+   "heartburn",
+   "reflux"
+  ],
+  "type": "condition",
+  "category": "digestive",
+  "hi": "एसिडिटी (सीने में जलन)",
+  "pa": "ਐਸੀਡਿਟੀ (ਛਾਤੀ ਵਿੱਚ ਜਲਣ)",
+  "say": "",
+  "meaning": {
+   "en": "Stomach acid coming back up, often felt as heartburn.",
+   "hi": "पेट का तेज़ाब ऊपर आना, अक्सर सीने में जलन के रूप में।",
+   "pa": "ਪੇਟ ਦਾ ਤੇਜ਼ਾਬ ਉੱਪਰ ਆਉਣਾ, ਅਕਸਰ ਛਾਤੀ ਵਿੱਚ ਜਲਣ ਵਜੋਂ।"
+  },
+  "lab": "",
+  "topic": "GERD",
+  "test": ""
+ },
+ {
+  "id": "endoscopy",
+  "term": "Endoscopy",
+  "full": "",
+  "aka": [],
+  "type": "procedure",
+  "category": "digestive",
+  "hi": "एंडोस्कोपी (दूरबीन से जाँच)",
+  "pa": "ਐਂਡੋਸਕੋਪੀ (ਦੂਰਬੀਨ ਨਾਲ ਜਾਂਚ)",
+  "say": "",
+  "meaning": {
+   "en": "Looking inside the body with a thin camera tube.",
+   "hi": "पतली कैमरा नली से शरीर के अंदर देखना।",
+   "pa": "ਪਤਲੀ ਕੈਮਰਾ ਨਲੀ ਨਾਲ ਸਰੀਰ ਅੰਦਰ ਵੇਖਣਾ।"
+  },
+  "lab": "",
+  "topic": "Endoscopy",
+  "test": ""
+ },
+ {
+  "id": "colonoscopy",
+  "term": "Colonoscopy",
+  "full": "",
+  "aka": [],
+  "type": "procedure",
+  "category": "digestive",
+  "hi": "बड़ी आँत की दूरबीन जाँच",
+  "pa": "ਵੱਡੀ ਅੰਤੜੀ ਦੀ ਦੂਰਬੀਨ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "A camera examination of the large bowel.",
+   "hi": "कैमरे से बड़ी आँत की जाँच।",
+   "pa": "ਕੈਮਰੇ ਨਾਲ ਵੱਡੀ ਅੰਤੜੀ ਦੀ ਜਾਂਚ।"
+  },
+  "lab": "",
+  "topic": "Colonoscopy",
+  "test": ""
+ },
+ {
+  "id": "constipation",
+  "term": "Constipation",
+  "full": "",
+  "aka": [],
+  "type": "condition",
+  "category": "digestive",
+  "hi": "कब्ज़",
+  "pa": "ਕਬਜ਼",
+  "say": "",
+  "meaning": {
+   "en": "Stools that are hard, or passed less often than usual.",
+   "hi": "मल सख्त होना या सामान्य से कम बार आना।",
+   "pa": "ਟੱਟੀ ਸਖ਼ਤ ਹੋਣੀ ਜਾਂ ਆਮ ਨਾਲੋਂ ਘੱਟ ਆਉਣੀ।"
+  },
+  "lab": "",
+  "topic": "Constipation",
+  "test": ""
+ },
+ {
+  "id": "asthma",
+  "term": "Asthma",
+  "full": "",
+  "aka": [],
+  "type": "condition",
+  "category": "respiratory",
+  "hi": "दमा",
+  "pa": "ਦਮਾ",
+  "say": "",
+  "meaning": {
+   "en": "A long-term condition that narrows the airways.",
+   "hi": "साँस की नलियों को सिकोड़ने वाली लंबे समय की बीमारी।",
+   "pa": "ਸਾਹ ਦੀਆਂ ਨਲੀਆਂ ਤੰਗ ਕਰਨ ਵਾਲੀ ਲੰਮੇ ਸਮੇਂ ਦੀ ਬਿਮਾਰੀ।"
+  },
+  "lab": "",
+  "topic": "Asthma",
+  "test": ""
+ },
+ {
+  "id": "copd",
+  "term": "COPD",
+  "full": "Chronic obstructive pulmonary disease",
+  "aka": [],
+  "type": "condition",
+  "category": "respiratory",
+  "hi": "फेफड़ों की पुरानी रुकावट वाली बीमारी",
+  "pa": "ਫੇਫੜਿਆਂ ਦੀ ਪੁਰਾਣੀ ਰੁਕਾਵਟ ਵਾਲੀ ਬਿਮਾਰੀ",
+  "say": "",
+  "meaning": {
+   "en": "Lasting lung damage that makes breathing harder.",
+   "hi": "फेफड़ों का स्थायी नुकसान जिससे साँस लेना कठिन होता है।",
+   "pa": "ਫੇਫੜਿਆਂ ਦਾ ਸਥਾਈ ਨੁਕਸਾਨ ਜਿਸ ਨਾਲ ਸਾਹ ਲੈਣਾ ਔਖਾ ਹੁੰਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "COPD",
+  "test": ""
+ },
+ {
+  "id": "spirometry",
+  "term": "Spirometry",
+  "full": "",
+  "aka": [
+   "lung function test"
+  ],
+  "type": "procedure",
+  "category": "respiratory",
+  "hi": "साँस की क्षमता की जाँच",
+  "pa": "ਸਾਹ ਦੀ ਸਮਰੱਥਾ ਦੀ ਜਾਂਚ",
+  "say": "spy-ROM-uh-tree",
+  "meaning": {
+   "en": "A breathing test of how much air you can blow out, and how fast.",
+   "hi": "आप कितनी और कितनी तेज़ हवा बाहर फूँक सकते हैं, इसकी जाँच।",
+   "pa": "ਤੁਸੀਂ ਕਿੰਨੀ ਅਤੇ ਕਿੰਨੀ ਤੇਜ਼ ਹਵਾ ਬਾਹਰ ਫੂਕ ਸਕਦੇ ਹੋ, ਇਸ ਦੀ ਜਾਂਚ।"
+  },
+  "lab": "",
+  "topic": "Breathing Problems",
+  "test": ""
+ },
+ {
+  "id": "tuberculosis",
+  "term": "Tuberculosis",
+  "full": "TB",
+  "aka": [],
+  "type": "condition",
+  "category": "respiratory",
+  "hi": "टी.बी. (तपेदिक)",
+  "pa": "ਟੀ.ਬੀ. (ਤਪਦਿਕ)",
+  "say": "",
+  "meaning": {
+   "en": "A bacterial infection, most often of the lungs, that can be treated.",
+   "hi": "बैक्टीरिया का संक्रमण, अक्सर फेफड़ों का, जिसका इलाज होता है।",
+   "pa": "ਬੈਕਟੀਰੀਆ ਦੀ ਲਾਗ, ਅਕਸਰ ਫੇਫੜਿਆਂ ਦੀ, ਜਿਸ ਦਾ ਇਲਾਜ ਹੁੰਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "Tuberculosis",
+  "test": ""
+ },
+ {
+  "id": "pregnancy-test",
+  "term": "Pregnancy test",
+  "full": "hCG",
+  "aka": [
+   "beta hCG"
+  ],
+  "type": "test",
+  "category": "reproductive",
+  "hi": "गर्भ की जाँच",
+  "pa": "ਗਰਭ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "A urine or blood test for the pregnancy hormone hCG.",
+   "hi": "गर्भावस्था के हार्मोन hCG की पेशाब या खून की जाँच।",
+   "pa": "ਗਰਭ ਦੇ ਹਾਰਮੋਨ hCG ਦੀ ਪਿਸ਼ਾਬ ਜਾਂ ਖੂਨ ਜਾਂਚ।"
+  },
+  "lab": "pregnancy-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "pcos",
+  "term": "PCOS",
+  "full": "Polycystic ovary syndrome",
+  "aka": [
+   "PCOD"
+  ],
+  "type": "condition",
+  "category": "reproductive",
+  "hi": "पी.सी.ओ.एस. (अंडाशय का हार्मोन विकार)",
+  "pa": "ਪੀ.ਸੀ.ਓ.ਐੱਸ. (ਅੰਡਕੋਸ਼ ਦਾ ਹਾਰਮੋਨ ਵਿਕਾਰ)",
+  "say": "",
+  "meaning": {
+   "en": "A hormone condition affecting the ovaries and periods.",
+   "hi": "अंडाशय और माहवारी पर असर डालने वाली हार्मोन की स्थिति।",
+   "pa": "ਅੰਡਕੋਸ਼ ਅਤੇ ਮਾਹਵਾਰੀ 'ਤੇ ਅਸਰ ਕਰਨ ਵਾਲੀ ਹਾਰਮੋਨ ਦੀ ਹਾਲਤ।"
+  },
+  "lab": "",
+  "topic": "Polycystic Ovary Syndrome",
+  "test": ""
+ },
+ {
+  "id": "menopause",
+  "term": "Menopause",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "reproductive",
+  "hi": "रजोनिवृत्ति",
+  "pa": "ਮਾਹਵਾਰੀ ਬੰਦ ਹੋਣਾ (ਮੀਨੋਪਾਜ਼)",
+  "say": "",
+  "meaning": {
+   "en": "The time when periods stop for good.",
+   "hi": "वह समय जब माहवारी हमेशा के लिए बंद हो जाती है।",
+   "pa": "ਉਹ ਸਮਾਂ ਜਦੋਂ ਮਾਹਵਾਰੀ ਸਦਾ ਲਈ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "Menopause",
+  "test": ""
+ },
+ {
+  "id": "migraine",
+  "term": "Migraine",
+  "full": "",
+  "aka": [],
+  "type": "condition",
+  "category": "neurology",
+  "hi": "माइग्रेन (आधे सिर का दर्द)",
+  "pa": "ਮਾਈਗ੍ਰੇਨ (ਅੱਧੇ ਸਿਰ ਦਾ ਦਰਦ)",
+  "say": "",
+  "meaning": {
+   "en": "Repeated headaches, often one-sided, sometimes with nausea.",
+   "hi": "बार-बार होने वाला सिरदर्द, अक्सर एक तरफ़, कभी मतली के साथ।",
+   "pa": "ਵਾਰ-ਵਾਰ ਹੋਣ ਵਾਲਾ ਸਿਰਦਰਦ, ਅਕਸਰ ਇੱਕ ਪਾਸੇ, ਕਦੇ ਮਤਲੀ ਨਾਲ।"
+  },
+  "lab": "",
+  "topic": "Migraine",
+  "test": ""
+ },
+ {
+  "id": "stroke",
+  "term": "Stroke",
+  "full": "",
+  "aka": [
+   "brain attack"
+  ],
+  "type": "condition",
+  "category": "neurology",
+  "hi": "लकवे का दौरा (स्ट्रोक)",
+  "pa": "ਅਧਰੰਗ ਦਾ ਦੌਰਾ (ਸਟ੍ਰੋਕ)",
+  "say": "",
+  "meaning": {
+   "en": "Blood supply to part of the brain is cut off or a vessel bleeds. It is an emergency.",
+   "hi": "दिमाग के हिस्से में खून रुकना या नस से खून बहना। यह आपात स्थिति है।",
+   "pa": "ਦਿਮਾਗ ਦੇ ਹਿੱਸੇ ਵਿੱਚ ਖੂਨ ਰੁਕਣਾ ਜਾਂ ਨਾੜੀ ਵਿੱਚੋਂ ਖੂਨ ਵਗਣਾ। ਇਹ ਐਮਰਜੈਂਸੀ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "Stroke",
+  "test": ""
+ },
+ {
+  "id": "seizure",
+  "term": "Seizure",
+  "full": "",
+  "aka": [
+   "fit"
+  ],
+  "type": "condition",
+  "category": "neurology",
+  "hi": "दौरा (मिर्गी जैसा)",
+  "pa": "ਦੌਰਾ (ਮਿਰਗੀ ਵਰਗਾ)",
+  "say": "",
+  "meaning": {
+   "en": "A sudden burst of electrical activity in the brain.",
+   "hi": "दिमाग में अचानक बिजली जैसी हलचल।",
+   "pa": "ਦਿਮਾਗ ਵਿੱਚ ਅਚਾਨਕ ਬਿਜਲਈ ਹਲਚਲ।"
+  },
+  "lab": "",
+  "topic": "Seizures",
+  "test": ""
+ },
+ {
+  "id": "antibody",
+  "term": "Antibody",
+  "full": "",
+  "aka": [
+   "immunoglobulin"
+  ],
+  "type": "term",
+  "category": "immunology",
+  "hi": "एंटीबॉडी",
+  "pa": "ਐਂਟੀਬਾਡੀ",
+  "say": "",
+  "meaning": {
+   "en": "A protein the immune system makes to fight something foreign.",
+   "hi": "बाहरी चीज़ से लड़ने के लिए शरीर का बनाया प्रोटीन।",
+   "pa": "ਬਾਹਰੀ ਚੀਜ਼ ਨਾਲ ਲੜਨ ਲਈ ਸਰੀਰ ਦਾ ਬਣਾਇਆ ਪ੍ਰੋਟੀਨ।"
+  },
+  "lab": "",
+  "topic": "Immune System and Disorders",
+  "test": ""
+ },
+ {
+  "id": "allergy",
+  "term": "Allergy",
+  "full": "",
+  "aka": [],
+  "type": "condition",
+  "category": "immunology",
+  "hi": "एलर्जी",
+  "pa": "ਐਲਰਜੀ",
+  "say": "",
+  "meaning": {
+   "en": "The immune system reacting to something usually harmless.",
+   "hi": "आमतौर पर हानिरहित चीज़ पर शरीर की प्रतिक्रिया।",
+   "pa": "ਆਮ ਤੌਰ 'ਤੇ ਨੁਕਸਾਨ ਨਾ ਕਰਨ ਵਾਲੀ ਚੀਜ਼ 'ਤੇ ਸਰੀਰ ਦੀ ਪ੍ਰਤੀਕਿਰਿਆ।"
+  },
+  "lab": "",
+  "topic": "Allergy",
+  "test": ""
+ },
+ {
+  "id": "dengue",
+  "term": "Dengue",
+  "full": "",
+  "aka": [],
+  "type": "condition",
+  "category": "conditions",
+  "hi": "डेंगू",
+  "pa": "ਡੇਂਗੂ",
+  "say": "",
+  "meaning": {
+   "en": "A viral fever spread by mosquitoes.",
+   "hi": "मच्छरों से फैलने वाला वायरल बुखार।",
+   "pa": "ਮੱਛਰਾਂ ਰਾਹੀਂ ਫੈਲਣ ਵਾਲਾ ਵਾਇਰਲ ਬੁਖ਼ਾਰ।"
+  },
+  "lab": "",
+  "topic": "Dengue",
+  "test": ""
+ },
+ {
+  "id": "malaria",
+  "term": "Malaria",
+  "full": "",
+  "aka": [],
+  "type": "condition",
+  "category": "conditions",
+  "hi": "मलेरिया",
+  "pa": "ਮਲੇਰੀਆ",
+  "say": "",
+  "meaning": {
+   "en": "A parasite infection spread by mosquitoes.",
+   "hi": "मच्छरों से फैलने वाला परजीवी संक्रमण।",
+   "pa": "ਮੱਛਰਾਂ ਰਾਹੀਂ ਫੈਲਣ ਵਾਲੀ ਪਰਜੀਵੀ ਲਾਗ।"
+  },
+  "lab": "",
+  "topic": "Malaria",
+  "test": ""
+ },
+ {
+  "id": "typhoid",
+  "term": "Typhoid",
+  "full": "Typhoid fever",
+  "aka": [
+   "enteric fever"
+  ],
+  "type": "condition",
+  "category": "conditions",
+  "hi": "टाइफाइड",
+  "pa": "ਟਾਈਫਾਈਡ",
+  "say": "",
+  "meaning": {
+   "en": "A bacterial fever spread through unclean food or water.",
+   "hi": "गंदे खाने या पानी से फैलने वाला बैक्टीरिया का बुखार।",
+   "pa": "ਗੰਦੇ ਖਾਣੇ ਜਾਂ ਪਾਣੀ ਰਾਹੀਂ ਫੈਲਣ ਵਾਲਾ ਬੈਕਟੀਰੀਆ ਬੁਖ਼ਾਰ।"
+  },
+  "lab": "",
+  "topic": "Salmonella Infections",
+  "test": ""
+ },
+ {
+  "id": "biopsy",
+  "term": "Biopsy",
+  "full": "",
+  "aka": [],
+  "type": "procedure",
+  "category": "procedures",
+  "hi": "बायोप्सी",
+  "pa": "ਬਾਇਓਪਸੀ",
+  "say": "",
+  "meaning": {
+   "en": "A small sample of tissue taken to be looked at closely.",
+   "hi": "जाँच के लिए शरीर के ऊतक का छोटा टुकड़ा लेना।",
+   "pa": "ਜਾਂਚ ਲਈ ਸਰੀਰ ਦੇ ਟਿਸ਼ੂ ਦਾ ਛੋਟਾ ਟੁਕੜਾ ਲੈਣਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "ultrasound",
+  "term": "Ultrasound",
+  "full": "",
+  "aka": [
+   "sonography",
+   "USG"
+  ],
+  "type": "procedure",
+  "category": "procedures",
+  "hi": "अल्ट्रासाउंड",
+  "pa": "ਅਲਟਰਾਸਾਊਂਡ",
+  "say": "",
+  "meaning": {
+   "en": "A scan that uses sound waves to make pictures.",
+   "hi": "ध्वनि तरंगों से तस्वीर बनाने वाली जाँच।",
+   "pa": "ਧੁਨੀ ਤਰੰਗਾਂ ਨਾਲ ਤਸਵੀਰ ਬਣਾਉਣ ਵਾਲੀ ਜਾਂਚ।"
+  },
+  "lab": "sonogram",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "mri",
+  "term": "MRI",
+  "full": "Magnetic resonance imaging",
+  "aka": [],
+  "type": "procedure",
+  "category": "procedures",
+  "hi": "एम.आर.आई. स्कैन",
+  "pa": "ਐੱਮ.ਆਰ.ਆਈ. ਸਕੈਨ",
+  "say": "",
+  "meaning": {
+   "en": "A scan using a strong magnet to picture inside the body.",
+   "hi": "शक्तिशाली चुंबक से शरीर के अंदर की तस्वीर लेने वाला स्कैन।",
+   "pa": "ਤਾਕਤਵਰ ਚੁੰਬਕ ਨਾਲ ਸਰੀਰ ਅੰਦਰ ਦੀ ਤਸਵੀਰ ਲੈਣ ਵਾਲਾ ਸਕੈਨ।"
+  },
+  "lab": "",
+  "topic": "MRI Scans",
+  "test": ""
+ },
+ {
+  "id": "ct-scan",
+  "term": "CT scan",
+  "full": "Computed tomography",
+  "aka": [
+   "CAT scan"
+  ],
+  "type": "procedure",
+  "category": "procedures",
+  "hi": "सी.टी. स्कैन",
+  "pa": "ਸੀ.ਟੀ. ਸਕੈਨ",
+  "say": "",
+  "meaning": {
+   "en": "A detailed scan made from many X-ray pictures.",
+   "hi": "कई एक्स-रे तस्वीरों से बना विस्तृत स्कैन।",
+   "pa": "ਕਈ ਐਕਸ-ਰੇ ਤਸਵੀਰਾਂ ਤੋਂ ਬਣਿਆ ਵਿਸਤ੍ਰਿਤ ਸਕੈਨ।"
+  },
+  "lab": "",
+  "topic": "CT Scans",
+  "test": ""
+ },
+ {
+  "id": "x-ray",
+  "term": "X-ray",
+  "full": "",
+  "aka": [],
+  "type": "procedure",
+  "category": "procedures",
+  "hi": "एक्स-रे",
+  "pa": "ਐਕਸ-ਰੇ",
+  "say": "",
+  "meaning": {
+   "en": "A quick picture of bones and some organs using radiation.",
+   "hi": "विकिरण से हड्डियों और कुछ अंगों की तस्वीर।",
+   "pa": "ਕਿਰਨਾਂ ਨਾਲ ਹੱਡੀਆਂ ਅਤੇ ਕੁਝ ਅੰਗਾਂ ਦੀ ਤਸਵੀਰ।"
+  },
+  "lab": "",
+  "topic": "X-Rays",
+  "test": ""
+ },
+ {
+  "id": "urine-test",
+  "term": "Urine test",
+  "full": "Urinalysis",
+  "aka": [
+   "urine routine"
+  ],
+  "type": "test",
+  "category": "diagnostics",
+  "hi": "पेशाब की जाँच",
+  "pa": "ਪਿਸ਼ਾਬ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "Checks a urine sample for signs of health problems.",
+   "hi": "सेहत की समस्याओं के संकेत के लिए पेशाब की जाँच।",
+   "pa": "ਸਿਹਤ ਸਮੱਸਿਆਵਾਂ ਦੇ ਸੰਕੇਤ ਲਈ ਪਿਸ਼ਾਬ ਦੀ ਜਾਂਚ।"
+  },
+  "lab": "",
+  "topic": "Urinalysis",
+  "test": ""
+ },
+ {
+  "id": "reference-range",
+  "term": "Reference range",
+  "full": "",
+  "aka": [
+   "normal range"
+  ],
+  "type": "term",
+  "category": "diagnostics",
+  "hi": "सामान्य सीमा",
+  "pa": "ਆਮ ਹੱਦ",
+  "say": "",
+  "meaning": {
+   "en": "The values a lab treats as usual. It can differ from one lab to another.",
+   "hi": "वे मान जिन्हें लैब सामान्य मानती है। हर लैब में यह अलग हो सकती है।",
+   "pa": "ਉਹ ਮੁੱਲ ਜਿਨ੍ਹਾਂ ਨੂੰ ਲੈਬ ਆਮ ਮੰਨਦੀ ਹੈ। ਹਰ ਲੈਬ ਵਿੱਚ ਇਹ ਵੱਖਰੀ ਹੋ ਸਕਦੀ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "acute",
+  "term": "Acute",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "तीव्र",
+  "pa": "ਤੀਬਰ",
+  "say": "",
+  "meaning": {
+   "en": "Started suddenly, and usually not long-lasting.",
+   "hi": "अचानक शुरू हुआ, और आमतौर पर लंबे समय तक नहीं रहता।",
+   "pa": "ਅਚਾਨਕ ਸ਼ੁਰੂ ਹੋਇਆ, ਅਤੇ ਆਮ ਤੌਰ 'ਤੇ ਬਹੁਤਾ ਸਮਾਂ ਨਹੀਂ ਰਹਿੰਦਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "chronic",
+  "term": "Chronic",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "दीर्घकालिक",
+  "pa": "ਲੰਮੇ ਸਮੇਂ ਦਾ",
+  "say": "",
+  "meaning": {
+   "en": "Lasting a long time. It does not mean severe.",
+   "hi": "लंबे समय तक रहने वाला। इसका मतलब गंभीर नहीं है।",
+   "pa": "ਲੰਮੇ ਸਮੇਂ ਤੱਕ ਰਹਿਣ ਵਾਲਾ। ਇਸ ਦਾ ਮਤਲਬ ਗੰਭੀਰ ਨਹੀਂ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "benign",
+  "term": "Benign",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "सौम्य (कैंसर नहीं)",
+  "pa": "ਸਧਾਰਨ (ਕੈਂਸਰ ਨਹੀਂ)",
+  "say": "bih-NYNE",
+  "meaning": {
+   "en": "Not cancer.",
+   "hi": "कैंसर नहीं है।",
+   "pa": "ਕੈਂਸਰ ਨਹੀਂ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "malignant",
+  "term": "Malignant",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "घातक (कैंसर)",
+  "pa": "ਘਾਤਕ (ਕੈਂਸਰ)",
+  "say": "muh-LIG-nunt",
+  "meaning": {
+   "en": "Cancerous.",
+   "hi": "कैंसर वाला।",
+   "pa": "ਕੈਂਸਰ ਵਾਲਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "antibiotic",
+  "term": "Antibiotic",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "एंटीबायोटिक",
+  "pa": "ਐਂਟੀਬਾਇਓਟਿਕ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine against bacteria. It does nothing to viruses.",
+   "hi": "बैक्टीरिया के ख़िलाफ़ दवा। यह वायरस पर काम नहीं करती।",
+   "pa": "ਬੈਕਟੀਰੀਆ ਦੇ ਵਿਰੁੱਧ ਦਵਾਈ। ਇਹ ਵਾਇਰਸ 'ਤੇ ਕੰਮ ਨਹੀਂ ਕਰਦੀ।"
+  },
+  "lab": "",
+  "topic": "Antibiotics",
+  "test": ""
+ },
+ {
+  "id": "clinical-correlation",
+  "term": "Clinical correlation",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "लक्षणों के साथ मिलान",
+  "pa": "ਲੱਛਣਾਂ ਨਾਲ ਮਿਲਾਣ",
+  "say": "",
+  "meaning": {
+   "en": "The result should be read together with how you feel and what the doctor finds.",
+   "hi": "नतीजे को आपकी तबीयत और डॉक्टर की जाँच के साथ मिलाकर समझना चाहिए।",
+   "pa": "ਨਤੀਜੇ ਨੂੰ ਤੁਹਾਡੀ ਤਬੀਅਤ ਅਤੇ ਡਾਕਟਰ ਦੀ ਜਾਂਚ ਨਾਲ ਮਿਲਾ ਕੇ ਸਮਝਣਾ ਚਾਹੀਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "diagnosis",
+  "term": "Diagnosis",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "रोग की पहचान",
+  "pa": "ਬਿਮਾਰੀ ਦੀ ਪਛਾਣ",
+  "say": "",
+  "meaning": {
+   "en": "A doctor’s conclusion about what is causing a problem.",
+   "hi": "समस्या का कारण क्या है, इस पर डॉक्टर का निष्कर्ष।",
+   "pa": "ਸਮੱਸਿਆ ਦਾ ਕਾਰਨ ਕੀ ਹੈ, ਇਸ ਬਾਰੇ ਡਾਕਟਰ ਦਾ ਸਿੱਟਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "follow-up",
+  "term": "Follow-up",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "दोबारा जाँच",
+  "pa": "ਦੁਬਾਰਾ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "Another visit or test later, to see how things are going.",
+   "hi": "हालत देखने के लिए बाद में फिर मिलना या जाँच कराना।",
+   "pa": "ਹਾਲਤ ਵੇਖਣ ਲਈ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਮਿਲਣਾ ਜਾਂ ਜਾਂਚ ਕਰਵਾਉਣੀ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "impression",
+  "term": "Impression",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "निष्कर्ष",
+  "pa": "ਸਿੱਟਾ",
+  "say": "",
+  "meaning": {
+   "en": "On a report, the short summary of what the person reading it thinks.",
+   "hi": "रिपोर्ट में, उसे पढ़ने वाले डॉक्टर की संक्षिप्त राय।",
+   "pa": "ਰਿਪੋਰਟ ਵਿੱਚ, ਉਸ ਨੂੰ ਪੜ੍ਹਨ ਵਾਲੇ ਡਾਕਟਰ ਦੀ ਸੰਖੇਪ ਰਾਏ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "prognosis",
+  "term": "Prognosis",
+  "full": "",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "आगे का अनुमान",
+  "pa": "ਅੱਗੇ ਦਾ ਅੰਦਾਜ਼ਾ",
+  "say": "prog-NOH-sis",
+  "meaning": {
+   "en": "What is expected to happen over time.",
+   "hi": "समय के साथ क्या होने की उम्मीद है।",
+   "pa": "ਸਮੇਂ ਨਾਲ ਕੀ ਹੋਣ ਦੀ ਉਮੀਦ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "side-effect",
+  "term": "Side effect",
+  "full": "",
+  "aka": [
+   "adverse reaction"
+  ],
+  "type": "term",
+  "category": "terminology",
+  "hi": "दुष्प्रभाव",
+  "pa": "ਮਾੜਾ ਅਸਰ",
+  "say": "",
+  "meaning": {
+   "en": "An unwanted effect of a medicine or treatment.",
+   "hi": "दवा या इलाज का अनचाहा असर।",
+   "pa": "ਦਵਾਈ ਜਾਂ ਇਲਾਜ ਦਾ ਅਣਚਾਹਿਆ ਅਸਰ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "chikungunya",
+  "term": "Chikungunya",
+  "full": "",
+  "aka": [],
+  "type": "condition",
+  "category": "conditions",
+  "hi": "चिकनगुनिया",
+  "pa": "ਚਿਕਨਗੁਨੀਆ",
+  "say": "chi-kun-GOON-ya",
+  "meaning": {
+   "en": "A viral infection spread by mosquitoes, known for fever and joint pain.",
+   "hi": "मच्छरों से फैलने वाला वायरल संक्रमण, जिसमें बुखार और जोड़ों में दर्द होता है।",
+   "pa": "ਮੱਛਰਾਂ ਨਾਲ ਫੈਲਣ ਵਾਲੀ ਵਾਇਰਲ ਲਾਗ, ਜਿਸ ਵਿੱਚ ਬੁਖਾਰ ਅਤੇ ਜੋੜਾਂ ਵਿੱਚ ਦਰਦ ਹੁੰਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "Chikungunya",
+  "test": ""
+ },
+ {
+  "id": "jaundice",
+  "term": "Jaundice",
+  "full": "",
+  "aka": [],
+  "type": "condition",
+  "category": "liver",
+  "hi": "पीलिया",
+  "pa": "ਪੀਲੀਆ",
+  "say": "JAWN-dis",
+  "meaning": {
+   "en": "Yellow colour of the skin and eyes, from too much bilirubin in the blood.",
+   "hi": "खून में बिलीरुबिन बढ़ने से त्वचा और आँखों का पीला पड़ना।",
+   "pa": "ਖੂਨ ਵਿੱਚ ਬਿਲੀਰੂਬਿਨ ਵਧਣ ਨਾਲ ਚਮੜੀ ਅਤੇ ਅੱਖਾਂ ਦਾ ਪੀਲਾ ਹੋਣਾ।"
+  },
+  "lab": "",
+  "topic": "Jaundice",
+  "test": ""
+ },
+ {
+  "id": "kidney-stones",
+  "term": "Kidney stones",
+  "full": "Renal calculi",
+  "aka": [],
+  "type": "condition",
+  "category": "kidney",
+  "hi": "गुर्दे की पथरी",
+  "pa": "ਗੁਰਦੇ ਦੀ ਪੱਥਰੀ",
+  "say": "",
+  "meaning": {
+   "en": "Hard pieces of minerals and salts that form in the kidneys.",
+   "hi": "गुर्दों में बनने वाले खनिज और लवण के कड़े टुकड़े।",
+   "pa": "ਗੁਰਦਿਆਂ ਵਿੱਚ ਬਣਨ ਵਾਲੇ ਖਣਿਜਾਂ ਅਤੇ ਲੂਣਾਂ ਦੇ ਸਖ਼ਤ ਟੁਕੜੇ।"
+  },
+  "lab": "",
+  "topic": "Kidney Stones",
+  "test": ""
+ },
+ {
+  "id": "thalassaemia",
+  "term": "Thalassaemia",
+  "full": "",
+  "aka": [
+   "thalassemia"
+  ],
+  "type": "condition",
+  "category": "blood",
+  "hi": "थैलेसीमिया",
+  "pa": "ਥੈਲੇਸੀਮੀਆ",
+  "say": "thal-uh-SEE-mee-uh",
+  "meaning": {
+   "en": "An inherited condition in which the body makes less haemoglobin than usual.",
+   "hi": "एक आनुवंशिक स्थिति जिसमें शरीर सामान्य से कम हीमोग्लोबिन बनाता है।",
+   "pa": "ਇੱਕ ਜੱਦੀ ਸਥਿਤੀ ਜਿਸ ਵਿੱਚ ਸਰੀਰ ਆਮ ਨਾਲੋਂ ਘੱਟ ਹੀਮੋਗਲੋਬਿਨ ਬਣਾਉਂਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "Thalassemia",
+  "test": ""
+ },
+ {
+  "id": "diarrhoea",
+  "term": "Diarrhoea",
+  "full": "",
+  "aka": [
+   "diarrhea"
+  ],
+  "type": "condition",
+  "category": "digestive",
+  "hi": "दस्त",
+  "pa": "ਦਸਤ",
+  "say": "dy-uh-REE-uh",
+  "meaning": {
+   "en": "Loose or watery stools, often several times a day.",
+   "hi": "दिन में कई बार पतला या पानी जैसा मल होना।",
+   "pa": "ਦਿਨ ਵਿੱਚ ਕਈ ਵਾਰ ਪਤਲਾ ਜਾਂ ਪਾਣੀ ਵਰਗਾ ਮਲ ਆਉਣਾ।"
+  },
+  "lab": "",
+  "topic": "Diarrhea",
+  "test": ""
+ },
+ {
+  "id": "fever",
+  "term": "Fever",
+  "full": "Pyrexia",
+  "aka": [],
+  "type": "term",
+  "category": "terminology",
+  "hi": "बुखार",
+  "pa": "ਬੁਖਾਰ",
+  "say": "",
+  "meaning": {
+   "en": "A body temperature higher than usual, often because of an infection.",
+   "hi": "शरीर का तापमान सामान्य से ज़्यादा होना, अक्सर किसी संक्रमण के कारण।",
+   "pa": "ਸਰੀਰ ਦਾ ਤਾਪਮਾਨ ਆਮ ਨਾਲੋਂ ਵੱਧ ਹੋਣਾ, ਅਕਸਰ ਕਿਸੇ ਲਾਗ ਕਾਰਨ।"
+  },
+  "lab": "",
+  "topic": "Fever",
+  "test": ""
+ },
+ {
+  "id": "dengue-test",
+  "term": "Dengue test",
+  "full": "NS1 antigen and antibody tests",
+  "aka": [
+   "NS1",
+   "dengue IgM"
+  ],
+  "type": "test",
+  "category": "diagnostics",
+  "hi": "डेंगू की जाँच",
+  "pa": "ਡੇਂਗੂ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "Blood tests that look for signs of a dengue infection.",
+   "hi": "खून की जाँच जो डेंगू संक्रमण के संकेत ढूँढती है।",
+   "pa": "ਖੂਨ ਦੀ ਜਾਂਚ ਜੋ ਡੇਂਗੂ ਦੀ ਲਾਗ ਦੇ ਸੰਕੇਤ ਲੱਭਦੀ ਹੈ।"
+  },
+  "lab": "dengue-fever-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "malaria-test",
+  "term": "Malaria test",
+  "full": "",
+  "aka": [
+   "MP smear",
+   "malaria antigen"
+  ],
+  "type": "test",
+  "category": "diagnostics",
+  "hi": "मलेरिया की जाँच",
+  "pa": "ਮਲੇਰੀਆ ਦੀ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "Blood tests that look for the malaria parasite.",
+   "hi": "खून की जाँच जो मलेरिया के परजीवी को ढूँढती है।",
+   "pa": "ਖੂਨ ਦੀ ਜਾਂਚ ਜੋ ਮਲੇਰੀਆ ਦੇ ਪਰਜੀਵੀ ਨੂੰ ਲੱਭਦੀ ਹੈ।"
+  },
+  "lab": "malaria-tests",
+  "topic": "",
+  "test": ""
  }
 ]

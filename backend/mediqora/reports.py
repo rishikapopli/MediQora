@@ -25,8 +25,8 @@ _ocr = threading.Lock()  # reading images is heavy: one at a time
 
 MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 DATED = re.compile(
-    r"(?i)\b(?:collected|collection|reported|report|sample|date)\b[^\n\d]{0,25}"
-    r"(\d{1,2})[-/. ](\d{1,2}|[a-z]{3,9})[-/. ,]+(\d{4})"
+    r"(?i)\b(?:collected|collection|reported|report|registered|received|drawn|sample|date)\b[^\n\d]{0,25}"
+    r"(\d{1,2})[-/. ](\d{1,2}|[a-z]{3,9})[-/. ,]+(\d{4}|\d{2}(?![\d:]))"
 )
 
 
@@ -38,7 +38,7 @@ def report_date(text: str) -> str | None:
             day, month, year = m[1], m[2].lower(), m[3]
             try:
                 number = int(month) if month.isdigit() else MONTHS.index(month[:3]) + 1
-                return dt.date(int(year), number, int(day)).isoformat()
+                return dt.date(int(year) + (2000 if len(year) == 2 else 0), number, int(day)).isoformat()
             except ValueError:
                 continue
     return None

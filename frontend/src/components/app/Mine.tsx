@@ -1,10 +1,11 @@
 /* The signed-in person's own documents, all from the backend. */
 import { ExternalLink, Trash2, Upload } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
-import { api, LANGS, type AiStatus, type Analysis, type DocType, type Interpretation, type Report, type Term, type Trends } from '../../api'
+import { api, LANGS, type AiStatus, type Analysis, type Context, type DocType, type Interpretation, type Report, type ReportAnswer, type Term, type Trends } from '../../api'
 import type { ViewProps } from './Dashboard'
 import { Listen } from './Listen'
 import { Title } from './parts'
+import { ReportAI } from './ReportAI'
 import { LABELS, ResultCard } from './ResultCard'
 import { Translate } from './Translate'
 
@@ -12,7 +13,9 @@ const KINDS: Record<DocType, string> = { blood: 'Blood report', prescription: 'P
 const day = (r: Report) => new Date(r.report_date ?? r.added * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 const select = 'min-h-11 rounded-full border border-rule bg-card px-4 text-sm'
 
-function AddOwn({ onAdded }: { onAdded: (report: Report) => void }) {
+function AddOwn({ onAdded }: { onAdded: (report: Report, analyse: boolean) => void }) {
+  // Off until the person turns it on, and remembered on this device.
+  const [auto, setAuto] = useState(() => localStorage.getItem('mq-auto-ai') === 'yes')
   const [kind, setKind] = useState('auto')
   const [pregnant, setPregnant] = useState('')
   const [busy, setBusy] = useState(false)
@@ -21,7 +24,7 @@ function AddOwn({ onAdded }: { onAdded: (report: Report) => void }) {
     setBusy(true)
     setError('')
     try {
-      onAdded(await api<Report>(`/reports?type=${kind}&pregnant=${pregnant}`, 'POST', file))
+      onAdded(await api<Report>(`/reports?type=${kind}&pregnant=${pregnant}`, 'POST', file), auto)
     } catch (problem) {
       setError((problem as Error).message)
     } finally {
@@ -45,6 +48,10 @@ function AddOwn({ onAdded }: { onAdded: (report: Report) => void }) {
           <input type="file" disabled={busy} accept="application/pdf,image/png,image/jpeg" className="sr-only" onChange={(e) => (e.target.files?.[0] && send(e.target.files[0]), (e.target.value = ''))} />
         </label>
       </div>
+      <label className="mt-2 flex min-h-11 items-center gap-2 text-sm">
+        <input type="checkbox" checked={auto} onChange={(e) => (setAuto(e.target.checked), localStorage.setItem('mq-auto-ai', e.target.checked ? 'yes' : 'no'))} className="h-5 w-5 accent-plum" />
+        Analyse it with AI straight away (sends its values or text to the AI service)
+      </label>
       <p role="status" className="mt-2 text-sm text-soft">{busy ? 'A photo can take up to half a minute.' : error}</p>
     </div>
   )
@@ -53,7 +60,7 @@ function AddOwn({ onAdded }: { onAdded: (report: Report) => void }) {
 function Words({ text, lang }: { text: string; lang: ViewProps['person']['lang'] }) {
   const [terms, setTerms] = useState<Term[]>([])
   useEffect(() => void api<{ terms: Term[] }>('/glossary').then((d) => setTerms(d.terms), () => {}), [])
-  const found = terms.filter((t) => new RegExp(`\\b${t.term}`, 'i').test(text))
+  const found = terms.filter((t) => new RegExp(`\\b${t.term}\\b`, 'i').test(text))
   if (!found.length) return null
   return (
     <section className="rounded-3xl bg-card p-6">
@@ -61,7 +68,8 @@ function Words({ text, lang }: { text: string; lang: ViewProps['person']['lang']
       {found.map((t) => (
         <details key={t.term} className="border-t border-rule">
           <summary className="cursor-pointer py-3 font-semibold">{t.term}{lang !== 'en' && <span lang={lang}> · {t[lang]}</span>}</summary>
-          <p lang={lang} className="pb-3 leading-relaxed">{t.meaning[lang]}</p>
+          <p lang={lang} className="leading-relaxed">{t.meaning[lang]}</p>
+          <a href={`#/app/glossary/${t.id}`} className="inline-flex min-h-11 items-center text-sm font-semibold underline">Full profile</a>
         </details>
       ))}
     </section>
@@ -73,7 +81,8 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
   const [chosen, setChosen] = useState('')
   const [analysis, setAnalysis] = useState<Analysis>()
   const [ai, setAi] = useState<AiStatus>()
-  const [busy, setBusy] = useState(false)
+  const [context, setContext] = useState<Context>()
+  const [auto, setAuto] = useState('')
   const [message, setMessage] = useState('')
   const report = reports?.find((r) => r.id === chosen) ?? reports?.[0]
   const reportId = report?.id
@@ -97,7 +106,11 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
   const analyse = useCallback((id: string) => run(async () => setAnalysis(await api<Analysis>(`/reports/${id}/analysis`))), [run])
   useEffect(() => {
     setAnalysis(undefined)
-    if (reportId) void analyse(reportId)
+    setContext(undefined)
+    if (reportId) {
+      void analyse(reportId)
+      api<Context>(`/reports/${reportId}/context`).then(setContext, () => {})
+    }
   }, [reportId, analyse])
 
   const confirm = (test: string, value: string) =>
@@ -107,24 +120,14 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
       await load()
       await analyse(reportId!)
     })
-  const explain = () =>
-    run(async () => {
-      setBusy(true)
-      try {
-        await api(`/reports/${reportId}/interpret`, 'POST', { lang, allow_ai: true })
-        await load()
-      } finally {
-        setBusy(false)
-      }
-    })
-
-  const questions = analysis ? [...new Set([...analysis.questions, ...(answer?.questions ?? [])])] : []
+  const overall = report?.ai[`rag:${lang}`] as ReportAnswer | undefined
+  const questions = [...new Set([...(analysis?.questions ?? []), ...(answer?.questions ?? []), ...(overall?.ask_doctor ?? [])])]
 
   return (
     <>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <Title note={greet ? 'Your newest document is below.' : 'Choose a document.'}>{greet ? `Hello, ${person.name}.` : 'My reports'}</Title>
-        <AddOwn onAdded={(r) => void load(r.id)} />
+        <AddOwn onAdded={(r, analyseToo) => (setAuto(analyseToo ? r.id : ''), void load(r.id))} />
       </div>
 
       {!reports && !message && <p role="status" className="rounded-3xl bg-card p-8">Loading your documents…</p>}
@@ -160,6 +163,7 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
 
           <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr]">
             <div className="space-y-4">
+              <ReportAI key={report.id + lang} report={report} lang={lang} ai={ai} auto={auto === report.id} onAutoDone={() => setAuto('')} onSaved={() => load()} />
               {report.results.length > 0 && !analysis && <p role="status" className="rounded-3xl bg-card p-6">Loading results…</p>}
               {report.results.length > 0 && analysis && (
                 <>
@@ -168,20 +172,26 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
                       {analysis.counts.low + analysis.counts.high} outside your lab’s range, {analysis.counts.in_range} inside
                       {analysis.counts.check + analysis.counts.no_range ? `, ${analysis.counts.check + analysis.counts.no_range} ${LABELS.check.toLowerCase()}` : ''}
                     </h2>
-                    {answer ? (
+                    {answer && (
                       <div lang={lang} className="mt-3 space-y-3">
                         <p className="leading-relaxed">{answer.summary}</p>
                         <Listen text={answer.summary} lang={lang} ai={ai} />
                         <p className="text-xs text-muted">{answer.note}</p>
                       </div>
-                    ) : (
-                      <>
-                        <p className="mt-2 text-sm">For a plain explanation of every test, your test names, numbers, ranges, age, sex and pregnancy answer go to an AI service. Your name and file do not.</p>
-                        <button type="button" disabled={busy || !ai?.text.length} onClick={explain} className="mt-3 min-h-12 rounded-full bg-plum px-6 text-sm font-semibold text-porcelain disabled:opacity-50">{busy ? 'Writing your explanation…' : 'Send my values and explain'}</button>
-                      </>
                     )}
                   </section>
-                  {analysis.results.map((r) => <ResultCard key={r.test} r={r} card={answer?.cards[r.test]} lang={lang} ai={ai} onConfirm={confirm} />)}
+                  {context?.patterns.map((group, i) => (
+                    <section key={i} className="rounded-3xl bg-lavender p-6">
+                      <h2 className="text-2xl">Read these together</h2>
+                      <p className="mt-2 flex flex-wrap gap-2">
+                        {group.map((x) => (
+                          <a key={x.test} href={x.term ? `#/app/glossary/${x.term.id}` : '#/app/glossary'} className="inline-flex min-h-11 items-center rounded-full bg-card px-4 text-sm font-semibold">{x.test}: {LABELS[x.status].toLowerCase()}</a>
+                        ))}
+                      </p>
+                      <p className="mt-2 text-sm">{context.note}</p>
+                    </section>
+                  ))}
+                  {analysis.results.map((r) => <ResultCard key={r.test} r={r} card={answer?.cards[r.test]} lang={lang} ai={ai} onConfirm={confirm} term={context?.links[r.test]} />)}
                   <p className="px-2 text-xs text-muted">{analysis.note} Compare every line with your paper report: some rows may not have been read.</p>
                 </>
               )}

@@ -1,4 +1,4 @@
-import { BookOpen, ChartLine, FileText, House, LogOut, MessageCircleQuestion, Pill, Settings as Cog } from 'lucide-react'
+import { Bookmark, BookOpen, ChartLine, FileText, House, LogOut, MessageCircleQuestion, Pill, Settings as Cog } from 'lucide-react'
 import type { Dispatch, SetStateAction } from 'react'
 import type { Lang, Me } from '../../api'
 import type { Route } from '../../useRoute'
@@ -7,6 +7,7 @@ import { Glossary } from './Glossary'
 import { Medicines } from './Medicines'
 import { MyReports, MyTrends } from './Mine'
 import { Questions } from './Questions'
+import { Saved } from './Saved'
 import { Settings } from './Settings'
 
 export type Person = { name: string; lang: Lang; own: string[] }
@@ -19,16 +20,18 @@ const NAV = [
   { view: 'medicines', href: '#/app/medicines', label: 'Medicines', Icon: Pill },
   { view: 'glossary', href: '#/app/glossary', label: 'Glossary', Icon: BookOpen },
   { view: 'questions', href: '#/app/questions', label: 'Questions', Icon: MessageCircleQuestion },
+  { view: 'saved', href: '#/app/saved', label: 'Saved', Icon: Bookmark },
   { view: 'settings', href: '#/app/settings', label: 'Settings', Icon: Cog },
 ] as const
-/* A phone bar fits five; the other two sit in the top corner there. */
-const TOP = ['trends', 'settings']
+/* A phone bar fits five; the others sit in the top corner there. */
+const TOP = ['trends', 'saved', 'settings']
 
 export function Dashboard({ view, me, onSignOut, notice, ...props }: ViewProps & { view: Route; me: Me; onSignOut: () => void; notice: string }) {
   const screen =
     view === 'trends' ? <MyTrends /> :
     view === 'medicines' ? <Medicines {...props} /> :
     view === 'glossary' ? <Glossary {...props} /> :
+    view === 'saved' ? <Saved /> :
     view === 'questions' ? <Questions {...props} /> :
     view === 'settings' ? <Settings {...props} me={me} onSignOut={onSignOut} /> :
     <MyReports key={view} {...props} greet={view === 'today'} />
