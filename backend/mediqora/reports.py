@@ -1,6 +1,7 @@
 """Take an uploaded report, read it on this machine and keep it encrypted."""
 
 import datetime as dt
+import io
 import json
 import re
 import secrets
@@ -11,7 +12,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 import pypdfium2
-from PIL import Image
+from PIL import Image, ImageOps
 
 from . import mask, read
 from .errors import Problem
@@ -156,6 +157,26 @@ def original(store: Store, user_id: int, report_id: str) -> tuple[str, bytes]:
     data = one(store, user_id, report_id)
     blob = (store.files / report_id).read_bytes()
     return data["mime"], store.open(blob, f"file:report:{user_id}:{report_id}")
+
+
+def page_image(store: Store, user_id: int, report_id: str, page: int) -> tuple[bytes, int]:
+    """One page of the uploaded file as a picture for the screen, and how many pages there are."""
+    mime, content = original(store, user_id, report_id)
+    if mime == "application/pdf":
+        pdf = pypdfium2.PdfDocument(content)
+        total = len(pdf)
+        if not 1 <= page <= total:
+            raise Problem(404, "That page is not in the document.")
+        image = pdf[page - 1].render(scale=2).to_pil()
+    else:
+        total = 1
+        if page != 1:
+            raise Problem(404, "That page is not in the document.")
+        image = ImageOps.exif_transpose(Image.open(io.BytesIO(content)))
+    image.thumbnail((1400, 2000))
+    out = io.BytesIO()
+    image.convert("RGB").save(out, "JPEG", quality=85)
+    return out.getvalue(), total
 
 
 def all_for(store: Store, user_id: int) -> list[dict]:

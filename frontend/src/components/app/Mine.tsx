@@ -57,10 +57,58 @@ function AddOwn({ onAdded }: { onAdded: (report: Report, analyse: boolean) => vo
   )
 }
 
+function Preview({ report }: { report: Report }) {
+  const [page, setPage] = useState(1)
+  const [shown, setShown] = useState<{ url: string; pages: number }>()
+  const [error, setError] = useState('')
+  useEffect(() => {
+    let url = ''
+    let gone = false
+    setError('')
+    fetch(`/api/reports/${report.id}/preview?page=${page}`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error()
+        const blob = await r.blob()
+        if (gone) return
+        url = URL.createObjectURL(blob)
+        setShown({ url, pages: Number(r.headers.get('X-Pages')) || 1 })
+      })
+      .catch(() => !gone && setError('The preview could not be shown. Use “Original file” instead.'))
+    return () => {
+      gone = true
+      URL.revokeObjectURL(url)
+    }
+  }, [report.id, page])
+  const step = 'min-h-11 rounded-full border border-rule px-4 text-sm font-semibold disabled:opacity-50'
+  return (
+    <section className="rounded-3xl bg-card p-5 shadow-lift">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-2xl">Your document</h2>
+        <span className="rounded-full bg-lavender px-3 py-1 text-sm font-semibold">{KINDS[report.doc_type]}</span>
+      </div>
+      {error && <p role="alert" className="mt-3 text-sm font-semibold text-emph">{error}</p>}
+      {!shown && !error && <p role="status" className="mt-3 text-sm">Loading the preview…</p>}
+      {shown && (
+        <div tabIndex={0} aria-label="Document preview" className="mt-3 max-h-[28rem] overflow-auto rounded-2xl border border-rule bg-white">
+          <img src={shown.url} alt={`Page ${page} of your ${KINDS[report.doc_type].toLowerCase()}`} className="w-full" />
+        </div>
+      )}
+      {shown && shown.pages > 1 && (
+        <div className="mt-3 flex items-center gap-3">
+          <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className={step}>Previous page</button>
+          <span className="text-sm">Page {page} of {shown.pages}</span>
+          <button type="button" disabled={page >= shown.pages} onClick={() => setPage(page + 1)} className={step}>Next page</button>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function Words({ text, lang }: { text: string; lang: ViewProps['person']['lang'] }) {
   const [terms, setTerms] = useState<Term[]>([])
   useEffect(() => void api<{ terms: Term[] }>('/glossary').then((d) => setTerms(d.terms), () => {}), [])
-  const found = terms.filter((t) => new RegExp(`\\b${t.term}\\b`, 'i').test(text))
+  // Short forms of one or two letters (K, Na) would match ordinary words.
+  const found = terms.filter((t) => [t.term, ...(t.aka ?? []).filter((a) => a.length > 2)].some((n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text)))
   if (!found.length) return null
   return (
     <section className="rounded-3xl bg-card p-6">
@@ -163,6 +211,7 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
 
           <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr]">
             <div className="space-y-4">
+              <Preview key={report.id} report={report} />
               <ReportAI key={report.id + lang} report={report} lang={lang} ai={ai} auto={auto === report.id} onAutoDone={() => setAuto('')} onSaved={() => load()} />
               {report.results.length > 0 && !analysis && <p role="status" className="rounded-3xl bg-card p-6">Loading results…</p>}
               {report.results.length > 0 && analysis && (

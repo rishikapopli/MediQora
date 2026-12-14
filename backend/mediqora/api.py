@@ -62,6 +62,7 @@ class Api:
                 ("DELETE", r"/api/library/(\w+)", self.library_remove),
                 ("GET", r"/api/reports/([\w-]+)/context", self.context),
                 ("GET", r"/api/reports/([\w-]+)/file", self.file),
+                ("GET", r"/api/reports/([\w-]+)/preview", self.preview),
                 ("POST", r"/api/reports/([\w-]+)/interpret", self.interpret),
                 ("GET", r"/api/reports/([\w-]+)/translation-preview", self.translation_preview),
                 ("POST", r"/api/reports/([\w-]+)/translate", self.translate),
@@ -395,6 +396,14 @@ class Api:
 
     def file(self, environ, headers, report_id):
         return reports.original(self.store, self.user(environ), report_id)
+
+    def preview(self, environ, headers, report_id):
+        number = self.params(environ).get("page", "1")
+        if not number.isdigit():
+            raise Problem(400, "That page number is not valid.")
+        picture, total = reports.page_image(self.store, self.user(environ), report_id, int(number))
+        headers.append(("X-Pages", str(total)))
+        return "image/jpeg", picture
 
     def allowed(self, environ, user_id: int, body: dict) -> None:
         """Nothing is sent to an AI service without a yes, and not too often."""
