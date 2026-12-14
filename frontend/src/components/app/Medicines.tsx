@@ -9,7 +9,7 @@ import { Title } from './parts'
 import { Research } from './Research'
 
 export const drugLink = (rxcui: string) => `#/app/medicines/drug/${rxcui}`
-const TABS = [['', 'Search'], ['check', 'Interaction checker'], ['research', 'Research explorer']]
+const TABS = [['', 'Search'], ['check', 'Check medicines together'], ['research', 'Research explorer']]
 
 export function Medicines(props: ViewProps) {
   const [, , , page = '', value = ''] = location.hash.split('/')
@@ -70,7 +70,7 @@ function Find({ start }: { start: string }) {
       {!!data?.missed?.length && <p role="alert" className="mb-3 rounded-2xl bg-blush px-5 py-3">Not recognised from your composition: <strong>{data.missed.join(', ')}</strong>. It may be sold in India but not listed in these US sources.</p>}
       {data && !data.results.length && !data.missed?.length && (
         <p className="rounded-3xl bg-card p-7">
-          Nothing matched “{asked.q}” exactly.
+          Nothing matched “{asked.q}” exactly.{asked.by === 'name' && ' Brand names such as the one on the front of a strip are not recognised: type the ingredient from the “IP” line.'}
           {data.suggestions.length > 0 && <> Did you mean {data.suggestions.map((s) => <button key={s} type="button" onClick={() => search(s)} className="mx-1 font-semibold underline underline-offset-4">{s}</button>)}? Check the spelling on the pack before choosing: similar names can be very different medicines.</>}
         </p>
       )}
@@ -155,7 +155,7 @@ function Profile({ rxcui, person, setPerson }: ViewProps & { rxcui: string }) {
               <section className="rounded-3xl bg-lavender p-6">
                 <h2 className="text-2xl">More</h2>
                 {m.links.map((l) => <p key={l.url}><Out href={l.url}>MedlinePlus: {l.title}</Out></p>)}
-                <p><a href="#/app/medicines/check" className="inline-flex min-h-11 items-center font-semibold underline">Check interactions</a></p>
+                <p><a href="#/app/medicines/check" className="inline-flex min-h-11 items-center font-semibold underline">Check it with your other medicines</a></p>
                 <p><a href={`#/app/medicines/research/${encodeURIComponent(m.ingredients.join(' '))}`} className="inline-flex min-h-11 items-center font-semibold underline">Research on this medicine</a></p>
               </section>
             </div>

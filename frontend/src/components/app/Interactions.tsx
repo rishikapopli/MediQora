@@ -6,10 +6,10 @@ import { Out } from './lib'
 import { Title } from './parts'
 
 const STATUS = {
-  known: ['Known interaction', 'bg-blush'],
-  potential: ['Potential interaction', 'bg-oat'],
+  known: ['Warned about together', 'bg-blush'],
+  potential: ['Possible clash: ask first', 'bg-oat'],
   insufficient: ['Not enough evidence', 'bg-card'],
-  none_found: ['None identified in the labels checked', 'bg-card'],
+  none_found: ['No warning found in these labels', 'bg-card'],
 } as const
 
 export function Interactions() {
@@ -40,15 +40,21 @@ export function Interactions() {
 
   return (
     <>
-      <Title note="Medicines and supplements, checked against their official US labels. Use the active ingredient on the pack: Indian brand names are not covered.">Interaction checker</Title>
+      <Title note="Some medicines should not be taken together. Check yours here.">Check medicines together</Title>
+      <ol className="mb-5 grid max-w-3xl gap-3 text-sm sm:grid-cols-3">
+        {[['1. Type your medicines', 'Two or more you take, including vitamins or supplements. Use the name on the strip’s “IP” line, not the brand.'], ['2. Press Check', 'MediQora reads each one’s official US label and looks for a mention of the other.'], ['3. Show your doctor', 'A warning is a reason to ask, not to stop. No warning does not prove it is safe.']].map(([head, text]) => (
+          <li key={head} className="rounded-2xl bg-lavender p-4"><strong className="block">{head}</strong>{text}</li>
+        ))}
+      </ol>
       <form className="mb-5 max-w-2xl rounded-3xl bg-card p-6" onSubmit={(e: FormEvent) => (e.preventDefault(), void run(names))}>
         {names.map((value, i) => (
           <div key={i} className="mb-2 flex gap-2">
-            <input aria-label={`Medicine or supplement ${i + 1}`} value={value} onChange={(e) => setNames(names.map((n, j) => (j === i ? e.target.value : n)))} placeholder={i ? 'aspirin' : 'warfarin'} className="min-h-12 w-full rounded-full border border-rule bg-porcelain px-5" />
+            <input aria-label={`Medicine or supplement ${i + 1}`} value={value} onChange={(e) => setNames(names.map((n, j) => (j === i ? e.target.value : n)))} placeholder={`Medicine ${i + 1}`} className="min-h-12 w-full rounded-full border border-rule bg-porcelain px-5" />
             {names.length > 1 && <button type="button" aria-label={`Remove medicine ${i + 1}`} onClick={() => setNames(names.filter((_, j) => j !== i))} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-rule"><X size={16} /></button>}
           </div>
         ))}
         {names.length < 8 && <button type="button" onClick={() => setNames([...names, ''])} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4"><Plus size={15} aria-hidden /> Add another</button>}
+        <button type="button" disabled={busy} onClick={() => (setNames(['warfarin', 'aspirin']), void run(['warfarin', 'aspirin']))} className="ml-4 min-h-11 text-sm font-semibold underline underline-offset-4">Try an example: warfarin and aspirin</button>
         <label className="mt-3 block text-sm">
           <span className="font-semibold">Health conditions (optional, separated by commas)</span>
           <input value={conditions} onChange={(e) => setConditions(e.target.value)} placeholder="kidney, asthma" className="mt-1 min-h-12 w-full rounded-full border border-rule bg-porcelain px-5" />
