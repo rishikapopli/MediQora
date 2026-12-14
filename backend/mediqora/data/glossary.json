@@ -192,10 +192,7 @@
   "full": "Differential leucocyte count",
   "aka": [
    "DLC",
-   "neutrophils",
-   "lymphocytes",
-   "monocytes",
-   "eosinophils"
+   "differential count"
   ],
   "type": "test",
   "category": "blood",
@@ -209,7 +206,7 @@
   },
   "lab": "blood-differential",
   "topic": "",
-  "test": "Neutrophils"
+  "test": ""
  },
  {
   "id": "esr",
@@ -434,7 +431,7 @@
   },
   "lab": "electrolyte-panel",
   "topic": "",
-  "test": "Chloride"
+  "test": ""
  },
  {
   "id": "deficiency",
@@ -479,7 +476,8 @@
   "term": "T3",
   "full": "Triiodothyronine",
   "aka": [
-   "free T3"
+   "free T3",
+   "total T3"
   ],
   "type": "test",
   "category": "hormones",
@@ -500,7 +498,8 @@
   "term": "T4",
   "full": "Thyroxine",
   "aka": [
-   "free T4"
+   "free T4",
+   "total T4"
   ],
   "type": "test",
   "category": "hormones",
@@ -564,7 +563,6 @@
   "full": "Blood sugar",
   "aka": [
    "FBS",
-   "PPBS",
    "fasting sugar"
   ],
   "type": "test",
@@ -1883,6 +1881,1214 @@
    "pa": "ਖੂਨ ਦੀ ਜਾਂਚ ਜੋ ਮਲੇਰੀਆ ਦੇ ਪਰਜੀਵੀ ਨੂੰ ਲੱਭਦੀ ਹੈ।"
   },
   "lab": "malaria-tests",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "lymphocytes",
+  "term": "Lymphocytes",
+  "full": "",
+  "aka": [
+   "lymphocyte"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "लिम्फोसाइट्स",
+  "pa": "ਲਿੰਫੋਸਾਈਟਸ",
+  "say": "",
+  "meaning": {
+   "en": "White blood cells that fight viruses and make antibodies.",
+   "hi": "सफ़ेद रक्त कोशिकाएँ जो वायरस से लड़ती हैं और एंटीबॉडी बनाती हैं।",
+   "pa": "ਚਿੱਟੇ ਖੂਨ ਸੈੱਲ ਜੋ ਵਾਇਰਸ ਨਾਲ ਲੜਦੇ ਅਤੇ ਐਂਟੀਬਾਡੀ ਬਣਾਉਂਦੇ ਹਨ।"
+  },
+  "lab": "blood-differential",
+  "topic": "",
+  "test": "Lymphocytes"
+ },
+ {
+  "id": "neutrophils",
+  "term": "Neutrophils",
+  "full": "",
+  "aka": [
+   "neutrophil",
+   "polymorphs"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "न्यूट्रोफिल्स",
+  "pa": "ਨਿਊਟ੍ਰੋਫਿਲਸ",
+  "say": "",
+  "meaning": {
+   "en": "The most common white blood cells; they are first to fight bacteria.",
+   "hi": "सबसे आम सफ़ेद रक्त कोशिकाएँ; बैक्टीरिया से सबसे पहले लड़ती हैं।",
+   "pa": "ਸਭ ਤੋਂ ਆਮ ਚਿੱਟੇ ਖੂਨ ਸੈੱਲ; ਬੈਕਟੀਰੀਆ ਨਾਲ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਲੜਦੇ ਹਨ।"
+  },
+  "lab": "blood-differential",
+  "topic": "",
+  "test": "Neutrophils"
+ },
+ {
+  "id": "monocytes",
+  "term": "Monocytes",
+  "full": "",
+  "aka": [
+   "monocyte"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "मोनोसाइट्स",
+  "pa": "ਮੋਨੋਸਾਈਟਸ",
+  "say": "",
+  "meaning": {
+   "en": "White blood cells that clear away germs and dead cells.",
+   "hi": "सफ़ेद रक्त कोशिकाएँ जो कीटाणु और मरी हुई कोशिकाएँ साफ़ करती हैं।",
+   "pa": "ਚਿੱਟੇ ਖੂਨ ਸੈੱਲ ਜੋ ਕੀਟਾਣੂ ਅਤੇ ਮਰੇ ਸੈੱਲ ਸਾਫ਼ ਕਰਦੇ ਹਨ।"
+  },
+  "lab": "blood-differential",
+  "topic": "",
+  "test": "Monocytes"
+ },
+ {
+  "id": "eosinophils",
+  "term": "Eosinophils",
+  "full": "",
+  "aka": [
+   "eosinophil",
+   "AEC"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "इओसिनोफिल्स",
+  "pa": "ਈਓਸਿਨੋਫਿਲਸ",
+  "say": "",
+  "meaning": {
+   "en": "White blood cells involved in allergy and in fighting worms.",
+   "hi": "सफ़ेद रक्त कोशिकाएँ जो एलर्जी और पेट के कीड़ों से जुड़ी हैं।",
+   "pa": "ਚਿੱਟੇ ਖੂਨ ਸੈੱਲ ਜੋ ਐਲਰਜੀ ਅਤੇ ਪੇਟ ਦੇ ਕੀੜਿਆਂ ਨਾਲ ਜੁੜੇ ਹਨ।"
+  },
+  "lab": "blood-differential",
+  "topic": "",
+  "test": "Eosinophils"
+ },
+ {
+  "id": "basophils",
+  "term": "Basophils",
+  "full": "",
+  "aka": [
+   "basophil"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "बेसोफिल्स",
+  "pa": "ਬੇਸੋਫਿਲਸ",
+  "say": "",
+  "meaning": {
+   "en": "The rarest white blood cells; they take part in allergic reactions.",
+   "hi": "सबसे कम पाई जाने वाली सफ़ेद रक्त कोशिकाएँ; एलर्जी में हिस्सा लेती हैं।",
+   "pa": "ਸਭ ਤੋਂ ਘੱਟ ਮਿਲਣ ਵਾਲੇ ਚਿੱਟੇ ਖੂਨ ਸੈੱਲ; ਐਲਰਜੀ ਵਿੱਚ ਹਿੱਸਾ ਲੈਂਦੇ ਹਨ।"
+  },
+  "lab": "blood-differential",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "rdw",
+  "term": "RDW",
+  "full": "",
+  "aka": [
+   "red cell distribution width"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "लाल कोशिकाओं के आकार का अंतर",
+  "pa": "ਲਾਲ ਸੈੱਲਾਂ ਦੇ ਆਕਾਰ ਦਾ ਫ਼ਰਕ",
+  "say": "",
+  "meaning": {
+   "en": "How much your red blood cells differ in size.",
+   "hi": "आपकी लाल रक्त कोशिकाओं के आकार में कितना अंतर है।",
+   "pa": "ਤੁਹਾਡੇ ਲਾਲ ਖੂਨ ਸੈੱਲਾਂ ਦੇ ਆਕਾਰ ਵਿੱਚ ਕਿੰਨਾ ਫ਼ਰਕ ਹੈ।"
+  },
+  "lab": "rdw-red-cell-distribution-width",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "mpv",
+  "term": "MPV",
+  "full": "",
+  "aka": [
+   "mean platelet volume"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "प्लेटलेट का औसत आकार",
+  "pa": "ਪਲੇਟਲੈੱਟ ਦਾ ਔਸਤ ਆਕਾਰ",
+  "say": "",
+  "meaning": {
+   "en": "The average size of your platelets.",
+   "hi": "आपकी प्लेटलेट्स का औसत आकार।",
+   "pa": "ਤੁਹਾਡੇ ਪਲੇਟਲੈੱਟਸ ਦਾ ਔਸਤ ਆਕਾਰ।"
+  },
+  "lab": "mpv-blood-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "reticulocytes",
+  "term": "Reticulocytes",
+  "full": "",
+  "aka": [
+   "reticulocyte count"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "रेटिकुलोसाइट्स (नई लाल कोशिकाएँ)",
+  "pa": "ਰੈਟਿਕੂਲੋਸਾਈਟਸ (ਨਵੇਂ ਲਾਲ ਸੈੱਲ)",
+  "say": "",
+  "meaning": {
+   "en": "Young red blood cells, newly made by the bone marrow.",
+   "hi": "नई लाल रक्त कोशिकाएँ, जिन्हें हाल में अस्थि मज्जा ने बनाया है।",
+   "pa": "ਨਵੇਂ ਲਾਲ ਖੂਨ ਸੈੱਲ, ਜੋ ਹੁਣੇ ਬੋਨ ਮੈਰੋ ਨੇ ਬਣਾਏ ਹਨ।"
+  },
+  "lab": "reticulocyte-count",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "hdl",
+  "term": "HDL cholesterol",
+  "full": "High-density lipoprotein",
+  "aka": [
+   "HDL",
+   "good cholesterol"
+  ],
+  "type": "test",
+  "category": "cardiovascular",
+  "hi": "अच्छा कोलेस्ट्रॉल (HDL)",
+  "pa": "ਚੰਗਾ ਕੋਲੈਸਟ੍ਰੋਲ (HDL)",
+  "say": "",
+  "meaning": {
+   "en": "Often called good cholesterol: it carries cholesterol away to the liver.",
+   "hi": "इसे अक्सर अच्छा कोलेस्ट्रॉल कहते हैं: यह कोलेस्ट्रॉल को लीवर तक ले जाता है।",
+   "pa": "ਇਸਨੂੰ ਅਕਸਰ ਚੰਗਾ ਕੋਲੈਸਟ੍ਰੋਲ ਕਹਿੰਦੇ ਹਨ: ਇਹ ਕੋਲੈਸਟ੍ਰੋਲ ਨੂੰ ਜਿਗਰ ਤੱਕ ਲੈ ਜਾਂਦਾ ਹੈ।"
+  },
+  "lab": "cholesterol-levels",
+  "topic": "",
+  "test": "HDL Cholesterol"
+ },
+ {
+  "id": "ldl",
+  "term": "LDL cholesterol",
+  "full": "Low-density lipoprotein",
+  "aka": [
+   "LDL",
+   "bad cholesterol"
+  ],
+  "type": "test",
+  "category": "cardiovascular",
+  "hi": "खराब कोलेस्ट्रॉल (LDL)",
+  "pa": "ਮਾੜਾ ਕੋਲੈਸਟ੍ਰੋਲ (LDL)",
+  "say": "",
+  "meaning": {
+   "en": "Often called bad cholesterol: too much can build up in blood vessels.",
+   "hi": "इसे अक्सर खराब कोलेस्ट्रॉल कहते हैं: ज़्यादा होने पर यह नसों में जम सकता है।",
+   "pa": "ਇਸਨੂੰ ਅਕਸਰ ਮਾੜਾ ਕੋਲੈਸਟ੍ਰੋਲ ਕਹਿੰਦੇ ਹਨ: ਵੱਧ ਹੋਣ ’ਤੇ ਇਹ ਨਾੜੀਆਂ ਵਿੱਚ ਜੰਮ ਸਕਦਾ ਹੈ।"
+  },
+  "lab": "cholesterol-levels",
+  "topic": "",
+  "test": "LDL Cholesterol"
+ },
+ {
+  "id": "vldl",
+  "term": "VLDL cholesterol",
+  "full": "Very-low-density lipoprotein",
+  "aka": [
+   "VLDL"
+  ],
+  "type": "test",
+  "category": "cardiovascular",
+  "hi": "वीएलडीएल कोलेस्ट्रॉल",
+  "pa": "ਵੀਐੱਲਡੀਐੱਲ ਕੋਲੈਸਟ੍ਰੋਲ",
+  "say": "",
+  "meaning": {
+   "en": "A particle that mainly carries triglycerides in the blood.",
+   "hi": "एक कण जो खून में मुख्य रूप से ट्राइग्लिसराइड ले जाता है।",
+   "pa": "ਇੱਕ ਕਣ ਜੋ ਖੂਨ ਵਿੱਚ ਮੁੱਖ ਤੌਰ ’ਤੇ ਟ੍ਰਾਈਗਲਿਸਰਾਈਡ ਲੈ ਜਾਂਦਾ ਹੈ।"
+  },
+  "lab": "cholesterol-levels",
+  "topic": "",
+  "test": "VLDL Cholesterol"
+ },
+ {
+  "id": "total-protein",
+  "term": "Total protein",
+  "full": "",
+  "aka": [
+   "serum protein"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "कुल प्रोटीन",
+  "pa": "ਕੁੱਲ ਪ੍ਰੋਟੀਨ",
+  "say": "",
+  "meaning": {
+   "en": "All the protein in the liquid part of your blood.",
+   "hi": "आपके खून के तरल हिस्से का पूरा प्रोटीन।",
+   "pa": "ਤੁਹਾਡੇ ਖੂਨ ਦੇ ਤਰਲ ਹਿੱਸੇ ਦਾ ਸਾਰਾ ਪ੍ਰੋਟੀਨ।"
+  },
+  "lab": "total-protein-and-albumin-globulin-a-g-ratio",
+  "topic": "",
+  "test": "Total Protein"
+ },
+ {
+  "id": "globulin",
+  "term": "Globulin",
+  "full": "",
+  "aka": [
+   "A/G ratio"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "ग्लोब्युलिन प्रोटीन",
+  "pa": "ਗਲੋਬੂਲਿਨ ਪ੍ਰੋਟੀਨ",
+  "say": "",
+  "meaning": {
+   "en": "A group of blood proteins, including antibodies.",
+   "hi": "खून के प्रोटीन का एक समूह, जिसमें एंटीबॉडी भी आती हैं।",
+   "pa": "ਖੂਨ ਦੇ ਪ੍ਰੋਟੀਨ ਦਾ ਇੱਕ ਸਮੂਹ, ਜਿਸ ਵਿੱਚ ਐਂਟੀਬਾਡੀ ਵੀ ਹਨ।"
+  },
+  "lab": "globulin-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "direct-bilirubin",
+  "term": "Direct bilirubin",
+  "full": "",
+  "aka": [
+   "conjugated bilirubin",
+   "indirect bilirubin"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "डायरेक्ट बिलीरुबिन",
+  "pa": "ਡਾਇਰੈਕਟ ਬਿਲੀਰੂਬਿਨ",
+  "say": "",
+  "meaning": {
+   "en": "The part of bilirubin that the liver has already processed.",
+   "hi": "बिलीरुबिन का वह हिस्सा जिसे लीवर तैयार कर चुका है।",
+   "pa": "ਬਿਲੀਰੂਬਿਨ ਦਾ ਉਹ ਹਿੱਸਾ ਜਿਸਨੂੰ ਜਿਗਰ ਤਿਆਰ ਕਰ ਚੁੱਕਾ ਹੈ।"
+  },
+  "lab": "bilirubin-blood-test",
+  "topic": "",
+  "test": "Direct Bilirubin"
+ },
+ {
+  "id": "ggt",
+  "term": "GGT",
+  "full": "Gamma-glutamyl transferase",
+  "aka": [
+   "GGTP",
+   "gamma GT"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "जीजीटी (लीवर एंज़ाइम)",
+  "pa": "ਜੀਜੀਟੀ (ਜਿਗਰ ਐਨਜ਼ਾਈਮ)",
+  "say": "",
+  "meaning": {
+   "en": "A liver enzyme that can rise when the liver or bile ducts are strained.",
+   "hi": "लीवर का एक एंज़ाइम, जो लीवर या पित्त नली पर असर होने पर बढ़ सकता है।",
+   "pa": "ਜਿਗਰ ਦਾ ਇੱਕ ਐਨਜ਼ਾਈਮ, ਜੋ ਜਿਗਰ ਜਾਂ ਪਿੱਤ ਨਲੀ ’ਤੇ ਅਸਰ ਹੋਣ ’ਤੇ ਵੱਧ ਸਕਦਾ ਹੈ।"
+  },
+  "lab": "gamma-glutamyl-transferase-ggt-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "post-meal-glucose",
+  "term": "Post-meal glucose",
+  "full": "Post-prandial blood sugar",
+  "aka": [
+   "PPBS",
+   "PP sugar"
+  ],
+  "type": "test",
+  "category": "hormones",
+  "hi": "खाने के बाद का शुगर",
+  "pa": "ਖਾਣੇ ਤੋਂ ਬਾਅਦ ਦੀ ਸ਼ੂਗਰ",
+  "say": "",
+  "meaning": {
+   "en": "Blood sugar measured about two hours after eating.",
+   "hi": "खाना खाने के लगभग दो घंटे बाद मापा गया ब्लड शुगर।",
+   "pa": "ਖਾਣਾ ਖਾਣ ਤੋਂ ਲਗਭਗ ਦੋ ਘੰਟੇ ਬਾਅਦ ਮਾਪੀ ਗਈ ਬਲੱਡ ਸ਼ੂਗਰ।"
+  },
+  "lab": "blood-glucose-test",
+  "topic": "",
+  "test": "Post-meal Glucose"
+ },
+ {
+  "id": "chloride",
+  "term": "Chloride",
+  "full": "",
+  "aka": [
+   "Cl"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "क्लोराइड",
+  "pa": "ਕਲੋਰਾਈਡ",
+  "say": "",
+  "meaning": {
+   "en": "A salt that helps keep the body’s fluids balanced.",
+   "hi": "एक लवण जो शरीर में पानी का संतुलन रखने में मदद करता है।",
+   "pa": "ਇੱਕ ਲੂਣ ਜੋ ਸਰੀਰ ਵਿੱਚ ਪਾਣੀ ਦਾ ਸੰਤੁਲਨ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।"
+  },
+  "lab": "chloride-blood-test",
+  "topic": "",
+  "test": "Chloride"
+ },
+ {
+  "id": "magnesium",
+  "term": "Magnesium",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "vitamins",
+  "hi": "मैग्नीशियम",
+  "pa": "ਮੈਗਨੀਸ਼ੀਅਮ",
+  "say": "",
+  "meaning": {
+   "en": "A mineral that muscles and nerves need to work.",
+   "hi": "एक खनिज जिसकी मांसपेशियों और नसों को ज़रूरत होती है।",
+   "pa": "ਇੱਕ ਖਣਿਜ ਜਿਸਦੀ ਮਾਸਪੇਸ਼ੀਆਂ ਅਤੇ ਨਸਾਂ ਨੂੰ ਲੋੜ ਹੁੰਦੀ ਹੈ।"
+  },
+  "lab": "magnesium-blood-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "phosphorus",
+  "term": "Phosphorus",
+  "full": "",
+  "aka": [
+   "phosphate"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "फ़ॉस्फ़ोरस",
+  "pa": "ਫਾਸਫੋਰਸ",
+  "say": "",
+  "meaning": {
+   "en": "A mineral that works with calcium to build bones.",
+   "hi": "एक खनिज जो कैल्शियम के साथ हड्डियाँ बनाता है।",
+   "pa": "ਇੱਕ ਖਣਿਜ ਜੋ ਕੈਲਸ਼ੀਅਮ ਨਾਲ ਹੱਡੀਆਂ ਬਣਾਉਂਦਾ ਹੈ।"
+  },
+  "lab": "phosphate-in-blood-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "egfr",
+  "term": "eGFR",
+  "full": "Estimated glomerular filtration rate",
+  "aka": [
+   "GFR"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "गुर्दे की छानने की दर",
+  "pa": "ਗੁਰਦੇ ਦੀ ਛਾਣਨ ਦੀ ਦਰ",
+  "say": "",
+  "meaning": {
+   "en": "An estimate of how well your kidneys filter blood.",
+   "hi": "आपके गुर्दे खून को कितनी अच्छी तरह छानते हैं, इसका अनुमान।",
+   "pa": "ਤੁਹਾਡੇ ਗੁਰਦੇ ਖੂਨ ਨੂੰ ਕਿੰਨੀ ਚੰਗੀ ਤਰ੍ਹਾਂ ਛਾਣਦੇ ਹਨ, ਇਸਦਾ ਅੰਦਾਜ਼ਾ।"
+  },
+  "lab": "estimated-glomerular-filtration-rate-egfr-and-gfr-tests",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "insulin",
+  "term": "Insulin test",
+  "full": "Fasting insulin",
+  "aka": [
+   "serum insulin"
+  ],
+  "type": "test",
+  "category": "hormones",
+  "hi": "इंसुलिन जाँच",
+  "pa": "ਇਨਸੁਲਿਨ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "Measures insulin, the hormone that moves sugar from blood into cells.",
+   "hi": "इंसुलिन मापता है, वह हार्मोन जो शुगर को खून से कोशिकाओं में पहुँचाता है।",
+   "pa": "ਇਨਸੁਲਿਨ ਮਾਪਦਾ ਹੈ, ਉਹ ਹਾਰਮੋਨ ਜੋ ਸ਼ੂਗਰ ਨੂੰ ਖੂਨ ਤੋਂ ਸੈੱਲਾਂ ਵਿੱਚ ਪਹੁੰਚਾਉਂਦਾ ਹੈ।"
+  },
+  "lab": "insulin-in-blood-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "prolactin",
+  "term": "Prolactin",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "hormones",
+  "hi": "प्रोलैक्टिन हार्मोन",
+  "pa": "ਪ੍ਰੋਲੈਕਟਿਨ ਹਾਰਮੋਨ",
+  "say": "",
+  "meaning": {
+   "en": "A hormone that helps the body make breast milk.",
+   "hi": "एक हार्मोन जो माँ का दूध बनने में मदद करता है।",
+   "pa": "ਇੱਕ ਹਾਰਮੋਨ ਜੋ ਮਾਂ ਦਾ ਦੁੱਧ ਬਣਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।"
+  },
+  "lab": "prolactin-levels",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "psa",
+  "term": "PSA",
+  "full": "Prostate-specific antigen",
+  "aka": [],
+  "type": "test",
+  "category": "reproductive",
+  "hi": "पीएसए (प्रोस्टेट जाँच)",
+  "pa": "ਪੀਐੱਸਏ (ਪ੍ਰੋਸਟੇਟ ਜਾਂਚ)",
+  "say": "",
+  "meaning": {
+   "en": "A protein made by the prostate, measured in blood.",
+   "hi": "प्रोस्टेट का बनाया एक प्रोटीन, जिसे खून में मापा जाता है।",
+   "pa": "ਪ੍ਰੋਸਟੇਟ ਦਾ ਬਣਾਇਆ ਇੱਕ ਪ੍ਰੋਟੀਨ, ਜਿਸਨੂੰ ਖੂਨ ਵਿੱਚ ਮਾਪਿਆ ਜਾਂਦਾ ਹੈ।"
+  },
+  "lab": "prostate-specific-antigen-psa-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "rheumatoid-factor",
+  "term": "Rheumatoid factor",
+  "full": "",
+  "aka": [
+   "RA factor",
+   "RF"
+  ],
+  "type": "test",
+  "category": "immunology",
+  "hi": "रूमेटॉइड फ़ैक्टर (आरए)",
+  "pa": "ਰੂਮੇਟਾਇਡ ਫੈਕਟਰ (ਆਰਏ)",
+  "say": "",
+  "meaning": {
+   "en": "An antibody checked when joint disease is suspected.",
+   "hi": "एक एंटीबॉडी, जिसे जोड़ों की बीमारी का शक होने पर जाँचते हैं।",
+   "pa": "ਇੱਕ ਐਂਟੀਬਾਡੀ, ਜਿਸਨੂੰ ਜੋੜਾਂ ਦੀ ਬਿਮਾਰੀ ਦਾ ਸ਼ੱਕ ਹੋਣ ’ਤੇ ਜਾਂਚਿਆ ਜਾਂਦਾ ਹੈ।"
+  },
+  "lab": "rheumatoid-factor-rf-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "pt-inr",
+  "term": "PT / INR",
+  "full": "Prothrombin time",
+  "aka": [
+   "INR",
+   "prothrombin time"
+  ],
+  "type": "test",
+  "category": "blood",
+  "hi": "खून जमने का समय",
+  "pa": "ਖੂਨ ਜੰਮਣ ਦਾ ਸਮਾਂ",
+  "say": "",
+  "meaning": {
+   "en": "Measures how long your blood takes to clot.",
+   "hi": "मापता है कि आपके खून को जमने में कितना समय लगता है।",
+   "pa": "ਮਾਪਦਾ ਹੈ ਕਿ ਤੁਹਾਡੇ ਖੂਨ ਨੂੰ ਜੰਮਣ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ।"
+  },
+  "lab": "prothrombin-time-test-and-inr-ptinr",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "d-dimer",
+  "term": "D-dimer",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "blood",
+  "hi": "डी-डाइमर",
+  "pa": "ਡੀ-ਡਾਈਮਰ",
+  "say": "",
+  "meaning": {
+   "en": "A fragment left in blood when a clot breaks down.",
+   "hi": "खून का थक्का टूटने पर बचा एक टुकड़ा।",
+   "pa": "ਖੂਨ ਦਾ ਗਤਲਾ ਟੁੱਟਣ ’ਤੇ ਬਚਿਆ ਇੱਕ ਟੁਕੜਾ।"
+  },
+  "lab": "d-dimer-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "troponin",
+  "term": "Troponin",
+  "full": "",
+  "aka": [
+   "trop I",
+   "trop T"
+  ],
+  "type": "test",
+  "category": "cardiovascular",
+  "hi": "ट्रोपोनिन",
+  "pa": "ਟ੍ਰੋਪੋਨਿਨ",
+  "say": "",
+  "meaning": {
+   "en": "A protein that appears in blood when heart muscle is damaged.",
+   "hi": "एक प्रोटीन जो दिल की मांसपेशी को नुकसान होने पर खून में आता है।",
+   "pa": "ਇੱਕ ਪ੍ਰੋਟੀਨ ਜੋ ਦਿਲ ਦੀ ਮਾਸਪੇਸ਼ੀ ਨੂੰ ਨੁਕਸਾਨ ਹੋਣ ’ਤੇ ਖੂਨ ਵਿੱਚ ਆਉਂਦਾ ਹੈ।"
+  },
+  "lab": "troponin-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "hbsag",
+  "term": "HBsAg",
+  "full": "Hepatitis B surface antigen",
+  "aka": [
+   "hepatitis B",
+   "hepatitis test",
+   "HCV"
+  ],
+  "type": "test",
+  "category": "liver",
+  "hi": "हेपेटाइटिस जाँच",
+  "pa": "ਹੈਪੇਟਾਈਟਸ ਜਾਂਚ",
+  "say": "",
+  "meaning": {
+   "en": "A test for infection with the hepatitis B virus.",
+   "hi": "हेपेटाइटिस बी वायरस के संक्रमण की जाँच।",
+   "pa": "ਹੈਪੇਟਾਈਟਸ ਬੀ ਵਾਇਰਸ ਦੀ ਲਾਗ ਦੀ ਜਾਂਚ।"
+  },
+  "lab": "hepatitis-testing",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "urine-protein",
+  "term": "Urine protein",
+  "full": "",
+  "aka": [
+   "proteinuria",
+   "albumin in urine"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "पेशाब में प्रोटीन",
+  "pa": "ਪਿਸ਼ਾਬ ਵਿੱਚ ਪ੍ਰੋਟੀਨ",
+  "say": "",
+  "meaning": {
+   "en": "Checks whether protein is leaking into urine.",
+   "hi": "जाँचता है कि पेशाब में प्रोटीन तो नहीं आ रहा।",
+   "pa": "ਜਾਂਚਦਾ ਹੈ ਕਿ ਪਿਸ਼ਾਬ ਵਿੱਚ ਪ੍ਰੋਟੀਨ ਤਾਂ ਨਹੀਂ ਆ ਰਿਹਾ।"
+  },
+  "lab": "protein-in-urine",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "urine-sugar",
+  "term": "Urine sugar",
+  "full": "",
+  "aka": [
+   "glucose in urine"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "पेशाब में शुगर",
+  "pa": "ਪਿਸ਼ਾਬ ਵਿੱਚ ਸ਼ੂਗਰ",
+  "say": "",
+  "meaning": {
+   "en": "Checks whether sugar is passing into urine.",
+   "hi": "जाँचता है कि पेशाब में शुगर तो नहीं आ रही।",
+   "pa": "ਜਾਂਚਦਾ ਹੈ ਕਿ ਪਿਸ਼ਾਬ ਵਿੱਚ ਸ਼ੂਗਰ ਤਾਂ ਨਹੀਂ ਆ ਰਹੀ।"
+  },
+  "lab": "glucose-in-urine-test",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "epithelial-cells",
+  "term": "Epithelial cells",
+  "full": "",
+  "aka": [],
+  "type": "test",
+  "category": "kidney",
+  "hi": "एपिथीलियल कोशिकाएँ",
+  "pa": "ਐਪੀਥੀਲੀਅਲ ਸੈੱਲ",
+  "say": "",
+  "meaning": {
+   "en": "Lining cells that may be seen in a urine sample.",
+   "hi": "परत वाली कोशिकाएँ, जो पेशाब के नमूने में दिख सकती हैं।",
+   "pa": "ਪਰਤ ਵਾਲੇ ਸੈੱਲ, ਜੋ ਪਿਸ਼ਾਬ ਦੇ ਨਮੂਨੇ ਵਿੱਚ ਦਿਖ ਸਕਦੇ ਹਨ।"
+  },
+  "lab": "epithelial-cells-in-urine",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "ketones",
+  "term": "Ketones",
+  "full": "",
+  "aka": [
+   "urine ketones"
+  ],
+  "type": "test",
+  "category": "kidney",
+  "hi": "कीटोन",
+  "pa": "ਕੀਟੋਨ",
+  "say": "",
+  "meaning": {
+   "en": "Substances the body makes when it burns fat for energy.",
+   "hi": "ऐसे पदार्थ जो शरीर ऊर्जा के लिए चर्बी जलाते समय बनाता है।",
+   "pa": "ਅਜਿਹੇ ਪਦਾਰਥ ਜੋ ਸਰੀਰ ਊਰਜਾ ਲਈ ਚਰਬੀ ਸਾੜਨ ਵੇਲੇ ਬਣਾਉਂਦਾ ਹੈ।"
+  },
+  "lab": "ketones-in-urine",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "leucocytosis",
+  "term": "Leucocytosis",
+  "full": "",
+  "aka": [
+   "leukocytosis"
+  ],
+  "type": "term",
+  "category": "terminology",
+  "hi": "सफ़ेद कोशिकाएँ अधिक होना",
+  "pa": "ਚਿੱਟੇ ਸੈੱਲ ਵੱਧ ਹੋਣਾ",
+  "say": "",
+  "meaning": {
+   "en": "A higher than usual number of white blood cells.",
+   "hi": "सफ़ेद रक्त कोशिकाओं की संख्या सामान्य से अधिक होना।",
+   "pa": "ਚਿੱਟੇ ਖੂਨ ਸੈੱਲਾਂ ਦੀ ਗਿਣਤੀ ਆਮ ਨਾਲੋਂ ਵੱਧ ਹੋਣਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "leucopenia",
+  "term": "Leucopenia",
+  "full": "",
+  "aka": [
+   "leukopenia"
+  ],
+  "type": "term",
+  "category": "terminology",
+  "hi": "सफ़ेद कोशिकाएँ कम होना",
+  "pa": "ਚਿੱਟੇ ਸੈੱਲ ਘੱਟ ਹੋਣਾ",
+  "say": "",
+  "meaning": {
+   "en": "A lower than usual number of white blood cells.",
+   "hi": "सफ़ेद रक्त कोशिकाओं की संख्या सामान्य से कम होना।",
+   "pa": "ਚਿੱਟੇ ਖੂਨ ਸੈੱਲਾਂ ਦੀ ਗਿਣਤੀ ਆਮ ਨਾਲੋਂ ਘੱਟ ਹੋਣਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "thrombocytopenia",
+  "term": "Thrombocytopenia",
+  "full": "",
+  "aka": [
+   "low platelets"
+  ],
+  "type": "term",
+  "category": "terminology",
+  "hi": "प्लेटलेट कम होना",
+  "pa": "ਪਲੇਟਲੈੱਟ ਘੱਟ ਹੋਣਾ",
+  "say": "",
+  "meaning": {
+   "en": "A low platelet count.",
+   "hi": "प्लेटलेट की संख्या कम होना।",
+   "pa": "ਪਲੇਟਲੈੱਟ ਦੀ ਗਿਣਤੀ ਘੱਟ ਹੋਣਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "microcytic",
+  "term": "Microcytic",
+  "full": "",
+  "aka": [
+   "microcytosis"
+  ],
+  "type": "term",
+  "category": "terminology",
+  "hi": "छोटी लाल कोशिकाएँ",
+  "pa": "ਛੋਟੇ ਲਾਲ ਸੈੱਲ",
+  "say": "",
+  "meaning": {
+   "en": "Red blood cells that are smaller than usual.",
+   "hi": "सामान्य से छोटी लाल रक्त कोशिकाएँ।",
+   "pa": "ਆਮ ਨਾਲੋਂ ਛੋਟੇ ਲਾਲ ਖੂਨ ਸੈੱਲ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "hypochromic",
+  "term": "Hypochromic",
+  "full": "",
+  "aka": [
+   "hypochromia"
+  ],
+  "type": "term",
+  "category": "terminology",
+  "hi": "फीकी लाल कोशिकाएँ",
+  "pa": "ਫਿੱਕੇ ਲਾਲ ਸੈੱਲ",
+  "say": "",
+  "meaning": {
+   "en": "Red blood cells that look paler than usual.",
+   "hi": "सामान्य से फीकी दिखने वाली लाल रक्त कोशिकाएँ।",
+   "pa": "ਆਮ ਨਾਲੋਂ ਫਿੱਕੇ ਦਿਖਣ ਵਾਲੇ ਲਾਲ ਖੂਨ ਸੈੱਲ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "hyperlipidaemia",
+  "term": "Hyperlipidaemia",
+  "full": "",
+  "aka": [
+   "dyslipidaemia",
+   "hyperlipidemia",
+   "dyslipidemia"
+  ],
+  "type": "term",
+  "category": "terminology",
+  "hi": "खून में चर्बी अधिक होना",
+  "pa": "ਖੂਨ ਵਿੱਚ ਚਰਬੀ ਵੱਧ ਹੋਣਾ",
+  "say": "",
+  "meaning": {
+   "en": "Unhealthy levels of fats such as cholesterol in the blood.",
+   "hi": "खून में कोलेस्ट्रॉल जैसी चर्बी का स्तर ठीक न होना।",
+   "pa": "ਖੂਨ ਵਿੱਚ ਕੋਲੈਸਟ੍ਰੋਲ ਵਰਗੀ ਚਰਬੀ ਦਾ ਪੱਧਰ ਠੀਕ ਨਾ ਹੋਣਾ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-paracetamol",
+  "term": "Paracetamol",
+  "full": "",
+  "aka": [
+   "acetaminophen",
+   "PCM",
+   "Crocin",
+   "Dolo"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "पैरासिटामोल",
+  "pa": "ਪੈਰਾਸਿਟਾਮੋਲ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine for fever and mild pain.",
+   "hi": "बुखार और हल्के दर्द की दवा।",
+   "pa": "ਬੁਖਾਰ ਅਤੇ ਹਲਕੇ ਦਰਦ ਦੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-ibuprofen",
+  "term": "Ibuprofen",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "आइबुप्रोफेन",
+  "pa": "ਆਈਬੂਪ੍ਰੋਫੈਨ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine for pain, swelling and fever.",
+   "hi": "दर्द, सूजन और बुखार की दवा।",
+   "pa": "ਦਰਦ, ਸੋਜ ਅਤੇ ਬੁਖਾਰ ਦੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-diclofenac",
+  "term": "Diclofenac",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "डाइक्लोफेनाक",
+  "pa": "ਡਾਈਕਲੋਫੇਨੈਕ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine for pain and swelling, such as joint pain.",
+   "hi": "दर्द और सूजन की दवा, जैसे जोड़ों का दर्द।",
+   "pa": "ਦਰਦ ਅਤੇ ਸੋਜ ਦੀ ਦਵਾਈ, ਜਿਵੇਂ ਜੋੜਾਂ ਦਾ ਦਰਦ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-aspirin",
+  "term": "Aspirin",
+  "full": "",
+  "aka": [
+   "Ecosprin"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "एस्पिरिन",
+  "pa": "ਐਸਪਰੀਨ",
+  "say": "",
+  "meaning": {
+   "en": "A pain medicine; low doses are used to prevent blood clots.",
+   "hi": "दर्द की दवा; कम मात्रा में खून के थक्के रोकने के लिए।",
+   "pa": "ਦਰਦ ਦੀ ਦਵਾਈ; ਘੱਟ ਮਾਤਰਾ ਵਿੱਚ ਖੂਨ ਦੇ ਗਤਲੇ ਰੋਕਣ ਲਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-amoxicillin",
+  "term": "Amoxicillin",
+  "full": "",
+  "aka": [
+   "amoxycillin"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "एमोक्सिसिलिन",
+  "pa": "ਅਮੋਕਸਿਸਿਲਿਨ",
+  "say": "",
+  "meaning": {
+   "en": "An antibiotic for some bacterial infections.",
+   "hi": "कुछ बैक्टीरिया संक्रमण के लिए एंटीबायोटिक।",
+   "pa": "ਕੁਝ ਬੈਕਟੀਰੀਆ ਲਾਗਾਂ ਲਈ ਐਂਟੀਬਾਇਓਟਿਕ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-azithromycin",
+  "term": "Azithromycin",
+  "full": "",
+  "aka": [
+   "Azithral"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "एज़िथ्रोमाइसिन",
+  "pa": "ਅਜ਼ਿਥਰੋਮਾਈਸਿਨ",
+  "say": "",
+  "meaning": {
+   "en": "An antibiotic for some bacterial infections.",
+   "hi": "कुछ बैक्टीरिया संक्रमण के लिए एंटीबायोटिक।",
+   "pa": "ਕੁਝ ਬੈਕਟੀਰੀਆ ਲਾਗਾਂ ਲਈ ਐਂਟੀਬਾਇਓਟਿਕ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-cetirizine",
+  "term": "Cetirizine",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "सेटिरिज़िन",
+  "pa": "ਸੇਟੀਰਿਜ਼ੀਨ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine for allergy symptoms such as sneezing and itching.",
+   "hi": "छींक और खुजली जैसी एलर्जी की दवा।",
+   "pa": "ਛਿੱਕਾਂ ਅਤੇ ਖੁਜਲੀ ਵਰਗੀ ਐਲਰਜੀ ਦੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-pantoprazole",
+  "term": "Pantoprazole",
+  "full": "",
+  "aka": [
+   "Pan 40"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "पैंटोप्राज़ोल",
+  "pa": "ਪੈਂਟੋਪ੍ਰਾਜ਼ੋਲ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine that lowers stomach acid.",
+   "hi": "पेट का एसिड कम करने वाली दवा।",
+   "pa": "ਪੇਟ ਦਾ ਤੇਜ਼ਾਬ ਘਟਾਉਣ ਵਾਲੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-omeprazole",
+  "term": "Omeprazole",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "ओमेप्राज़ोल",
+  "pa": "ਓਮੇਪ੍ਰਾਜ਼ੋਲ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine that lowers stomach acid.",
+   "hi": "पेट का एसिड कम करने वाली दवा।",
+   "pa": "ਪੇਟ ਦਾ ਤੇਜ਼ਾਬ ਘਟਾਉਣ ਵਾਲੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-ondansetron",
+  "term": "Ondansetron",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "ओन्डेनसेट्रॉन",
+  "pa": "ਓਂਡਨਸੈਟ੍ਰੋਨ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine against nausea and vomiting.",
+   "hi": "जी मिचलाने और उल्टी की दवा।",
+   "pa": "ਜੀਅ ਕੱਚਾ ਹੋਣ ਅਤੇ ਉਲਟੀ ਦੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-metformin",
+  "term": "Metformin",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "मेटफ़ॉर्मिन",
+  "pa": "ਮੈਟਫਾਰਮਿਨ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine that lowers blood sugar in type 2 diabetes.",
+   "hi": "टाइप 2 डायबिटीज़ में शुगर कम करने वाली दवा।",
+   "pa": "ਟਾਈਪ 2 ਸ਼ੂਗਰ ਵਿੱਚ ਸ਼ੂਗਰ ਘਟਾਉਣ ਵਾਲੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-glimepiride",
+  "term": "Glimepiride",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "ग्लिमेपिराइड",
+  "pa": "ਗਲਿਮੇਪਿਰਾਈਡ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine that lowers blood sugar in type 2 diabetes.",
+   "hi": "टाइप 2 डायबिटीज़ में शुगर कम करने वाली दवा।",
+   "pa": "ਟਾਈਪ 2 ਸ਼ੂਗਰ ਵਿੱਚ ਸ਼ੂਗਰ ਘਟਾਉਣ ਵਾਲੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-amlodipine",
+  "term": "Amlodipine",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "एम्लोडिपिन",
+  "pa": "ਐਮਲੋਡੀਪੀਨ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine for high blood pressure.",
+   "hi": "हाई ब्लड प्रेशर की दवा।",
+   "pa": "ਹਾਈ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਦੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-telmisartan",
+  "term": "Telmisartan",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "टेल्मिसार्टन",
+  "pa": "ਟੈਲਮੀਸਾਰਟਨ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine for high blood pressure.",
+   "hi": "हाई ब्लड प्रेशर की दवा।",
+   "pa": "ਹਾਈ ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਦੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-atorvastatin",
+  "term": "Atorvastatin",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "एटोरवास्टेटिन",
+  "pa": "ਐਟੋਰਵਾਸਟੈਟਿਨ",
+  "say": "",
+  "meaning": {
+   "en": "A medicine that lowers cholesterol.",
+   "hi": "कोलेस्ट्रॉल कम करने वाली दवा।",
+   "pa": "ਕੋਲੈਸਟ੍ਰੋਲ ਘਟਾਉਣ ਵਾਲੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-levothyroxine",
+  "term": "Levothyroxine",
+  "full": "",
+  "aka": [
+   "thyroxine",
+   "Thyronorm",
+   "Eltroxin"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "लेवोथायरोक्सिन (थायरॉइड की दवा)",
+  "pa": "ਲੀਵੋਥਾਇਰੋਕਸਿਨ (ਥਾਇਰਾਇਡ ਦੀ ਦਵਾਈ)",
+  "say": "",
+  "meaning": {
+   "en": "Thyroid hormone, given when the thyroid makes too little.",
+   "hi": "थायरॉइड हार्मोन, जब थायरॉइड कम बनाता है।",
+   "pa": "ਥਾਇਰਾਇਡ ਹਾਰਮੋਨ, ਜਦੋਂ ਥਾਇਰਾਇਡ ਘੱਟ ਬਣਾਉਂਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-salbutamol",
+  "term": "Salbutamol",
+  "full": "",
+  "aka": [
+   "albuterol",
+   "Asthalin"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "साल्ब्यूटामोल",
+  "pa": "ਸਾਲਬੂਟਾਮੋਲ",
+  "say": "",
+  "meaning": {
+   "en": "An inhaled medicine that opens the airways in asthma.",
+   "hi": "दमे में साँस की नली खोलने वाली दवा।",
+   "pa": "ਦਮੇ ਵਿੱਚ ਸਾਹ ਦੀ ਨਲੀ ਖੋਲ੍ਹਣ ਵਾਲੀ ਦਵਾਈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-ferrous-sulfate",
+  "term": "Ferrous sulfate",
+  "full": "",
+  "aka": [
+   "iron tablet",
+   "iron supplement"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "आयरन की गोली",
+  "pa": "ਆਇਰਨ ਦੀ ਗੋਲੀ",
+  "say": "",
+  "meaning": {
+   "en": "An iron supplement, used when iron is low.",
+   "hi": "आयरन की कमी होने पर ली जाने वाली गोली।",
+   "pa": "ਆਇਰਨ ਦੀ ਕਮੀ ਹੋਣ ’ਤੇ ਲਈ ਜਾਣ ਵਾਲੀ ਗੋਲੀ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-folic-acid",
+  "term": "Folic acid",
+  "full": "",
+  "aka": [],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "फ़ोलिक एसिड",
+  "pa": "ਫੋਲਿਕ ਐਸਿਡ",
+  "say": "",
+  "meaning": {
+   "en": "A B vitamin needed to make blood; also taken in pregnancy.",
+   "hi": "खून बनाने के लिए ज़रूरी बी विटामिन; गर्भावस्था में भी लिया जाता है।",
+   "pa": "ਖੂਨ ਬਣਾਉਣ ਲਈ ਜ਼ਰੂਰੀ ਬੀ ਵਿਟਾਮਿਨ; ਗਰਭ ਅਵਸਥਾ ਵਿੱਚ ਵੀ ਲਿਆ ਜਾਂਦਾ ਹੈ।"
+  },
+  "lab": "",
+  "topic": "",
+  "test": ""
+ },
+ {
+  "id": "med-cholecalciferol",
+  "term": "Cholecalciferol",
+  "full": "",
+  "aka": [
+   "vitamin D3 tablet"
+  ],
+  "type": "medicine",
+  "category": "medicines",
+  "hi": "विटामिन डी3 की दवा",
+  "pa": "ਵਿਟਾਮਿਨ ਡੀ3 ਦੀ ਦਵਾਈ",
+  "say": "",
+  "meaning": {
+   "en": "Vitamin D3, used when vitamin D is low.",
+   "hi": "विटामिन डी की कमी होने पर दिया जाने वाला विटामिन डी3।",
+   "pa": "ਵਿਟਾਮਿਨ ਡੀ ਦੀ ਕਮੀ ਹੋਣ ’ਤੇ ਦਿੱਤਾ ਜਾਣ ਵਾਲਾ ਵਿਟਾਮਿਨ ਡੀ3।"
+  },
+  "lab": "",
   "topic": "",
   "test": ""
  }

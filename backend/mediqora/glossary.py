@@ -22,8 +22,9 @@ CATEGORIES = {
     "digestive": "Digestive health", "respiratory": "Breathing and lungs", "reproductive": "Reproductive health",
     "neurology": "Brain and nerves", "immunology": "Immunity", "conditions": "Diseases and conditions",
     "procedures": "Medical procedures", "diagnostics": "Diagnostic tests", "terminology": "Medical words",
+    "medicines": "Common medicines",
 }
-TYPES = {"test": "Test", "condition": "Condition", "procedure": "Procedure", "term": "Word"}
+TYPES = {"test": "Test", "condition": "Condition", "procedure": "Procedure", "term": "Word", "medicine": "Medicine"}
 RANGE_NOTE = (
     "Use the range printed on your own report. It depends on the laboratory and method, the unit, "
     "and often your age, sex and pregnancy. MediQora does not supply a range of its own."

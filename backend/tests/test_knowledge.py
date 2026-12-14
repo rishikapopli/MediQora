@@ -251,3 +251,24 @@ def test_a_prescription_looks_up_only_medicines_it_names(client, setup):
     out = client("POST", f"/api/reports/{report}/ask", {"allow_ai": True})[1]
     titles = [s["title"] for s in out["sources"]]
     assert "Label: warfarin" in titles and "Label: aspirin" not in titles
+
+
+def test_report_words_and_medicines_are_in_the_glossary():
+    from mediqora import glossary
+
+    def first(q):
+        return glossary.search(q)["terms"][0]["id"]
+
+    for word in ("lymphocytes", "monocytes", "eosinophils", "basophils", "HDL", "LDL", "RDW", "PPBS"):
+        assert glossary.search(word)["terms"], word
+    assert first("lymphocytes") == "lymphocytes" and first("paracetamol") == "med-paracetamol"
+    assert first("crocin") == "med-paracetamol"
+    links = glossary.for_report([{"test": t, "status": "in_range"} for t in ("Lymphocytes", "HDL Cholesterol", "Total T3", "Chloride")])["links"]
+    assert [links[t]["id"] for t in links] == ["lymphocytes", "hdl", "t3", "chloride"]
+
+
+def test_a_strength_or_form_is_not_part_of_a_medicine_name():
+    from mediqora.naming import plain_name
+
+    assert plain_name("paracetamol 650") == plain_name("Tab. paracetamol 500 mg") == "paracetamol"
+    assert plain_name("vitamin b12") == "vitamin b12" and plain_name("vitamin d3") == "vitamin d3"

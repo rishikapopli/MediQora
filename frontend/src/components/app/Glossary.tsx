@@ -68,6 +68,11 @@ function Browse({ start }: { start: Lang }) {
           {data.suggestions.length > 0 && <> Did you mean {data.suggestions.map((s) => <button key={s} type="button" onClick={() => search(s)} className="mx-1 font-semibold underline underline-offset-4">{s}</button>)}?</>}
         </p>
       )}
+      {query.length > 2 && data && (!data.terms.length || data.terms.some((t) => t.type === 'medicine')) && (
+        <p className="mb-4 rounded-2xl bg-oat px-5 py-3 text-sm">
+          Is it a medicine? <a href={`#/app/medicines/find/${encodeURIComponent(query)}`} className="font-semibold underline underline-offset-4">Read about “{query}” in MediDrug</a>
+        </p>
+      )}
       <p role="status" className="sr-only">{data?.terms.length ?? 0} words shown</p>
       <ul className="gap-4 md:columns-2 xl:columns-3">
         {data?.terms.map((t) => (
@@ -135,7 +140,13 @@ function Profile({ id, lang }: { id: string; lang: Lang }) {
                   )}
                 </article>
               ) : (
-                !d.problem && <p className="rounded-3xl bg-card p-6">This is a short glossary word; there is no detailed source profile for it.</p>
+                !d.problem && (t?.type === 'medicine' ? (
+                  <section className="rounded-3xl bg-card p-6 shadow-lift">
+                    <h2 className="text-3xl">What the official label says</h2>
+                    <p className="mt-1">Uses, warnings and side effects, quoted from a US label.</p>
+                    <a href={`#/app/medicines/find/${encodeURIComponent(t.term)}`} className="mt-3 inline-flex min-h-12 items-center rounded-full bg-plum px-6 text-sm font-semibold text-porcelain">Open {t.term} in MediDrug</a>
+                  </section>
+                ) : <p className="rounded-3xl bg-card p-6">This is a short glossary word; there is no detailed source profile for it.</p>)
               )}
             </div>
             <div className="space-y-4">

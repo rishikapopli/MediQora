@@ -156,7 +156,7 @@ def test_speech_file_and_reference_endpoints(setup):
     assert signed_in(setup, "9000000002", "Ravi", "10.0.0.2")("GET", f"/api/reports/{report}/file")[0] == 404
     assert client("POST", "/api/speech", {"text": "नमस्ते"})[0] == 403
     assert client("POST", "/api/speech", {"text": "नमस्ते", "allow_ai": True})[1][:4] == b"RIFF"
-    assert len(client("GET", "/api/glossary")[1]["terms"]) == 93
+    assert len(client("GET", "/api/glossary")[1]["terms"]) == 151
 
 
 def test_without_a_key_the_app_says_so(setup):
