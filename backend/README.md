@@ -58,6 +58,7 @@ number, unit or medical name. These checks catch slips, not every wrong sentence
 | `POST /api/ask` `{question, lang, allow_ai}` | answer with citations to fetched sources |
 | `GET`, `POST`, `DELETE /api/library/{term,medicine,paper,viewed,search}` | saved items and history |
 | `GET /api/reports/{id}/context` | glossary links and results to read together |
+| `GET /api/reports/{id}/preview?page` | one page of the uploaded file as a picture (`X-Pages` header) |
 | `POST /api/explain` `{kind, ref, lang, allow_ai}` | AI explanation of a term, medicine label, paper or trial |
 | `POST /api/reports/{id}/ask` `{lang, question?, allow_ai}` | analysis of a report, or an answer about it, with sources |
 | `GET`, `PUT /api/questions` `{questions}` | questions for the doctor |

@@ -9,7 +9,7 @@ Written 14 December 2026. Everything below was run on this computer; nothing is 
   `180000 /cumm` platelets are shown as 1.8 lakh/cumm. Names after `W/O`, `S/O` are removed.
 - Medicines: Indian names (paracetamol, salbutamol) and compositions copied from a strip
   (`Telmisartan IP 40 mg + Amlodipine IP 5 mg`). Brand names are still not recognised.
-- Glossary: 93 words, searchable by everyday words (sugar, BP, khoon ki kami, peeliya, pathri).
+- Glossary: 151 words, including blood report terms and common medicines, searchable by everyday words (sugar, BP, khoon ki kami, peeliya, pathri).
 - Research: "India" is ticked by default for publications and trials; links to ICMR, NHM,
   CDSCO, Jan Aushadhi and CTRI.
 
@@ -21,8 +21,9 @@ Written 14 December 2026. Everything below was run on this computer; nothing is 
   the text with recognised personal details removed) plus MedlinePlus pages, labels of
   medicines the document names, and PubMed reviews. Every point cites a source; numbers must
   appear in what is cited. Urgent values are flagged by fixed rules, not by the AI.
-- Checked with stand-ins only. **The Gemini key in `backend/.env` was empty at the time**, so
-  the wording and Hindi and Punjabi output of these two features have not been seen live.
+- Tried live with Gemini on made-up data: term, medicine and paper explanations (Hindi,
+  English, Punjabi), a blood report, a question in Hindi and a prescription. No fluent reader
+  or clinician has checked the wording.
 
 ## 1. Repository audit (before this work)
 
@@ -125,7 +126,7 @@ sign-in codes to the terminal. Before real people use it:
 
 ## 11. Tests
 
-- `pytest`: 56 pass, using stand-ins for the sources and the AI.
+- `pytest`: 58 pass, using stand-ins for the sources and the AI.
 - `npm run build`: passes.
 - Browser, against a throwaway backend with the live sources: sign-up; glossary search
   by short form, typo, Hindi, Punjabi and symptom; a profile; saving; medicine search
