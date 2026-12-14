@@ -10,8 +10,8 @@ export function Privacy() {
       <div className="wrap grid items-center gap-12 lg:grid-cols-2">
         <div>
           <h2 className="text-[clamp(2.8rem,6vw,5.2rem)] leading-[0.96] tracking-[-0.02em]">Your name <em className="text-coral">is not the point.</em></h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-lavender">Explaining a page does not need to know whose it is. We are designing MediQora to set your details aside first.</p>
-          <p className="mt-4 max-w-md text-sm text-lavender">This shows the idea. It is still being tested and is not live. This page collects nothing.</p>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-lavender">Explaining a page does not need to know whose it is. MediQora sets your details aside before asking the AI.</p>
+          <p className="mt-4 max-w-md text-sm text-lavender">The sample shows the idea. Removing details can miss something, so check the preview before translating. This page collects nothing.</p>
         </div>
         <div className="mx-auto w-full max-w-md rounded-md bg-card p-7 text-plum shadow-lift sm:p-9">
           <p className="text-[0.65rem] tracking-[0.18em] text-muted uppercase">Top of a sample report</p>
