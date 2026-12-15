@@ -19,9 +19,10 @@ NOT_SET_UP = "AI is not set up on this server. Add GEMINI_API_KEY to backend/.en
 
 
 class Failed(Exception):
-    def __init__(self, reason: str, retry: bool):
+    def __init__(self, reason: str, retry: bool, denied: bool = False):
         super().__init__(reason)
         self.retry = retry
+        self.denied = denied  # the provider refused this server's key
 
 
 def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
@@ -30,7 +31,7 @@ def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.loads(response.read())
     except urllib.error.HTTPError as error:
-        raise Failed(f"HTTP {error.code}", retry=error.code == 429 or error.code >= 500)
+        raise Failed(f"HTTP {error.code}", retry=error.code == 429 or error.code >= 500, denied=error.code in (401, 403))
     except TimeoutError:
         raise Failed("timed out", retry=False)  # waiting again rarely helps: try the next model
     except (urllib.error.URLError, ConnectionError, ValueError) as error:
@@ -152,7 +153,7 @@ class Service:
     def _attempt(self, providers: list, call):
         if not providers:
             raise Problem(503, NOT_SET_UP)
-        rejected, give_up = False, time.monotonic() + 100  # nobody waits longer than this
+        rejected, denied, failed, give_up = False, 0, 0, time.monotonic() + 100  # nobody waits longer than this
         for provider in providers:
             feedback = ""
             for attempt in range(3):
@@ -162,6 +163,8 @@ class Service:
                     return call(provider, feedback), provider.name
                 except Failed as error:
                     log.error("%s failed: %s", provider.name, error)
+                    failed += 1
+                    denied += error.denied
                     if not error.retry:
                         break
                     self.wait(2**attempt)
@@ -169,6 +172,8 @@ class Service:
                     log.error("%s answer rejected: %s", provider.name, error)
                     rejected = True
                     feedback = f"\n\nYour last answer was rejected: {error}. Follow the rules exactly."
+        if failed and denied == failed and not rejected:
+            raise Problem(503, "The AI service refused this server's key. The site owner needs to replace the key in backend/.env.")
         raise Problem(502, "The AI service gave answers that failed our safety checks, so nothing is shown. Please try again."
                       if rejected else "The AI service is busy or did not answer. Please try again in a few minutes.")
 

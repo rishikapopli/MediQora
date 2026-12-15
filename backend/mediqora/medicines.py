@@ -6,6 +6,7 @@ Nothing here is written by us: every section is label text with a link to the la
 import re
 from difflib import SequenceMatcher
 
+from . import brands
 from .errors import Problem
 from .naming import INDIAN_NAME, ingredients as from_composition, looks_like_composition, plain_name, us_name
 from .sources import Sources
@@ -204,6 +205,14 @@ class Medicines:
                 return self.composition(parts)
         query = clean(query)
         if by == "name":
+            parts = brands.lookup(query)
+            if parts:  # a common Indian brand: look up what it usually contains, and say that this is only usual
+                out = self.composition(parts)
+                for r in out["results"]:
+                    r["note"] = f"{query} usually contains this. Check the composition printed on your strip."
+                out["brand"] = query
+                out["source"] = "Common brand list written by MediQora (not an official source), then RxNorm, US National Library of Medicine"
+                return out
             found = self.identify(query)
             results = []
             if found:

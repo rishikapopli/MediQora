@@ -162,7 +162,7 @@ def test_speech_file_and_reference_endpoints(setup):
 def test_without_a_key_the_app_says_so(setup):
     client = signed_in(setup)
     report = add(client, pdf("14/11/2026", "6.80", "22"))["id"]
-    assert client("GET", "/api/status")[1] == {"text": [], "voice": False}
+    assert client("GET", "/api/status")[1] == {"text": [], "voice": False, "sms": "console", "email": "off"}
     status, out = client("POST", f"/api/reports/{report}/interpret", {"allow_ai": True})
     assert status == 503 and "GEMINI_API_KEY" in out["error"]
 

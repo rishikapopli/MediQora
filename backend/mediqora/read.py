@@ -49,13 +49,44 @@ def _clean(image: Image.Image) -> Image.Image:
     flat = np.clip(np.asarray(gray, float) / np.maximum(np.asarray(paper, float), 1) * 255, 0, 255)
     flat = ImageOps.autocontrast(Image.fromarray(flat.astype(np.uint8)), cutoff=1)
 
-    # Text rows are sharpest when the page is level, so try small rotations.
+    # Text rows are sharpest when the page is level, so try rotations: wide steps first, then finer ones.
     small = ImageOps.invert(flat).resize((flat.width // 4, flat.height // 4))
-    angle = max(
-        (a / 4 for a in range(-16, 17)),
-        key=lambda a: np.asarray(small.rotate(a), float).sum(axis=1).var(),
-    )
-    return flat.rotate(angle, fillcolor=255, resample=Image.BICUBIC)
+
+    def sharpness(a: float) -> float:
+        return np.asarray(small.rotate(a), float).sum(axis=1).var()
+
+    coarse = max((a / 2 for a in range(-30, 31)), key=sharpness)
+    angle = max((coarse + a / 8 for a in range(-8, 9)), key=sharpness)
+    return flat.rotate(angle, expand=True, fillcolor=255, resample=Image.BICUBIC)
+
+
+def _confident_words(image: Image.Image) -> int:
+    """How many words Tesseract reads with good confidence: a page that is the wrong way up scores near zero."""
+    small = image.copy()
+    small.thumbnail((1400, 1400))
+    data = pytesseract.image_to_data(small, config="--psm 6", output_type=pytesseract.Output.DICT)
+    return sum(1 for word, conf in zip(data["text"], data["conf"]) if len(word.strip()) >= 3 and float(conf) >= 60)
+
+
+def upright(path: Path) -> Path:
+    """A copy of the picture the right way up: phone orientation applied, then sideways or upside-down pages turned.
+
+    The right turn is the one where the most words are read confidently, so this works for any document type.
+    The uploaded original is not changed.
+    """
+    validate(path)
+    with Image.open(path) as opened:
+        image = ImageOps.exif_transpose(opened).convert("RGB")
+    best, best_score = image, _confident_words(image)
+    if best_score < 20:  # reads badly the way it is: try the other three ways up
+        for turn in (90, 180, 270):
+            turned = image.rotate(turn, expand=True)
+            score = _confident_words(turned)
+            if score > best_score * 1.5 and score >= 10:
+                best, best_score = turned, score
+    target = path.with_name(f"{path.stem}-upright.png")
+    best.save(target)
+    return target
 
 
 @lru_cache(maxsize=1)

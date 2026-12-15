@@ -6,7 +6,7 @@ information and research from public sources. The frontend uses it through its `
 
     .venv/bin/python -m mediqora      # http://127.0.0.1:8787, data in backend/var/
 
-There is no SMS sender, so the sign-in code is printed in that terminal.
+Development has no SMS sender, so the sign-in code is printed in that terminal. A real server uses `mediqora.wsgi` and a provider: see [docs/SECURITY.md](../docs/SECURITY.md) and [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
 
 To analyse a report without the server or an account:
 
@@ -49,7 +49,7 @@ number, unit or medical name. These checks catch slips, not every wrong sentence
 | `POST /api/reports/{id}/translate` `{lang, text?, allow_ai}` | translation and plain words, line by line |
 | `POST /api/speech` `{text, allow_ai}` | WAV audio |
 | `GET /api/trends`, `/api/status` | history, whether AI is on |
-| `GET /api/glossary?q&category&type` | word list search (no sign-in needed) |
+| `GET /api/glossary?q&category&type` | word list search |
 | `GET /api/glossary/entry?id=`, `GET /api/glossary/topics?q=` | sourced profile; MedlinePlus topics |
 | `GET /api/medicines?q&by&page`, `GET /api/medicines/{rxcui}` | search by name, class or condition; label profile |
 | `POST /api/interactions` `{medicines, conditions?}` | label-based interaction check |
@@ -72,8 +72,7 @@ are rate limited; cookies are HttpOnly and SameSite=Strict; reports, explanation
 names, numbers and questions are encrypted (AES-256-GCM); every report lookup is
 limited to its owner; AI keys stay on the server.
 
-**Not ready for real people.** Still needed: an SMS provider; HTTPS and a production
-server; the encryption key held outside the data folder; backups; a security review.
+**Not ready for real people.** See the outstanding list in [docs/MEDIQORA_ROADMAP.md](../docs/MEDIQORA_ROADMAP.md).
 Gemini has been tried on made-up data only; the Claude fallback never with the real service.
 Handwriting is not read, and pictures are read in English only.
 

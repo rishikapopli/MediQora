@@ -22,11 +22,12 @@ COOKIE = "mq_session"
 
 
 class Api:
-    def __init__(self, store: Store, deliver, origins: tuple[str, ...], secure_cookie: bool = True, service: ai.Service | None = None, sources: Sources | None = None):
+    def __init__(self, store: Store, deliver, origins: tuple[str, ...], secure_cookie: bool = True, service: ai.Service | None = None, sources: Sources | None = None, sms_live: bool = False, deliver_email=None, email_live: bool = False):
         self.ai = service or ai.Service()
         sources = sources or Sources(store)
         self.words, self.drugs, self.research = Glossary(sources), Medicines(sources), Research(sources)
-        self.store, self.deliver, self.origins, self.secure = store, deliver, origins, secure_cookie
+        self.store, self.deliver, self.origins, self.secure, self.sms_live = store, deliver, origins, secure_cookie, sms_live
+        self.deliver_email, self.email_live = deliver_email, email_live
         self.routes = [
             (method, re.compile(pattern), handler)
             for method, pattern, handler in (
@@ -154,15 +155,29 @@ class Api:
 
     def public_profile(self, user_id: int) -> dict:
         profile = self.profile(user_id)
-        return {"name": profile["name"], "lang": profile["lang"], "phone": "+91 ••••• ••" + profile["phone"][-3:]}
+        kind = "email" if "email" in profile else "phone"
+        # `phone` keeps its old meaning for the screens that read it; `contact` is whichever was used to sign in.
+        return {"name": profile["name"], "lang": profile["lang"], "via": kind, "contact": auth.mask(kind, profile[kind]),
+                "phone": auth.mask("phone", profile["phone"]) if kind == "phone" else "",
+                "mobile": auth.mask("phone", profile["mobile"]) if "mobile" in profile else "", "mobile_verified": kind == "phone"}
 
     # --- routes
     def health(self, environ, headers):
+        """For a load balancer or uptime monitor: answers only if the database is readable."""
+        try:
+            with self.store.db() as db:
+                db.execute("SELECT 1").fetchone()
+        except Exception:
+            raise Problem(503, "The database is not available.")
         return {"ok": True}
 
     def code(self, environ, headers):
         body = self.json_body(environ)
-        auth.send_code(self.store, body.get("phone"), environ.get("REMOTE_ADDR", ""), self.deliver)
+        kind, _ = auth.who(body)
+        deliver = self.deliver_email if kind == "email" else self.deliver
+        if deliver is None:
+            raise Problem(400, "Signing in with an email address is not set up here." if kind == "email" else "Signing in with a mobile number is not set up here.")
+        auth.send_code(self.store, body, environ.get("REMOTE_ADDR", ""), deliver)
         return {"sent": True}
 
     def verify(self, environ, headers):
@@ -184,6 +199,8 @@ class Api:
         body, profile = self.json_body(environ), self.profile(user_id)
         if "name" in body:
             profile["name"] = auth.clean_name(body["name"])
+        if "mobile" in body and "email" in profile:  # a record only: it is not verified and signs nobody in
+            profile["mobile"] = auth._mobile(body["mobile"])
         if "lang" in body:
             if body["lang"] not in auth.LANGS:
                 raise Problem(400, "Unsupported language.")
@@ -270,10 +287,16 @@ class Api:
         return report, analyse.analyse(report, earlier)
 
     def analysis(self, environ, headers, report_id):
-        return self.analysed(self.user(environ), report_id)[1]
+        report, found = self.analysed(self.user(environ), report_id)
+        lang = self.params(environ).get("lang", "en")
+        if lang in ("hi", "pa"):  # the questions only; the figures are the same in every language
+            found = {**found, "questions": analyse.questions(found["results"], lang), "note": analyse.NOTES[lang]}
+        return found
 
     def status(self, environ, headers):
-        return self.ai.status()
+        # `sms` tells the sign-in screen whether a text message is really sent or the code is printed for a developer.
+        return {**self.ai.status(), "sms": "off" if self.deliver is None else "live" if self.sms_live else "console",
+                "email": "off" if self.deliver_email is None else "live" if self.email_live else "console"}
 
     def params(self, environ) -> dict:
         return {k: v[0] for k, v in parse_qs(environ.get("QUERY_STRING", "")).items()}
@@ -289,6 +312,7 @@ class Api:
         return int(params["page"]) if params.get("page", "").isdigit() else 1
 
     def glossary(self, environ, headers):
+        self.user(environ)  # the word list is local, but like everything else it is for signed-in people
         q = self.params(environ)
         return glossary.search(q.get("q", ""), q.get("category", ""), q.get("type", ""))
 
@@ -457,7 +481,9 @@ class Api:
         return "audio/wav", self.ai.speak(translate.preview(text, self.profile(user_id)["name"]))
 
     def trends(self, environ, headers):
-        return {"tests": analyse.history(reports.all_for(self.store, self.user(environ)))}
+        every = reports.all_for(self.store, self.user(environ))
+        tests = analyse.history(every)
+        return {"tests": tests, "summary": analyse.history_summary(every, tests)}
 
     def delete_report(self, environ, headers, report_id):
         reports.delete(self.store, self.user(environ), report_id)
