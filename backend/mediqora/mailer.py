@@ -42,6 +42,7 @@ def message(sender: str, address: str, code: str) -> EmailMessage:
 def smtp(host: str, port: int, user: str, password: str, sender: str, connect=None):
     def deliver(address: str, code: str) -> None:
         context = ssl.create_default_context()
+        stage = "connect"
         try:
             if connect is not None:
                 server = connect()
@@ -49,12 +50,16 @@ def smtp(host: str, port: int, user: str, password: str, sender: str, connect=No
                 server = smtplib.SMTP_SSL(host, port, timeout=15, context=context)
             else:
                 server = smtplib.SMTP(host, port, timeout=15)
+                stage = "starttls"
                 server.starttls(context=context)
             with server:
+                stage = "login"
                 server.login(user, password)
+                stage = "send"
                 server.send_message(message(sender, address, code))
         except (smtplib.SMTPException, OSError) as error:
-            log.error("email failed: %s", type(error).__name__)  # never the address or the code
+            # The kind of error, the step and the server's numeric reply: never the address, the code or the password.
+            log.error("email failed at %s: %s %s", stage, type(error).__name__, getattr(error, "smtp_code", ""))
             raise Problem(503, "We could not send the code just now. Please try again.")
 
     return deliver
