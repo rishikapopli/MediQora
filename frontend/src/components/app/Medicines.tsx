@@ -1,10 +1,11 @@
 /* MediDrug: search and profiles. Every line of medicine information is quoted from a source. */
 import { Search } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { type Found, type Lang, type Medicine, type Saved } from '../../api'
+import { LANGS, type Found, type Lang, type Medicine, type Saved } from '../../api'
 import type { ViewProps } from './Dashboard'
 import { Interactions } from './Interactions'
-import { Explain, Loading, note, Out, PlainWords, Save, Source, useLoad } from './lib'
+import { Chips, Explain, Loading, note, Out, PlainWords, Save, Source, useAi, useLoad } from './lib'
+import { Listen } from './Listen'
 import { Title } from './parts'
 import { Research } from './Research'
 
@@ -106,6 +107,7 @@ function Profile({ rxcui, person, setPerson }: ViewProps & { rxcui: string }) {
     setSeen(true)
     note('viewed', drugLink(rxcui), m.name, 'medicine')
   }
+  const ai = useAi()
   const lang: Lang = person.lang
   const title = m && (m.indian_name ?? m.name)
   const question = m && `Can you tell me about ${title}, and whether it matters for me?`
@@ -124,13 +126,17 @@ function Profile({ rxcui, person, setPerson }: ViewProps & { rxcui: string }) {
           <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
             <article className="rounded-3xl bg-card p-6 shadow-lift">
               {!m.sections.length && <p>No US label was found for this name, so no medicine information is shown. If this is an Indian brand, search the active ingredient printed on the pack.</p>}
-              {m.sections.length > 0 && <Explain kind="medicine" target={rxcui} start={lang} />}
+              {m.sections.length > 0 && (
+                <div className="mb-3"><Chips label="Language" value={lang} options={LANGS.map((l) => [l.id, l.label])} onPick={(v) => setPerson((p) => ({ ...p, lang: v as Lang }))} /></div>
+              )}
+              {m.sections.length > 0 && <Explain key={lang} kind="medicine" target={rxcui} start={lang} />}
               {m.sections.map((s) => (
                 <details key={s.key} open={s.key === 'uses' || s.key === 'boxed'} className={`border-b border-rule ${s.key === 'boxed' ? 'rounded-2xl bg-blush px-4' : ''}`}>
                   <summary className="cursor-pointer py-3 font-serif text-2xl">{s.heading}</summary>
                   <div className="pb-4">
                     <p lang="en" className="leading-relaxed whitespace-pre-wrap">{s.text}{s.cut && '… (continued on the label)'}</p>
-                    <PlainWords start={lang} names={[...m.ingredients, m.name]} text={s.text} />
+                    <div className="mt-2"><Listen text={`${s.heading}. ${s.text}`} lang="en" ai={ai} /></div>
+                    <PlainWords key={lang} start={lang} names={[...m.ingredients, m.name]} text={s.text} />
                   </div>
                 </details>
               ))}
