@@ -41,13 +41,12 @@ test('theme: follows the system, then remembers a manual choice', async ({ brows
   await context.close()
 })
 
-test('log in with a code and reach the dashboard', async ({ page }) => {
+test('log in with email and password and reach the dashboard', async ({ page }) => {
   await stubBackend(page)
   await page.goto('/#/login')
   await page.getByLabel('Email address').fill('asha@example.com')
-  await page.getByRole('button', { name: 'Send code' }).click()
-  await page.getByLabel('Six-digit code').fill('123456')
-  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.getByLabel('Password').fill('correct horse 9')
+  await page.getByRole('button', { name: 'Log in' }).click()
   await expect(page.getByRole('heading', { name: /Hello, Asha/ })).toBeVisible()
   await page.getByRole('link', { name: 'Glossary' }).first().click()
   await expect(page.getByRole('heading', { name: 'MediGlossary' })).toBeVisible()
@@ -57,6 +56,7 @@ test('an invalid email address is refused before any request is made', async ({ 
   await stubBackend(page)
   await page.goto('/#/login')
   await page.getByLabel('Email address').fill('12345')
-  await page.getByRole('button', { name: 'Send code' }).click()
+  await page.getByLabel('Password').fill('x')
+  await page.getByRole('button', { name: 'Log in' }).click()
   await expect(page.getByText('Enter a valid email address.')).toBeVisible()
 })

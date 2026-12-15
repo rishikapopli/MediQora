@@ -12,6 +12,7 @@ export async function stubBackend(page: Page, signedIn = false) {
     const url = new URL(route.request().url())
     const key = `${route.request().method()} ${url.pathname.replace(/^\/api/, '')}`
     if (key === 'GET /me') return route.fulfill(session ? json(me) : json({ error: 'Please log in.' }, 401))
+    if (key === 'POST /auth/login' || key === 'POST /auth/signup') { session = true; return route.fulfill(json(me)) }
     if (key === 'POST /auth/code') return route.fulfill(json({ sent: true }))
     if (key === 'POST /auth/verify') { session = true; return route.fulfill(json(me)) }
     if (key === 'POST /auth/logout') { session = false; return route.fulfill(json({ ok: true })) }

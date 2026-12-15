@@ -1,9 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react'
-import { api, type AiStatus } from '../../api'
 
 export const isMobile = (v: string) => /^[6-9]\d{9}$/.test(v)
 export const isEmail = (v: string) => v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+export const PASSWORD_MIN = 8
 export const digits = (v: string, max: number) => v.replace(/\D/g, '').slice(0, max)
 
 export function Heading({ title, children }: { title: string; children: ReactNode }) {
@@ -39,16 +39,18 @@ export function Submit({ children }: { children: ReactNode }) {
   )
 }
 
-export type Way = 'phone' | 'email'
-
-/* Which ways in this server offers. Until it answers, only the mobile number is shown (the original way). */
-export function useWays(): Way[] {
-  const [ways, setWays] = useState<Way[]>(['phone'])
-  useEffect(() => void api<AiStatus>('/status').then((s) => {
-    const on: Way[] = []
-    if (s.sms !== 'off') on.push('phone')
-    if (s.email && s.email !== 'off') on.push('email')
-    setWays(on.length ? on : ['phone'])
-  }, () => {}), [])
-  return ways
+/* A password box with a button to show what was typed. */
+export function PasswordField({ label, error, ...input }: { label: string; error?: string } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+  const [shown, setShown] = useState(false)
+  const id = useId()
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm font-semibold">{label}</label>
+      <div className={`mt-2 flex items-center rounded-2xl border bg-card focus-within:border-plum focus-within:ring-2 focus-within:ring-accent ${error ? 'border-emph' : 'border-rule'}`}>
+        <input id={id} type={shown ? 'text' : 'password'} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} className="min-h-14 w-full min-w-0 bg-transparent px-4 text-lg outline-none" {...input} />
+        <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)} className="mr-2 min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold text-soft hover:text-plum">{shown ? 'Hide' : 'Show'}</button>
+      </div>
+      {error && <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-semibold text-emph">{error}</p>}
+    </div>
+  )
 }
