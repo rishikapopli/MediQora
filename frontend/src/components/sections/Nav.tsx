@@ -1,6 +1,7 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Logo } from '../brand/Logo'
+import { ThemeToggle } from '../ui/ThemeToggle'
 
 export const LINKS = [
   { label: 'Product', href: '#product' },
@@ -36,7 +37,8 @@ export function Nav() {
         <ul className="hidden items-center gap-9 text-sm lg:flex">
           {LINKS.map((l) => <li key={l.label}>{item(l, 'py-2 text-plum/80 decoration-coral-deep decoration-2 underline-offset-8 hover:text-plum hover:underline')}</li>)}
         </ul>
-        <div className="flex items-center gap-2 sm:gap-6">
+        <div className="flex items-center gap-1 sm:gap-4">
+          <ThemeToggle className="hover:bg-plum/10" />
           <a href="#/login" className="hidden min-h-11 items-center text-sm font-semibold hover:underline sm:flex">Log in</a>
           <a href="#/start" className="inline-flex min-h-11 items-center rounded-full border border-plum px-5 text-sm font-semibold whitespace-nowrap hover:bg-plum hover:text-porcelain">Get started</a>
           <button type="button" className="grid h-11 w-11 place-items-center lg:hidden" aria-expanded={menu} aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu(!menu)}>

@@ -8,7 +8,7 @@ export function Patients() {
   const [picked, setPicked] = useState<number[]>([0, 1])
   const toggle = (i: number) => setPicked((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i].sort()))
   return (
-    <section id="patients" className="bg-[#f6d8c9] py-16 lg:py-24">
+    <section id="patients" className="bg-peach py-16 lg:py-24">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-8">
         <div>

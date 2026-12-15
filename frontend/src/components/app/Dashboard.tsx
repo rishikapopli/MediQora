@@ -9,6 +9,7 @@ import { MyReports, MyTrends } from './Mine'
 import { Questions } from './Questions'
 import { Saved } from './Saved'
 import { Settings } from './Settings'
+import { ThemeToggle } from '../ui/ThemeToggle'
 
 export type Person = { name: string; lang: Lang; own: string[] }
 export type ViewProps = { person: Person; setPerson: Dispatch<SetStateAction<Person>> }
@@ -46,7 +47,8 @@ export function Dashboard({ view, me, onSignOut, notice, ...props }: ViewProps &
             </a>
           ))}
         </nav>
-        <a href="#top" className="mt-auto flex min-h-12 items-center gap-3 rounded-full px-5 text-sm text-lavender hover:bg-porcelain/10"><LogOut size={17} aria-hidden /> Back to website</a>
+        <ThemeToggle label className="mt-auto !justify-start text-sm text-lavender hover:bg-porcelain/10" />
+        <a href="#top" className="flex min-h-12 items-center gap-3 rounded-full px-5 text-sm text-lavender hover:bg-porcelain/10"><LogOut size={17} aria-hidden /> Back to website</a>
       </aside>
 
       <div className="min-w-0 pb-24 lg:pb-0">
@@ -56,7 +58,8 @@ export function Dashboard({ view, me, onSignOut, notice, ...props }: ViewProps &
             {NAV.filter((n) => TOP.includes(n.view)).map(({ view: v, href, label, Icon }) => (
               <a key={v} href={href} aria-label={label} aria-current={view === v ? 'page' : undefined} className={`grid h-11 w-11 place-items-center rounded-full ${view === v ? 'bg-blush' : ''}`}><Icon size={20} aria-hidden /></a>
             ))}
-            <a href="#top" className="ml-2 text-sm font-semibold underline underline-offset-4">Leave</a>
+            <ThemeToggle />
+            <a href="#top" className="ml-1 text-sm font-semibold underline underline-offset-4">Leave</a>
           </span>
         </header>
         <p className="bg-blush px-5 py-2 text-center text-xs font-semibold lg:px-8">Early version on this computer. Always check numbers against your paper report.</p>

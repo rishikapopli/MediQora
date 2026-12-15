@@ -18,6 +18,7 @@
   --color-blush: #fadbce;
   --color-emph: #a14529; /* coral dark enough to read on light paper */
   --color-porcelain: #f7f0e8;
+  --color-peach: #f6d8c9;
   --color-card: #fffaf5;
   --color-oat: #f3e9d9;
   --color-clay: #d9b8a6;
@@ -52,6 +53,51 @@
   }
 }
 
+
+/* Dark mode: the same tokens with night values. Dark panels (.on-dark) keep their own palette so they stay plum. */
+:root { color-scheme: light; }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-plum: #efe6f2;
+  --color-plum-soft: #d8c9e5;
+  --color-porcelain: #170f1e;
+  --color-peach: #2a1d34;
+  --color-card: #231a2c;
+  --color-oat: #2b2035;
+  --color-blush: #402634;
+  --color-lavender: #44345a;
+  --color-lilac: #2d2240;
+  --color-emph: #f0a78f;
+  --color-rule: #3b2f46;
+  --color-soft: #cfc4d6;
+  --color-muted: #a99db4;
+  --color-accent: #c9a8ec;
+  --shadow-lift: 0 2px 2px rgb(0 0 0 / 0.25), 0 30px 60px -28px rgb(0 0 0 / 0.8);
+  --petal-dark: #d8c9e5;
+  --petal-light: #8a6e9e;
+}
+:root[data-theme='dark'] .on-dark {
+  --color-plum: #30243b;
+  --color-plum-soft: #493859;
+  --color-porcelain: #f7f0e8;
+  --color-peach: #f6d8c9;
+  --color-card: #fffaf5;
+  --color-oat: #f3e9d9;
+  --color-blush: #fadbce;
+  --color-lavender: #d8c9e5;
+  --color-lilac: #ebe3f1;
+  --color-emph: #a14529;
+  --color-rule: #e0d3c8;
+  --color-soft: #53465c;
+  --color-muted: #6f6175;
+  --color-accent: #6d4a8c;
+  --shadow-lift: 0 2px 2px rgb(36 26 45 / 0.05), 0 30px 60px -28px rgb(36 26 45 / 0.45);
+  --petal-dark: #8a6e9e;
+  --petal-light: #d8c9e5;
+}
+:root[data-theme='dark'] .hero-wall { background: radial-gradient(46rem 34rem at 6% 0%, #2a1d34, transparent 72%), linear-gradient(160deg, #241a2d, #2e2038); }
+:root[data-theme='dark'] .paper { opacity: 0.5; }
+
 @layer components {
   .wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.5vw, 3rem); }
   .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-muted); }
@@ -68,6 +114,28 @@
   .fade-in { animation: fade-in .5s ease both; }
   /* Paper tooth, drawn by the browser: no image download. */
   .paper { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .19 0 0 0 0 .14 0 0 0 0 .23 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+}
+
+@media print {
+  :root[data-theme='dark'] {
+    --color-plum: #30243b;
+    --color-plum-soft: #493859;
+    --color-porcelain: #f7f0e8;
+    --color-peach: #f6d8c9;
+    --color-card: #fffaf5;
+    --color-oat: #f3e9d9;
+    --color-blush: #fadbce;
+    --color-lavender: #d8c9e5;
+    --color-lilac: #ebe3f1;
+    --color-emph: #a14529;
+    --color-rule: #e0d3c8;
+    --color-soft: #53465c;
+    --color-muted: #6f6175;
+    --color-accent: #6d4a8c;
+    --shadow-lift: 0 2px 2px rgb(36 26 45 / 0.05), 0 30px 60px -28px rgb(36 26 45 / 0.45);
+    --petal-dark: #8a6e9e;
+    --petal-light: #d8c9e5;
+  }
 }
 
 /* "Print this guide" puts only the visit guide on paper. */
