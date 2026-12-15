@@ -45,7 +45,7 @@ function Find({ start }: { start: string }) {
   return (
     <>
       <Title note="Find a medicine, then read what its official label says.">MediDrug</Title>
-      <p className="mb-5 rounded-2xl bg-blush px-5 py-3 text-sm"><strong>Indian brand name? Type the composition printed on the strip</strong> (the “IP” line). Brand names are not recognised. Information comes from US sources and is not advice about your medicine or dose. In an emergency, dial 112.</p>
+      <p className="mb-5 rounded-2xl bg-blush px-5 py-3 text-sm"><strong>Indian brand name? Type the composition printed on the strip</strong> (the “IP” line). A short list of very common Indian brands (such as Dolo or Crocin) is recognised and shown as “usually contains”; other brand names are not. Information comes from US sources and is not advice about your medicine or dose. In an emergency, dial 112.</p>
       <form className="mb-5 flex max-w-3xl flex-wrap gap-2" onSubmit={(e: FormEvent) => (e.preventDefault(), search(draft))}>
         <select aria-label="Search by" value={by} onChange={(e) => setBy(e.target.value)} className="min-h-14 rounded-full border border-rule bg-card px-4 text-sm">
           <option value="name">Name or composition</option>
@@ -70,7 +70,7 @@ function Find({ start }: { start: string }) {
       {!!data?.missed?.length && <p role="alert" className="mb-3 rounded-2xl bg-blush px-5 py-3">Not recognised from your composition: <strong>{data.missed.join(', ')}</strong>. It may be sold in India but not listed in these US sources.</p>}
       {data && !data.results.length && !data.missed?.length && (
         <p className="rounded-3xl bg-card p-7">
-          Nothing matched “{asked.q}” exactly.{asked.by === 'name' && ' Brand names such as the one on the front of a strip are not recognised: type the ingredient from the “IP” line.'}
+          Nothing matched “{asked.q}” exactly.{asked.by === 'name' && ' This brand is not on our short list of common Indian brands: type the ingredient from the “IP” line.'}
           {data.suggestions.length > 0 && <> Did you mean {data.suggestions.map((s) => <button key={s} type="button" onClick={() => search(s)} className="mx-1 font-semibold underline underline-offset-4">{s}</button>)}? Check the spelling on the pack before choosing: similar names can be very different medicines.</>}
         </p>
       )}

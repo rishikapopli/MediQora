@@ -29,7 +29,7 @@ const TOP = ['trends', 'saved', 'settings']
 
 export function Dashboard({ view, me, onSignOut, notice, ...props }: ViewProps & { view: Route; me: Me; onSignOut: () => void; notice: string }) {
   const screen =
-    view === 'trends' ? <MyTrends /> :
+    view === 'trends' ? <MyTrends lang={props.person.lang} /> :
     view === 'medicines' ? <Medicines {...props} /> :
     view === 'glossary' ? <Glossary {...props} /> :
     view === 'saved' ? <Saved /> :
@@ -52,14 +52,14 @@ export function Dashboard({ view, me, onSignOut, notice, ...props }: ViewProps &
       </aside>
 
       <div className="min-w-0 pb-24 lg:pb-0">
-        <header className="flex h-16 items-center justify-between px-5 lg:hidden">
-          <a href="#top" aria-label="MediQora home"><Logo /></a>
-          <span className="flex items-center gap-1">
+        <header className="flex h-16 items-center justify-between gap-1 px-3 min-[400px]:px-5 lg:hidden">
+          <a href="#top" aria-label="MediQora home" className="max-[399px]:[&_svg[role=img]]:hidden"><Logo /></a>
+          <span className="flex shrink-0 items-center">
             {NAV.filter((n) => TOP.includes(n.view)).map(({ view: v, href, label, Icon }) => (
-              <a key={v} href={href} aria-label={label} aria-current={view === v ? 'page' : undefined} className={`grid h-11 w-11 place-items-center rounded-full ${view === v ? 'bg-blush' : ''}`}><Icon size={20} aria-hidden /></a>
+              <a key={v} href={href} aria-label={label} aria-current={view === v ? 'page' : undefined} className={`grid h-10 w-10 place-items-center rounded-full min-[400px]:h-11 min-[400px]:w-11 ${view === v ? 'bg-blush' : ''}`}><Icon size={20} aria-hidden /></a>
             ))}
             <ThemeToggle />
-            <a href="#top" className="ml-1 text-sm font-semibold underline underline-offset-4">Leave</a>
+            <a href="#top" className="ml-0.5 px-1 text-sm font-semibold underline underline-offset-4 min-[400px]:ml-1">Leave</a>
           </span>
         </header>
         <p className="bg-blush px-5 py-2 text-center text-xs font-semibold lg:px-8">Early version on this computer. Always check numbers against your paper report.</p>

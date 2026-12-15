@@ -31,7 +31,7 @@ export function Settings({ person, setPerson, me, onSignOut }: ViewProps & { me:
           <section className="rounded-3xl bg-card p-6 sm:p-7">
             <h2 className="text-3xl">Your details</h2>
             <dl className="mt-3">
-              {[['Name', person.name], ['Mobile', me.phone]].map(([k, v]) => (
+              {[['Name', person.name], [me.via === 'email' ? 'Email' : 'Mobile', me.contact ?? me.phone], ...(me.via === 'email' && me.mobile ? [['Mobile', me.mobile]] : [])].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 border-b border-rule py-3">
                   <dt className="text-muted">{k}</dt>
                   <dd className="tnum font-semibold">{v}</dd>

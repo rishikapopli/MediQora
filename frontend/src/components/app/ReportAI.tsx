@@ -11,10 +11,10 @@ function Answered({ answer, ai }: { answer: ReportAnswer; ai?: AiStatus }) {
       {answer.urgent.length > 0 && <p role="alert" className="rounded-2xl bg-blush px-4 py-3 font-semibold" lang="en">Please contact a doctor promptly about: {answer.urgent.join(', ')}. In an emergency dial 112.</p>}
       {answer.enough !== 'yes' && <p className="rounded-2xl bg-oat px-4 py-2 text-sm font-semibold" lang="en">{answer.enough === 'partly' ? 'The sources answer only part of this.' : 'The sources found do not answer this.'}</p>}
       {answer.points.map((p, i) => (
-        <div key={i}>
-          <h3 className="font-serif text-2xl">{p.heading}</h3>
-          <p className="leading-relaxed">{p.text} <span className="text-xs font-semibold text-muted">[{p.sources.map((s) => (s === 'R' ? 'your report' : s)).join(', ')}]</span></p>
-        </div>
+        <details key={i} open={i === 0} className="border-t border-rule first:border-0">
+          <summary className="cursor-pointer py-2 font-serif text-2xl">{p.heading}</summary>
+          <p className="pb-2 leading-relaxed">{p.text} <span className="text-xs font-semibold text-muted">[{p.sources.map((s) => (s === 'R' ? 'your report' : s)).join(', ')}]</span></p>
+        </details>
       ))}
       {answer.points.length > 0 && <Listen text={answer.points.map((p) => `${p.heading}. ${p.text}`).join(' ')} lang={answer.lang} ai={ai} />}
       {answer.not_covered.length > 0 && <div className="rounded-2xl bg-oat p-4 text-sm"><p className="font-semibold">Not covered or uncertain</p><ul className="list-disc pl-5">{answer.not_covered.map((n) => <li key={n}>{n}</li>)}</ul></div>}

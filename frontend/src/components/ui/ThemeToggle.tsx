@@ -7,7 +7,7 @@ export function ThemeToggle({ label, className = '' }: { label?: boolean; classN
   const next = theme === 'dark' ? 'light' : 'dark'
   const Icon = next === 'dark' ? Moon : Sun
   return (
-    <button type="button" onClick={toggle} aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`} className={`inline-flex min-h-11 items-center justify-center gap-3 rounded-full ${label ? 'px-5' : 'w-11'} ${className}`}>
+    <button type="button" onClick={toggle} aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`} className={`inline-flex min-h-11 items-center justify-center gap-3 rounded-full ${label ? 'px-5' : 'w-10 min-[400px]:w-11'} ${className}`}>
       <Icon size={label ? 17 : 20} aria-hidden />
       {label && <span>{next === 'dark' ? 'Dark mode' : 'Light mode'}</span>}
     </button>

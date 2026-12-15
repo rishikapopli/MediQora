@@ -1,7 +1,9 @@
 import { ArrowRight } from 'lucide-react'
-import { useEffect, useId, useRef, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react'
+import { api, type AiStatus } from '../../api'
 
 export const isMobile = (v: string) => /^[6-9]\d{9}$/.test(v)
+export const isEmail = (v: string) => v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
 export const digits = (v: string, max: number) => v.replace(/\D/g, '').slice(0, max)
 
 export function Heading({ title, children }: { title: string; children: ReactNode }) {
@@ -35,4 +37,18 @@ export function Submit({ children }: { children: ReactNode }) {
       {children} <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
     </button>
   )
+}
+
+export type Way = 'phone' | 'email'
+
+/* Which ways in this server offers. Until it answers, only the mobile number is shown (the original way). */
+export function useWays(): Way[] {
+  const [ways, setWays] = useState<Way[]>(['phone'])
+  useEffect(() => void api<AiStatus>('/status').then((s) => {
+    const on: Way[] = []
+    if (s.sms !== 'off') on.push('phone')
+    if (s.email && s.email !== 'off') on.push('email')
+    setWays(on.length ? on : ['phone'])
+  }, () => {}), [])
+  return ways
 }

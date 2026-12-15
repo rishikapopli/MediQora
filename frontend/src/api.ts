@@ -5,7 +5,7 @@ export const LANGS: { id: Lang; label: string; voice: string }[] = [
   { id: 'hi', label: 'हिन्दी', voice: 'hi-IN' },
   { id: 'pa', label: 'ਪੰਜਾਬੀ', voice: 'pa-IN' },
 ]
-export type Me = { name: string; lang: Lang; phone: string }
+export type Me = { name: string; lang: Lang; phone: string; via?: 'phone' | 'email'; contact?: string; mobile?: string; mobile_verified?: boolean }
 export type Status = 'low' | 'high' | 'in_range' | 'no_range' | 'check'
 export type DocType = 'blood' | 'prescription' | 'note' | 'other'
 export type Card = {
@@ -20,14 +20,15 @@ export type Report = {
   ai: Record<string, unknown>
 }
 export type Result = {
-  test: string; value: number; unit: string | null; low: number | null; high: number | null; status: Status; urgent: boolean
+  test: string; value: number; unit: string | null; low: number | null; high: number | null; status: Status; urgent: boolean; review: string[]; confirmed: boolean
   change: { previous: number; difference: number; direction: 'up' | 'down' | 'same'; trend: 'improving' | 'worsening' | 'stable' | 'not_judged' } | null
   related: { test: string; value: number; unit: string | null; status: Status }[]
   not_on_report: string[]
 }
 export type Analysis = { results: Result[]; counts: Record<Status, number>; questions: string[]; note: string }
-export type Trends = { tests: Record<string, { date: string; value: number; unit: string | null; status: Status }[]> }
-export type AiStatus = { text: string[]; voice: boolean }
+export type TrendPoint = { date: string; value: number; unit: string | null; status: Status; low?: number | null; high?: number | null }
+export type Trends = { tests: Record<string, TrendPoint[]>; summary?: { reports: number; dated: number; undated: number; tracked: number; outside: number } }
+export type AiStatus = { text: string[]; voice: boolean; sms?: 'console' | 'live' | 'off'; email?: 'console' | 'live' | 'off' }
 export type Term = {
   id: string; term: string; full: string; aka: string[]; type: string; category: string; say: string
   hi: string; pa: string; meaning: Record<Lang, string>
