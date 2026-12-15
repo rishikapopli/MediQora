@@ -22,18 +22,20 @@ COOKIE = "mq_session"
 
 
 class Api:
-    def __init__(self, store: Store, deliver, origins: tuple[str, ...], secure_cookie: bool = True, service: ai.Service | None = None, sources: Sources | None = None, sms_live: bool = False, deliver_email=None, email_live: bool = False):
+    def __init__(self, store: Store, deliver, origins: tuple[str, ...], secure_cookie: bool = True, service: ai.Service | None = None, sources: Sources | None = None, sms_live: bool = False):
         self.ai = service or ai.Service()
         sources = sources or Sources(store)
         self.words, self.drugs, self.research = Glossary(sources), Medicines(sources), Research(sources)
         self.store, self.deliver, self.origins, self.secure, self.sms_live = store, deliver, origins, secure_cookie, sms_live
-        self.deliver_email, self.email_live = deliver_email, email_live
         self.routes = [
             (method, re.compile(pattern), handler)
             for method, pattern, handler in (
                 ("GET", r"/api/health", self.health),
                 ("POST", r"/api/auth/code", self.code),
                 ("POST", r"/api/auth/verify", self.verify),
+                ("POST", r"/api/auth/signup", self.signup),
+                ("POST", r"/api/auth/login", self.login),
+                ("POST", r"/api/me/password", self.password),
                 ("POST", r"/api/auth/logout", self.logout),
                 ("GET", r"/api/me", self.me),
                 ("PATCH", r"/api/me", self.update_me),
@@ -156,10 +158,10 @@ class Api:
     def public_profile(self, user_id: int) -> dict:
         profile = self.profile(user_id)
         kind = "email" if "email" in profile else "phone"
-        # `phone` keeps its old meaning for the screens that read it; `contact` is whichever was used to sign in.
+        # `phone` keeps its old meaning for the screens that read it; `contact` is whichever the account was made with.
         return {"name": profile["name"], "lang": profile["lang"], "via": kind, "contact": auth.mask(kind, profile[kind]),
                 "phone": auth.mask("phone", profile["phone"]) if kind == "phone" else "",
-                "mobile": auth.mask("phone", profile["mobile"]) if "mobile" in profile else "", "mobile_verified": kind == "phone"}
+                "mobile": auth.mask("phone", profile["mobile"]) if "mobile" in profile else ""}
 
     # --- routes
     def health(self, environ, headers):
@@ -173,17 +175,34 @@ class Api:
 
     def code(self, environ, headers):
         body = self.json_body(environ)
-        kind, _ = auth.who(body)
-        deliver = self.deliver_email if kind == "email" else self.deliver
-        if deliver is None:
-            raise Problem(400, "Signing in with an email address is not set up here." if kind == "email" else "Signing in with a mobile number is not set up here.")
-        auth.send_code(self.store, body, environ.get("REMOTE_ADDR", ""), deliver)
+        if self.deliver is None:
+            raise Problem(400, "Signing in with a code is not set up here.")
+        auth.send_code(self.store, body, environ.get("REMOTE_ADDR", ""), self.deliver)
         return {"sent": True}
 
     def verify(self, environ, headers):
         token, user_id = auth.verify(self.store, self.json_body(environ), environ.get("REMOTE_ADDR", ""))
         headers.append(self.cookie(token, auth.SESSION_LIFE))
         return self.public_profile(user_id)
+
+    def signup(self, environ, headers):
+        token, user_id = auth.signup(self.store, self.json_body(environ), environ.get("REMOTE_ADDR", ""))
+        headers.append(self.cookie(token, auth.SESSION_LIFE))
+        return self.public_profile(user_id)
+
+    def login(self, environ, headers):
+        token, user_id = auth.login(self.store, self.json_body(environ), environ.get("REMOTE_ADDR", ""))
+        headers.append(self.cookie(token, auth.SESSION_LIFE))
+        return self.public_profile(user_id)
+
+    def password(self, environ, headers):
+        user_id = self.user(environ)
+        body = self.json_body(environ)
+        if not self.store.allow(f"pw:{user_id}", 10, 900):
+            raise Problem(429, "Too many attempts. Please wait a few minutes and try again.")
+        auth.change_password(self.store, user_id, body.get("current"), body.get("new"))
+        headers.append(self.cookie(auth.start_session_for(self.store, user_id), auth.SESSION_LIFE))
+        return {"changed": True}
 
     def logout(self, environ, headers):
         self.user(environ)
@@ -199,7 +218,7 @@ class Api:
         body, profile = self.json_body(environ), self.profile(user_id)
         if "name" in body:
             profile["name"] = auth.clean_name(body["name"])
-        if "mobile" in body and "email" in profile:  # a record only: it is not verified and signs nobody in
+        if "mobile" in body and "email" in profile:  # a record only: it signs nobody in
             profile["mobile"] = auth._mobile(body["mobile"])
         if "lang" in body:
             if body["lang"] not in auth.LANGS:
@@ -243,7 +262,7 @@ class Api:
 
     def export(self, environ, headers):
         user_id = self.user(environ)
-        profile = self.profile(user_id)
+        profile = {k: v for k, v in self.profile(user_id).items() if k != "pw"}  # never the password hash
         return {"profile": profile, "questions": self.stored_questions(user_id), "reports": reports.all_for(self.store, user_id),
                 "library": {kind: library.items(self.store, user_id, kind) for kind in library.KINDS}}
 
@@ -295,8 +314,7 @@ class Api:
 
     def status(self, environ, headers):
         # `sms` tells the sign-in screen whether a text message is really sent or the code is printed for a developer.
-        return {**self.ai.status(), "sms": "off" if self.deliver is None else "live" if self.sms_live else "console",
-                "email": "off" if self.deliver_email is None else "live" if self.email_live else "console"}
+        return {**self.ai.status(), "sms": "off" if self.deliver is None else "live" if self.sms_live else "console"}
 
     def params(self, environ) -> dict:
         return {k: v[0] for k, v in parse_qs(environ.get("QUERY_STRING", "")).items()}

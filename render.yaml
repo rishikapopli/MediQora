@@ -1,4 +1,5 @@
 # DEMO ONLY (free plan, no persistent disk: everything is erased on each restart). Not deployed yet.
+# Accounts use an email address and a password, so no email service is needed.
 # Secrets are NOT in this file: set them in Render's dashboard (Environment), where the sync: false lines are listed.
 services:
   - type: web
@@ -15,18 +16,6 @@ services:
         sync: false          # 64 hex characters: python -c "import secrets; print(secrets.token_hex(32))"
       - key: MEDIQORA_SMS
         value: "off"
-      - key: MEDIQORA_EMAIL
-        value: smtp
-      - key: MEDIQORA_SMTP_HOST
-        value: smtp.gmail.com
-      - key: MEDIQORA_SMTP_PORT
-        value: "587"
-      - key: MEDIQORA_SMTP_USER
-        sync: false
-      - key: MEDIQORA_SMTP_PASSWORD
-        sync: false
-      - key: MEDIQORA_SMTP_FROM
-        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: MEDIQORA_TRUST_PROXY

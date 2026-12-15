@@ -8,7 +8,7 @@ import logging
 import os
 from pathlib import Path
 
-from . import mailer, sms
+from . import sms
 from .api import Api
 from .config import load_env
 from .store import Store
@@ -39,10 +39,7 @@ def create_app():
     if production and len(key_hex) != 64:
         raise SystemExit("Set MEDIQORA_KEY to 64 hex characters (python -c 'import secrets; print(secrets.token_hex(32))'). Keep a copy outside the server: without it nothing stored can be read.")
     store = Store(Path(os.environ.get("MEDIQORA_DATA", Path(__file__).parent.parent / "var")), bytes.fromhex(key_hex) if key_hex else None)
-    deliver, deliver_email = sms.from_environment(production), mailer.from_environment(production)
-    if deliver is None and deliver_email is None:
-        raise SystemExit("Nobody could sign in. Set MEDIQORA_SMS=msg91 or MEDIQORA_EMAIL=smtp.")
-    app = Api(store, deliver, origins, secure_cookie=production, sms_live=deliver is not sms.console,
-              deliver_email=deliver_email, email_live=deliver_email is not mailer.console)
+    deliver = sms.from_environment(production)  # None when MEDIQORA_SMS=off: sign-in is then by email and password only
+    app = Api(store, deliver, origins, secure_cookie=production, sms_live=deliver is not None and deliver is not sms.console)
     return _client_address(app, os.environ.get("MEDIQORA_TRUST_PROXY") == "1")
 
