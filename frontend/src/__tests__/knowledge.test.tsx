@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { Glossary } from '../components/app/Glossary'
 import { Interactions } from '../components/app/Interactions'
 import { Medicines } from '../components/app/Medicines'
@@ -20,6 +20,24 @@ describe('glossary', () => {
     expect(await screen.findByText('A hormone that controls the thyroid.')).toBeInTheDocument()
     await userEvent.type(screen.getByLabelText(/Search words/), 'tsh{enter}')
     await waitFor(() => expect(calls.some((c) => c.path.startsWith('/glossary?q=tsh'))).toBe(true))
+  })
+
+  it('shows only the chosen language, with a voice button, and the selector changes it', async () => {
+    mockApi({ ...library, 'GET /status': { text: [], voice: false, sms: 'console' }, 'GET /glossary/topics': { topics: [] }, 'GET /glossary': { terms: [term], suggestions: [], categories: {}, types: {} } })
+    const setPerson = vi.fn()
+    location.hash = '#/app/glossary'
+    const { rerender } = render(<Glossary person={person} setPerson={setPerson} />)
+    expect(await screen.findByText('A hormone that controls the thyroid.')).toBeInTheDocument()
+    expect(screen.getByText('TSH')).toBeInTheDocument()
+    expect(screen.queryByText('टीएसएच')).not.toBeInTheDocument()  // not the Hindi or Punjabi names
+    expect(screen.queryByText('ਟੀਐਸਐਚ')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Listen/ })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'हिन्दी' }))
+    expect(setPerson).toHaveBeenCalled()
+    rerender(<Glossary person={{ ...person, lang: 'hi' }} setPerson={setPerson} />)
+    expect(await screen.findByText('टीएसएच')).toBeInTheDocument()
+    expect(screen.queryByText('TSH')).not.toBeInTheDocument()
+    expect(screen.queryByText('A hormone that controls the thyroid.')).not.toBeInTheDocument()  // the meaning is Hindi now
   })
 
   it('shows the backend message and a retry when the word list cannot load', async () => {

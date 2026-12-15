@@ -2,24 +2,32 @@
 import { Search } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { LANGS, type Glossary as Found, type Lang, type Saved, type TermDetail } from '../../api'
-import type { ViewProps } from './Dashboard'
+import type { Person, ViewProps } from './Dashboard'
 import { Chips, Explain, Loading, note, Out, Save, Source, useAi, useLoad } from './lib'
 import { Listen } from './Listen'
 import { Title } from './parts'
 
 export const termLink = (id: string) => `#/app/glossary/${encodeURIComponent(id)}`
 
-export function Glossary({ person }: ViewProps) {
-  const id = location.hash.split('/')[3]
-  return id ? <Profile key={id} id={decodeURIComponent(id)} lang={person.lang} /> : <Browse start={person.lang} />
+/* The one language the page is shown in: the person's own language setting, changed here with the selector. */
+function LanguagePick({ person, setPerson }: ViewProps) {
+  return <Chips label="Language" value={person.lang} options={LANGS.map((l) => [l.id, l.label])} onPick={(v) => setPerson((p: Person) => ({ ...p, lang: v as Lang }))} />
 }
 
-function Browse({ start }: { start: Lang }) {
+const inLanguage = (t: { term: string; hi: string; pa: string }, lang: Lang) => (lang === 'en' ? t.term : t[lang])
+
+export function Glossary(props: ViewProps) {
+  const id = location.hash.split('/')[3]
+  return id ? <Profile key={id} id={decodeURIComponent(id)} {...props} /> : <Browse {...props} />
+}
+
+function Browse({ person, setPerson }: ViewProps) {
+  const ai = useAi()
+  const lang = person.lang
   const [draft, setDraft] = useState('')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
   const [type, setType] = useState('')
-  const [lang, setLang] = useState<Lang>(start)
   const found = useLoad<Found>(`/glossary?q=${encodeURIComponent(query)}&category=${category}&type=${type}`)
   const topics = useLoad<{ topics: { id: string; title: string }[] }>(query.length > 2 ? `/glossary/topics?q=${encodeURIComponent(query)}` : null)
   const history = useLoad<{ items: Saved[] }>('/library/search')
@@ -53,7 +61,7 @@ function Browse({ start }: { start: Lang }) {
           <option value="">All types</option>
           {Object.entries(data?.types ?? {}).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
-        <Chips label="Language of meanings" value={lang} options={LANGS.map((l) => [l.id, l.label])} onPick={(v) => setLang(v as Lang)} />
+        <LanguagePick person={person} setPerson={setPerson} />
       </div>
       {!query && (past.length > 0 || recent.length > 0) && (
         <div className="mb-5 space-y-1 text-sm">
@@ -77,9 +85,9 @@ function Browse({ start }: { start: Lang }) {
       <ul className="gap-4 md:columns-2 xl:columns-3">
         {data?.terms.map((t) => (
           <li key={t.id} className="mb-4 break-inside-avoid rounded-2xl bg-card p-5">
-            <a href={termLink(t.id)} className="font-serif text-3xl leading-tight underline-offset-4 hover:underline">{t.term}</a>
-            <p className="text-xl text-soft"><span lang="hi">{t.hi}</span> · <span lang="pa">{t.pa}</span></p>
+            <a href={termLink(t.id)} lang={lang} className="font-serif text-3xl leading-tight underline-offset-4 hover:underline">{inLanguage(t, lang)}</a>
             <p lang={lang} className="mt-2 leading-snug text-soft">{t.meaning[lang]}</p>
+            <div className="mt-2"><Listen text={`${inLanguage(t, lang)}. ${t.meaning[lang]}`} lang={lang} ai={ai} /></div>
           </li>
         ))}
       </ul>
@@ -99,8 +107,9 @@ function Browse({ start }: { start: Lang }) {
   )
 }
 
-function Profile({ id, lang }: { id: string; lang: Lang }) {
+function Profile({ id, person, setPerson }: ViewProps & { id: string }) {
   const ai = useAi()
+  const lang = person.lang
   const state = useLoad<TermDetail>(`/glossary/entry?id=${encodeURIComponent(id)}`)
   const [seen, setSeen] = useState(false)
   const d = state.data
@@ -116,15 +125,16 @@ function Profile({ id, lang }: { id: string; lang: Lang }) {
       {d && (
         <>
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <Title note={t ? [t.full, t.aka.length ? `also: ${t.aka.join(', ')}` : ''].filter(Boolean).join(' · ') : 'MedlinePlus health topic'}>{d.title}</Title>
+            <Title note={t ? [t.full, t.aka.length ? `also: ${t.aka.join(', ')}` : ''].filter(Boolean).join(' · ') : 'MedlinePlus health topic'}>{t ? inLanguage(t, lang) : d.title}</Title>
             <Save kind="term" item={{ ref: id, title: d.title, note: '' }} />
           </div>
+          <div className="mb-4"><LanguagePick person={person} setPerson={setPerson} /></div>
           <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
             <div className="space-y-4">
               {d.problem && <p role="alert" className="rounded-3xl bg-blush p-6"><strong>The detailed profile could not be fetched.</strong> {d.problem}</p>}
               {d.profile ? (
                 <article className="rounded-3xl bg-card p-6 shadow-lift">
-                  <Explain kind="term" target={id} start={lang} />
+                  <Explain key={lang} kind="term" target={id} start={lang} />
                   {d.profile.sections.map((s, i) => (
                     <details key={s.heading + i} open={i < 2} className="border-b border-rule">
                       <summary className="cursor-pointer py-3 font-serif text-2xl">{s.heading}</summary>
@@ -154,13 +164,11 @@ function Profile({ id, lang }: { id: string; lang: Lang }) {
                 <section className="rounded-3xl bg-card p-6">
                   <h2 className="text-3xl">In simple words</h2>
                   {t.say && <p className="text-sm text-muted">Say it: {t.say}</p>}
-                  {LANGS.map((l) => (
-                    <div key={l.id} lang={l.id} className="mt-3 border-t border-rule pt-3">
-                      <p className="font-serif text-2xl">{l.id === 'en' ? t.term : t[l.id]}</p>
-                      <p className="mb-2 leading-snug">{t.meaning[l.id]}</p>
-                      <Listen text={`${l.id === 'en' ? t.term : t[l.id]}. ${t.meaning[l.id]}`} lang={l.id} ai={ai} />
-                    </div>
-                  ))}
+                  <div lang={lang} className="mt-3 border-t border-rule pt-3">
+                    <p className="font-serif text-2xl">{inLanguage(t, lang)}</p>
+                    <p className="mb-2 leading-snug">{t.meaning[lang]}</p>
+                    <Listen text={`${inLanguage(t, lang)}. ${t.meaning[lang]}`} lang={lang} ai={ai} />
+                  </div>
                   <p className="mt-3 text-xs text-muted">Written by MediQora and not yet reviewed by a clinician or fluent translator.</p>
                 </section>
               )}
