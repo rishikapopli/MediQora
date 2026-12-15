@@ -1,4 +1,6 @@
-"""Sign in with a mobile number and a one-time code. No passwords."""
+"""Sign in with a mobile number or an email address, and a one-time code. No passwords.
+
+The two are separate accounts: nothing links a number to an address."""
 
 import hashlib
 import hmac
@@ -22,6 +24,30 @@ def _mobile(value) -> str:
     return value
 
 
+EMAIL = re.compile(r"[a-z0-9._%+\-]{1,64}@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}")
+
+
+def _email(value) -> str:
+    address = value.strip().lower() if isinstance(value, str) else ""
+    if len(address) > 254 or not EMAIL.fullmatch(address):
+        raise Problem(400, "Enter a valid email address.")
+    return address
+
+
+def who(body: dict) -> tuple[str, str]:
+    """('email', address) or ('phone', number) from what the sign-in screen sent."""
+    if body.get("email") is not None:
+        return "email", _email(body["email"])
+    return "phone", _mobile(body.get("phone"))
+
+
+def mask(kind: str, value: str) -> str:
+    if kind == "email":
+        name, _, domain = value.partition("@")
+        return f"{name[:1]}•••@{domain}"
+    return "+91 ••••• ••" + value[-3:]
+
+
 def clean_name(value) -> str:
     name = " ".join(value.split()) if isinstance(value, str) else ""
     if not 1 <= len(name) <= 40:
@@ -29,10 +55,11 @@ def clean_name(value) -> str:
     return name
 
 
-def send_code(store: Store, phone, ip: str, deliver) -> None:
-    phone = _mobile(phone)
-    key = store.digest("phone", phone)
-    # Same answer whether or not an account exists, so numbers cannot be probed.
+def send_code(store: Store, body, ip: str, deliver) -> None:
+    """`body` is what the screen sent; a bare mobile number string still works. `deliver(value, code)` sends it."""
+    kind, value = who(body if isinstance(body, dict) else {"phone": body})
+    key = store.digest(kind, value)
+    # Same answer whether or not an account exists, so numbers and addresses cannot be probed.
     allowed = (
         store.allow(f"ip:{ip}", 20, 3600)
         and store.allow(f"gap:{key}", 1, 30)
@@ -44,16 +71,16 @@ def send_code(store: Store, phone, ip: str, deliver) -> None:
     with store.db() as db:
         db.execute(
             "INSERT OR REPLACE INTO codes VALUES (?, ?, ?, 0)",
-            (key, store.digest("code", phone, code), time.time() + CODE_LIFE),
+            (key, store.digest("code", value, code), time.time() + CODE_LIFE),
         )
-    deliver(phone, code)
+    deliver(value, code)
 
 
 def verify(store: Store, body: dict, ip: str) -> tuple[str, int]:
     """Check the code; create the account on first use. Returns (session token, user id)."""
-    phone = _mobile(body.get("phone"))
+    kind, phone = who(body)  # `phone` is the number or the address
     code = body.get("code")
-    key = store.digest("phone", phone)
+    key = store.digest(kind, phone)
     if not store.allow(f"verify:{ip}", 30, 3600):
         raise Problem(429, "Too many attempts. Please wait and try again.")
     wrong = Problem(401, "That code is wrong or has expired.")
@@ -81,7 +108,11 @@ def verify(store: Store, body: dict, ip: str) -> tuple[str, int]:
             user_id = db.execute(
                 "INSERT INTO users (phone_hash, consent_at) VALUES (?, ?)", (key, time.time())
             ).lastrowid
-            profile = {"name": name, "lang": lang, "phone": phone}
+            profile = {"name": name, "lang": lang, kind: phone}
+            if kind == "email":
+                # A mobile number is asked for too. It is kept for the person's records and is NOT verified:
+                # no code is sent to it, and it cannot be used to sign in.
+                profile["mobile"] = _mobile(body.get("mobile"))
             db.execute("UPDATE users SET profile = ? WHERE id = ?", (store.seal_json(profile, f"profile:{user_id}"), user_id))
         else:
             user_id = user["id"]

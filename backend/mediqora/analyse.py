@@ -58,20 +58,58 @@ def trend(row: dict, earlier: dict) -> str:
     return "improving" if now < before else "worsening" if now > before else "stable"
 
 
-def questions(results: list[dict]) -> list[str]:
+# Fixed wording, not AI: the same questions in each language, with the test name as printed on the report.
+# {t} is the test name. Not yet read by a fluent speaker.
+QUESTIONS = {
+    "en": {
+        "urgent": "My {t} result was flagged as needing prompt attention. What should I do now?",
+        "low": "My {t} is below the lab's range. What could that mean for me?",
+        "high": "My {t} is above the lab's range. What could that mean for me?",
+        "up": "My {t} has gone up since last time. Should we test it again, and when?",
+        "down": "My {t} has gone down since last time. Should we test it again, and when?",
+        "check": "Some values on my report were hard to read. Can we go through the original together?",
+    },
+    "hi": {
+        "urgent": "मेरी {t} की जाँच को तुरंत ध्यान देने योग्य बताया गया है। अब मुझे क्या करना चाहिए?",
+        "low": "मेरा {t} लैब की सीमा से कम है। इसका मेरे लिए क्या मतलब हो सकता है?",
+        "high": "मेरा {t} लैब की सीमा से ज़्यादा है। इसका मेरे लिए क्या मतलब हो सकता है?",
+        "up": "पिछली बार से मेरा {t} बढ़ गया है। क्या हमें इसे दोबारा जाँचना चाहिए, और कब?",
+        "down": "पिछली बार से मेरा {t} घट गया है। क्या हमें इसे दोबारा जाँचना चाहिए, और कब?",
+        "check": "मेरी रिपोर्ट के कुछ मान पढ़ने में मुश्किल थे। क्या हम मूल रिपोर्ट साथ में देख सकते हैं?",
+    },
+    "pa": {
+        "urgent": "ਮੇਰੀ {t} ਦੀ ਜਾਂਚ ਨੂੰ ਤੁਰੰਤ ਧਿਆਨ ਦੇਣ ਯੋਗ ਦੱਸਿਆ ਗਿਆ ਹੈ। ਹੁਣ ਮੈਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?",
+        "low": "ਮੇਰਾ {t} ਲੈਬ ਦੀ ਹੱਦ ਤੋਂ ਘੱਟ ਹੈ। ਇਸ ਦਾ ਮੇਰੇ ਲਈ ਕੀ ਮਤਲਬ ਹੋ ਸਕਦਾ ਹੈ?",
+        "high": "ਮੇਰਾ {t} ਲੈਬ ਦੀ ਹੱਦ ਤੋਂ ਵੱਧ ਹੈ। ਇਸ ਦਾ ਮੇਰੇ ਲਈ ਕੀ ਮਤਲਬ ਹੋ ਸਕਦਾ ਹੈ?",
+        "up": "ਪਿਛਲੀ ਵਾਰ ਤੋਂ ਮੇਰਾ {t} ਵਧ ਗਿਆ ਹੈ। ਕੀ ਸਾਨੂੰ ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਜਾਂਚਣਾ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ ਕਦੋਂ?",
+        "down": "ਪਿਛਲੀ ਵਾਰ ਤੋਂ ਮੇਰਾ {t} ਘਟ ਗਿਆ ਹੈ। ਕੀ ਸਾਨੂੰ ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਜਾਂਚਣਾ ਚਾਹੀਦਾ ਹੈ, ਅਤੇ ਕਦੋਂ?",
+        "check": "ਮੇਰੀ ਰਿਪੋਰਟ ਦੇ ਕੁਝ ਮੁੱਲ ਪੜ੍ਹਨੇ ਔਖੇ ਸਨ। ਕੀ ਅਸੀਂ ਅਸਲ ਰਿਪੋਰਟ ਇਕੱਠੇ ਦੇਖ ਸਕਦੇ ਹਾਂ?",
+    },
+}
+
+
+NOTES = {
+    "en": "Compared with the range printed by your lab. This is not a diagnosis.",
+    "hi": "लैब द्वारा छपी सीमा से तुलना की गई है। यह निदान नहीं है।",
+    "pa": "ਲੈਬ ਵੱਲੋਂ ਛਾਪੀ ਹੱਦ ਨਾਲ ਤੁਲਨਾ ਕੀਤੀ ਗਈ ਹੈ। ਇਹ ਨਿਦਾਨ ਨਹੀਂ ਹੈ।",
+}
+
+
+def questions(results: list[dict], lang: str = "en") -> list[str]:
     """Things worth asking. They ask; they never suggest a cause or a treatment."""
-    out = [f"My {r['test']} result was flagged as needing prompt attention. What should I do now?" for r in results if r.get("urgent")]
+    q = QUESTIONS.get(lang, QUESTIONS["en"])
+    out = [q["urgent"].format(t=r["test"]) for r in results if r.get("urgent")]
     for r in results:
         if r["status"] in ("low", "high"):
-            out.append(f"My {r['test']} is {'below' if r['status'] == 'low' else 'above'} the lab's range. What could that mean for me?")
+            out.append(q[r["status"]].format(t=r["test"]))
             if r["change"] and r["change"]["direction"] != "same":
-                out.append(f"My {r['test']} has gone {r['change']['direction']} since last time. Should we test it again, and when?")
+                out.append(q[r["change"]["direction"]].format(t=r["test"]))
     if any(r["status"] == "check" for r in results):
-        out.append("Some values on my report were hard to read. Can we go through the original together?")
+        out.append(q["check"])
     return out[:10]
 
 
-def analyse(report: dict, earlier: list[dict] = ()) -> dict:
+def analyse(report: dict, earlier: list[dict] = (), lang: str = "en") -> dict:
     """`earlier` holds older reports, newest first."""
     results = []
     values = {r["test"]: r for r in report["results"]}
@@ -80,6 +118,8 @@ def analyse(report: dict, earlier: list[dict] = ()) -> dict:
         results.append({
             **{k: row[k] for k in ("test", "value", "unit", "low", "high")},
             "status": status(row),
+            "review": row.get("review", []),  # why a person should check it; shown, never sent to an AI
+            "confirmed": bool(row.get("confirmed")),
             "change": change(row, previous) if previous else None,
             "urgent": not row.get("needs_check") and urgent(row["test"], row["value"]),
             "related": [{k: values[t][k] for k in ("test", "value", "unit")} | {"status": status(values[t])} for t in related(row["test"]) if t in values],
@@ -92,21 +132,35 @@ def analyse(report: dict, earlier: list[dict] = ()) -> dict:
         "report_date": report.get("report_date"),
         "results": results,
         "counts": counts,
-        "questions": questions(results),
+        "questions": questions(results, lang),
         "note": "Compared with the range printed by your lab. This is not a diagnosis.",
     }
 
 
 def history(reports: list[dict]) -> dict[str, list[dict]]:
-    """Each test over time, oldest first, from dated reports and readable values."""
-    series: dict[str, list[dict]] = {}
-    for report in sorted((r for r in reports if r.get("report_date")), key=lambda r: r["report_date"]):
+    """Each test over time, oldest first, from dated reports and readable values.
+    Two reports from the same day count once (the later upload wins), so a re-upload is not a second result."""
+    series: dict[str, dict[str, dict]] = {}
+    for report in sorted((r for r in reports if r.get("report_date")), key=lambda r: (r["report_date"], r.get("added", 0))):
         for row in report["results"]:
             if not row.get("needs_check"):
-                series.setdefault(row["test"], []).append(
-                    {"date": report["report_date"], "value": row["value"], "unit": row["unit"], "status": status(row)}
-                )
-    return {test: points for test, points in series.items() if len(points) > 1}
+                series.setdefault(row["test"], {})[report["report_date"]] = {
+                    "date": report["report_date"], "value": row["value"], "unit": row["unit"], "status": status(row),
+                    "low": row.get("low"), "high": row.get("high"),
+                }
+    return {test: list(points.values()) for test, points in series.items() if len(points) > 1}
+
+
+def history_summary(reports: list[dict], tests: dict[str, list[dict]]) -> dict[str, int]:
+    """Counts for the top of the trends page, so that an empty page can say why."""
+    dated = len({r["report_date"] for r in reports if r.get("report_date")})
+    return {
+        "reports": len(reports),
+        "dated": dated,
+        "undated": sum(1 for r in reports if not r.get("report_date")),
+        "tracked": len(tests),
+        "outside": sum(1 for points in tests.values() if points[-1]["status"] in ("low", "high")),
+    }
 
 
 def explain_on_screen(report: dict, found: dict, lang: str) -> None:

@@ -54,6 +54,7 @@ def _check_size(width: float, height: float) -> None:
 def _read_image(path: Path):
     with Image.open(path) as image:
         _check_size(*image.size)
+    path = read.upright(path)
     first = read.tesseract_text(path)
     return first, cross_check(parse(first), parse(read.rapidocr_text(path)))
 

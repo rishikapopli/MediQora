@@ -1,0 +1,22 @@
+# TEMPLATE, not tested on a live server. Caddy gets and renews the HTTPS certificate by itself.
+# The website and /api share one address, because the sign-in cookie is SameSite=Strict.
+app.example.com {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# The site loads only its own scripts, styles and fonts; reports are shown as images from /api.
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+	}
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		root * /srv/mediqora/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}

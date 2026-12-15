@@ -14,6 +14,19 @@ export function setTheme(theme: Theme) {
   listeners.forEach((l) => l())
 }
 
+/* With no saved choice, follow the system setting as it changes. */
+if (typeof window !== 'undefined' && window.matchMedia) {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved: string | null = null
+    try { saved = localStorage.getItem(KEY) } catch { /* ignore */ }
+    if (!saved) {
+      document.documentElement.dataset.theme = e.matches ? 'dark' : 'light'
+      document.querySelector<HTMLMetaElement>('meta[name=theme-color]')?.setAttribute('content', e.matches ? '#170f1e' : '#fadbce')
+      listeners.forEach((l) => l())
+    }
+  })
+}
+
 export function useTheme(): [Theme, () => void] {
   const theme = useSyncExternalStore((cb) => { listeners.add(cb); return () => { listeners.delete(cb) } }, read)
   return [theme, () => setTheme(theme === 'dark' ? 'light' : 'dark')]

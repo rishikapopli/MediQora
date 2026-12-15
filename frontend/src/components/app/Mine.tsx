@@ -1,12 +1,13 @@
 /* The signed-in person's own documents, all from the backend. */
 import { ExternalLink, Trash2, Upload } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
-import { api, LANGS, type AiStatus, type Analysis, type Context, type DocType, type Interpretation, type Report, type ReportAnswer, type Term, type Trends } from '../../api'
+import { api, LANGS, type AiStatus, type Analysis, type Context, type DocType, type Interpretation, type Report, type ReportAnswer, type Term, type TrendPoint, type Trends, type Lang } from '../../api'
 import type { ViewProps } from './Dashboard'
 import { Listen } from './Listen'
 import { Title } from './parts'
 import { ReportAI } from './ReportAI'
-import { LABELS, ResultCard } from './ResultCard'
+import { ResultCard } from './ResultCard'
+import { statusLabel, words } from './i18n'
 import { Translate } from './Translate'
 
 const KINDS: Record<DocType, string> = { blood: 'Blood report', prescription: 'Prescription', note: 'Doctor’s note', other: 'Medical document' }
@@ -89,7 +90,7 @@ function Preview({ report }: { report: Report }) {
       {error && <p role="alert" className="mt-3 text-sm font-semibold text-emph">{error}</p>}
       {!shown && !error && <p role="status" className="mt-3 text-sm">Loading the preview…</p>}
       {shown && (
-        <div tabIndex={0} aria-label="Document preview" className="mt-3 max-h-[28rem] overflow-auto rounded-2xl border border-rule bg-white">
+        <div tabIndex={0} aria-label="Document preview" className="mt-3 max-h-[28rem] overflow-auto rounded-2xl border lg:max-h-[36vh] border-rule bg-white">
           <img src={shown.url} alt={`Page ${page} of your ${KINDS[report.doc_type].toLowerCase()}`} className="w-full" />
         </div>
       )}
@@ -132,6 +133,8 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
   const [context, setContext] = useState<Context>()
   const [auto, setAuto] = useState('')
   const [message, setMessage] = useState('')
+  const [showAll, setShowAll] = useState(false)
+  const [moreQuestions, setMoreQuestions] = useState(false)
   const report = reports?.find((r) => r.id === chosen) ?? reports?.[0]
   const reportId = report?.id
   const lang = person.lang
@@ -151,7 +154,7 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
   }), [run])
   useEffect(() => void load(), [load])
   useEffect(() => void api<AiStatus>('/status').then(setAi, () => {}), [])
-  const analyse = useCallback((id: string) => run(async () => setAnalysis(await api<Analysis>(`/reports/${id}/analysis`))), [run])
+  const analyse = useCallback((id: string) => run(async () => setAnalysis(await api<Analysis>(`/reports/${id}/analysis?lang=${lang}`))), [run, lang])
   useEffect(() => {
     setAnalysis(undefined)
     setContext(undefined)
@@ -209,17 +212,34 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
             </span>
           </div>
 
-          <div className="grid items-start gap-5 lg:grid-cols-[1.3fr_1fr]">
-            <div className="space-y-4">
+          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
+            {/* The page and the questions stay in view while the results scroll beside them. */}
+            <div className="space-y-5 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:pr-1">
               <Preview key={report.id} report={report} />
+              {questions.length > 0 && (
+                <section className="rounded-3xl bg-lavender p-5">
+                  <h2 className="text-2xl">{words(lang).askDoctor}</h2>
+                  <ul className="mt-3 space-y-2">
+                    {(moreQuestions ? questions : questions.slice(0, 5)).map((q) => (
+                      <li key={q} lang={lang} className="rounded-2xl bg-card p-3">
+                        <p className="font-serif text-lg leading-snug">{q}</p>
+                        <button type="button" disabled={person.own.includes(q)} onClick={() => setPerson((p) => ({ ...p, own: [...p.own, q] }))} className="mt-1 min-h-11 text-sm font-semibold underline underline-offset-4 disabled:no-underline disabled:opacity-60">{person.own.includes(q) ? words(lang).addedQ : words(lang).addQ}</button>
+                      </li>
+                    ))}
+                  </ul>
+                  {questions.length > 5 && <button type="button" onClick={() => setMoreQuestions(!moreQuestions)} className="mt-2 min-h-11 text-sm font-semibold underline underline-offset-4">{moreQuestions ? words(lang).showFewer : words(lang).showMore.replace('{n}', String(questions.length - 5))}</button>}
+                </section>
+              )}
+            </div>
+
+            <div className="space-y-4">
               <ReportAI key={report.id + lang} report={report} lang={lang} ai={ai} auto={auto === report.id} onAutoDone={() => setAuto('')} onSaved={() => load()} />
-              {report.results.length > 0 && !analysis && <p role="status" className="rounded-3xl bg-card p-6">Loading results…</p>}
+              {report.results.length > 0 && !analysis && <p role="status" className="rounded-3xl bg-card p-6">{words(lang).loading}</p>}
               {report.results.length > 0 && analysis && (
                 <>
-                  <section className="rounded-3xl bg-card p-6 shadow-lift">
+                  <section className="rounded-3xl bg-card p-5 shadow-lift">
                     <h2 className="text-2xl">
-                      {analysis.counts.low + analysis.counts.high} outside your lab’s range, {analysis.counts.in_range} inside
-                      {analysis.counts.check + analysis.counts.no_range ? `, ${analysis.counts.check + analysis.counts.no_range} ${LABELS.check.toLowerCase()}` : ''}
+                      {words(lang).summary(analysis.counts.low + analysis.counts.high, analysis.counts.in_range, analysis.counts.check + analysis.counts.no_range)}
                     </h2>
                     {answer && (
                       <div lang={lang} className="mt-3 space-y-3">
@@ -230,42 +250,48 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
                     )}
                   </section>
                   {context?.patterns.map((group, i) => (
-                    <section key={i} className="rounded-3xl bg-lavender p-6">
-                      <h2 className="text-2xl">Read these together</h2>
+                    <section key={i} className="rounded-3xl bg-lavender p-5">
+                      <h2 className="text-xl">{words(lang).readTogether}</h2>
                       <p className="mt-2 flex flex-wrap gap-2">
                         {group.map((x) => (
-                          <a key={x.test} href={x.term ? `#/app/glossary/${x.term.id}` : '#/app/glossary'} className="inline-flex min-h-11 items-center rounded-full bg-card px-4 text-sm font-semibold">{x.test}: {LABELS[x.status].toLowerCase()}</a>
+                          <a key={x.test} href={x.term ? `#/app/glossary/${x.term.id}` : '#/app/glossary'} className="inline-flex min-h-11 items-center rounded-full bg-card px-4 text-sm font-semibold">{x.test}: {statusLabel(lang, x.status).toLowerCase()}</a>
                         ))}
                       </p>
                       <p className="mt-2 text-sm">{context.note}</p>
                     </section>
                   ))}
-                  {analysis.results.map((r) => <ResultCard key={r.test} r={r} card={answer?.cards[r.test]} lang={lang} ai={ai} onConfirm={confirm} term={context?.links[r.test]} />)}
+                  {(() => {
+                    const attention = analysis.results.filter((r) => r.status !== 'in_range')
+                    const shown = showAll || attention.length === 0 ? analysis.results : attention
+                    return (
+                      <>
+                        {attention.length > 0 && attention.length < analysis.results.length && (
+                          <div role="group" aria-label={words(lang).allResults} className="flex flex-wrap gap-2">
+                            <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)} className={`min-h-11 rounded-full border px-5 text-sm font-semibold ${!showAll ? 'border-plum bg-plum text-porcelain' : 'border-rule bg-card'}`}>{words(lang).needsLook} ({attention.length})</button>
+                            <button type="button" aria-pressed={showAll} onClick={() => setShowAll(true)} className={`min-h-11 rounded-full border px-5 text-sm font-semibold ${showAll ? 'border-plum bg-plum text-porcelain' : 'border-rule bg-card'}`}>{words(lang).allResults} ({analysis.results.length})</button>
+                          </div>
+                        )}
+                        {shown.map((r) => <ResultCard key={r.test} r={r} card={answer?.cards[r.test]} lang={lang} ai={ai} onConfirm={confirm} term={context?.links[r.test]} />)}
+                      </>
+                    )
+                  })()}
                   <p className="px-2 text-xs text-muted">{analysis.note} Compare every line with your paper report: some rows may not have been read.</p>
                 </>
               )}
               {report.results.length === 0 && <Translate key={report.id + lang} report={report} lang={lang} ai={ai} onSaved={() => void load()} />}
-            </div>
-
-            <div className="space-y-5">
-              {questions.length > 0 && (
-                <section className="rounded-3xl bg-lavender p-6">
-                  <h2 className="text-3xl">Ask your doctor</h2>
-                  <ul className="mt-3 space-y-2">
-                    {questions.map((q) => (
-                      <li key={q} className="rounded-2xl bg-card p-4">
-                        <p className="font-serif text-xl leading-snug">{q}</p>
-                        <button type="button" disabled={person.own.includes(q)} onClick={() => setPerson((p) => ({ ...p, own: [...p.own, q] }))} className="mt-2 min-h-11 text-sm font-semibold underline underline-offset-4 disabled:no-underline disabled:opacity-60">{person.own.includes(q) ? 'In your questions' : 'Add to my questions'}</button>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
+              {report.results.length > 0 && (
+                <details className="rounded-3xl bg-card p-5">
+                  <summary className="cursor-pointer font-semibold">{words(lang).translate}</summary>
+                  <div className="mt-3"><Translate key={report.id + lang} report={report} lang={lang} ai={ai} onSaved={() => void load()} /></div>
+                </details>
               )}
-              {report.results.length > 0 && <Translate key={report.id + lang} report={report} lang={lang} ai={ai} onSaved={() => void load()} />}
-              <Words text={report.text} lang={lang} />
+              <details className="rounded-3xl bg-card p-5">
+                <summary className="cursor-pointer font-semibold">{words(lang).words}</summary>
+                <div className="mt-3"><Words text={report.text} lang={lang} /></div>
+              </details>
               {report.text && (
-                <details className="rounded-3xl bg-card p-6">
-                  <summary className="cursor-pointer font-semibold">Text read from your file</summary>
+                <details className="rounded-3xl bg-card p-5">
+                  <summary className="cursor-pointer font-semibold">{words(lang).textRead}</summary>
                   <pre className="mt-3 text-sm whitespace-pre-wrap">{report.text}</pre>
                 </details>
               )}
@@ -277,30 +303,82 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
   )
 }
 
-export function MyTrends() {
+/* One test across dates: a small line, with the lab's printed range as a band behind it when every report printed the same one. */
+function TrendLine({ points }: { points: TrendPoint[] }) {
+  const W = 320, H = 96, PAD = 10
+  const values = points.map((p) => p.value)
+  const last = points[points.length - 1]
+  const low = last.low ?? null, high = last.high ?? null
+  const sameRange = points.every((p) => (p.low ?? null) === low && (p.high ?? null) === high)
+  const band = sameRange && (low !== null || high !== null)
+  const all = [...values, ...(band ? [low ?? values[0], high ?? values[0]] : [])]
+  const min = Math.min(...all), max = Math.max(...all)
+  const span = max - min || 1
+  const y = (v: number) => H - PAD - ((v - min) / span) * (H - PAD * 2)
+  const x = (i: number) => PAD + (i / (points.length - 1)) * (W - PAD * 2)
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${points.map((p) => p.value).join(', ')}`} className="mt-3 w-full">
+      {band && <rect x={0} width={W} y={y(high ?? max)} height={Math.max(y(low ?? min) - y(high ?? max), 2)} className="fill-lavender" opacity={0.7} />}
+      <polyline fill="none" strokeWidth={2} className="stroke-plum" points={points.map((p, i) => `${x(i)},${y(p.value)}`).join(' ')} />
+      {points.map((p, i) => <circle key={i} cx={x(i)} cy={y(p.value)} r={4.5} strokeWidth={2} className={p.status === 'low' || p.status === 'high' ? 'fill-coral-deep stroke-card' : 'fill-plum stroke-card'} />)}
+    </svg>
+  )
+}
+
+export function MyTrends({ lang = 'en' }: { lang?: Lang }) {
   const [trends, setTrends] = useState<Trends>()
   const [error, setError] = useState('')
+  const [onlyOut, setOnlyOut] = useState(false)
   useEffect(() => void api<Trends>('/trends').then(setTrends, (e: Error) => setError(e.message)), [])
-  const tests = Object.entries(trends?.tests ?? {})
+  const t = words(lang).tr
+  const all = Object.entries(trends?.tests ?? {})
+  const out = all.filter(([, p]) => p[p.length - 1].status === 'low' || p[p.length - 1].status === 'high')
+  const tests = onlyOut ? out : all
+  const sum = trends?.summary
   return (
     <>
-      <Title note="Each test across your dated reports.">Trends</Title>
-      {!tests.length && <p className="rounded-3xl bg-card p-8">{error || (trends ? 'Trends appear once two reports with dates share a test.' : 'Loading…')}</p>}
-      <div className="grid gap-4 md:grid-cols-2">
-        {tests.map(([test, points]) => (
-          <section key={test} className="rounded-3xl bg-card p-6">
-            <h2 className="text-2xl">{test}</h2>
-            <ol className="mt-3">
-              {points.map((p, i) => (
-                <li key={`${p.date}-${i}`} className={`flex justify-between gap-3 border-t border-rule px-2 py-2 ${p.status === 'low' || p.status === 'high' ? 'bg-blush font-semibold' : ''}`}>
-                  <span>{new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-                  <span className="tnum ml-auto">{p.value} <span className="text-xs text-muted">{p.unit}</span></span>
-                  <span className="w-24 text-right text-sm">{LABELS[p.status]}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
+      <Title note={t.note}>{t.title}</Title>
+      {sum && (
+        <dl className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {([[t.tracked, sum.tracked], [t.reports, sum.reports], [t.dated, sum.dated], [t.outside, sum.outside]] as [string, number][]).map(([label, n]) => (
+            <div key={label} className="rounded-2xl bg-card p-4"><dd className="tnum font-serif text-4xl">{n}</dd><dt className="text-sm text-muted">{label}</dt></div>
+          ))}
+        </dl>
+      )}
+      {!all.length && <p className="rounded-3xl bg-card p-8">{error || (trends ? t.why : words(lang).loading)}{sum && sum.undated > 0 && ` (${sum.undated} without a date)`}</p>}
+      {out.length > 0 && out.length < all.length && (
+        <div role="group" aria-label={t.filterAll} className="mb-4 flex flex-wrap gap-2">
+          <button type="button" aria-pressed={onlyOut} onClick={() => setOnlyOut(true)} className={`min-h-11 rounded-full border px-5 text-sm font-semibold ${onlyOut ? 'border-plum bg-plum text-porcelain' : 'border-rule bg-card'}`}>{t.filterOut} ({out.length})</button>
+          <button type="button" aria-pressed={!onlyOut} onClick={() => setOnlyOut(false)} className={`min-h-11 rounded-full border px-5 text-sm font-semibold ${!onlyOut ? 'border-plum bg-plum text-porcelain' : 'border-rule bg-card'}`}>{t.filterAll} ({all.length})</button>
+        </div>
+      )}
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {tests.map(([test, points]) => {
+          const first = points[0], last = points[points.length - 1]
+          const change = Math.round((last.value - first.value) * 100) / 100
+          return (
+            <section key={test} className={`rounded-3xl p-5 ${last.status === 'low' || last.status === 'high' ? 'bg-blush' : 'bg-card'}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-2xl">{test}</h2>
+                <span className="rounded-full border border-rule px-3 py-0.5 text-sm font-bold">{statusLabel(lang, last.status)}</span>
+              </div>
+              <p className="mt-1 text-sm text-muted">{t.latest}: <span className="tnum font-semibold text-plum">{last.value} {last.unit}</span> · {change > 0 ? '+' : ''}{change} {t.from} · {points.length} {t.points}</p>
+              <TrendLine points={points} />
+              <details className="mt-2">
+                <summary className="cursor-pointer py-2 text-sm font-semibold">{t.points}</summary>
+                <ol>
+                  {points.map((p, i) => (
+                    <li key={`${p.date}-${i}`} className="flex justify-between gap-3 border-t border-rule px-1 py-2 text-sm">
+                      <span>{new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      <span className="tnum ml-auto">{p.value} <span className="text-xs text-muted">{p.unit}</span></span>
+                      <span className="w-24 text-right">{statusLabel(lang, p.status)}</span>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </section>
+          )
+        })}
       </div>
     </>
   )
