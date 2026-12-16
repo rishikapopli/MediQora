@@ -10,10 +10,11 @@ const PAGES = {
   '#/app/medicines': 'medicines',
   '#/app/glossary': 'glossary',
   '#/app/saved': 'saved',
-  '#/app/settings': 'settings',
+  '#/app/profile': 'profile',
+  '#/app/settings': 'profile', // an older link
 } as const
 export type Route = 'home' | (typeof PAGES)[keyof typeof PAGES]
-const TITLES: Record<Route, string> = { home: 'MediQora · Your health. Better understood.', login: 'Log in · MediQora', start: 'Get started · MediQora', today: 'Home · MediQora', reports: 'My reports · MediQora', trends: 'Trends · MediQora', questions: 'Questions · MediQora', medicines: 'MediDrug · MediQora', glossary: 'MediGlossary · MediQora', saved: 'Saved · MediQora', settings: 'Settings · MediQora' }
+const TITLES: Record<Route, string> = { home: 'MediQora · Your health. Better understood.', login: 'Log in · MediQora', start: 'Get started · MediQora', today: 'Home · MediQora', reports: 'My reports · MediQora', trends: 'Trends · MediQora', questions: 'Questions · MediQora', medicines: 'MediDrug · MediQora', glossary: 'MediGlossary · MediQora', saved: 'Saved · MediQora', profile: 'Profile and settings · MediQora' }
 /* The glossary and medicines have pages beneath them, such as one per word. */
 const read = (hash: string): Route =>
   PAGES[hash as keyof typeof PAGES] ?? (hash.startsWith('#/app/glossary/') ? 'glossary' : hash.startsWith('#/app/medicines/') ? 'medicines' : 'home')

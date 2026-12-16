@@ -52,6 +52,15 @@ test('log in with email and password and reach the dashboard', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'MediGlossary' })).toBeVisible()
 })
 
+test('the profile opens from the signed-in app and fits a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await stubBackend(page, true)
+  await page.goto('/#/app')
+  await page.getByRole('link', { name: 'Profile and settings' }).click()
+  await expect(page.getByRole('heading', { name: 'Your details' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
+})
+
 test('an invalid email address is refused before any request is made', async ({ page }) => {
   await stubBackend(page)
   await page.goto('/#/login')
