@@ -67,7 +67,7 @@ export default function App() {
       ) : route === 'start' ? (
         <Start onOpen={setPanel} onSignedIn={signedIn} />
       ) : me ? (
-        <Dashboard view={route} person={person} setPerson={setPerson} me={me} onSignOut={signOut} notice={notice} />
+        <Dashboard view={route} person={person} setPerson={setPerson} me={me} onSignOut={signOut} onUpdate={setMe} notice={notice} />
       ) : checked ? (
         <Login onSignedIn={signedIn} />
       ) : (
