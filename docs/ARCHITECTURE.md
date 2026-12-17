@@ -16,7 +16,7 @@ The website and `/api` must share one address: the cookie is SameSite=Strict. In
 |---|---|
 | `api.py` | routes, sign-in checks, limits, security headers |
 | `wsgi.py` · `__main__.py` | production entry (`gunicorn "mediqora.wsgi:create_app()"`) and the development entry |
-| `auth.py` · `sms.py` | codes and sessions; the code sender (console for development, MSG91 untested) |
+| `auth.py` · `sms.py` | email-and-password accounts and sessions; the older mobile-code sender (console for development, MSG91 untested, off with `MEDIQORA_SMS=off`) |
 | `store.py` | SQLite, AES-256-GCM, keyed hashes, rate limit counters |
 | `read.py` · `reports.py` · `parse.py` · `catalog.py` | reading PDFs and pictures (pdfplumber, Tesseract plus RapidOCR cross-check), turning a page the right way up, finding test, value, unit, range; what happens to each upload |
 | `analyse.py` · `interpret.py` | status against the lab's own range, urgency, trends; AI explanation of confirmed values |
@@ -47,7 +47,7 @@ Hash routes. `App.tsx` signs in and holds the person. `components/sections` is t
 ## Deploying (templates, not yet run on a server)
 
 1. Server with Python 3.12, Tesseract, Node build of the site, Caddy (`deploy/Caddyfile`) and systemd (`deploy/mediqora.service`).
-2. `/etc/mediqora.env` (mode 600) from `backend/.env.example`: `MEDIQORA_ORIGINS`, `MEDIQORA_KEY`, `MEDIQORA_DATA`, `MEDIQORA_SMS` and its keys, `MEDIQORA_TRUST_PROXY=1`, `GEMINI_API_KEY`.
+2. `/etc/mediqora.env` (mode 600) from `backend/.env.example`: `MEDIQORA_ORIGINS`, `MEDIQORA_KEY`, `MEDIQORA_DATA`, `MEDIQORA_SMS=off` (or a provider and its keys), `MEDIQORA_TRUST_PROXY=1`, `GEMINI_API_KEY`.
 3. `pip install -r backend/requirements-prod.txt`; `npm --prefix frontend ci && npm --prefix frontend run build`.
 4. Monitor `GET /api/health`; run `python -m mediqora.usage` for AI and lookup counts; log level via `MEDIQORA_LOG`.
 5. Backups: `deploy/backup.sh` daily. Restore = stop the service, put `mediqora.db` and `files/` back, start. The key is not in the backup.

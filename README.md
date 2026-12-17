@@ -7,10 +7,23 @@ Hindi and Punjabi; it does not diagnose or prescribe. Each explanation is built 
 or a cited public source. The first version is for one person's own records.
 
     frontend/   the website (React 19, Vite, TypeScript, Tailwind) and its tests
-    backend/    the API (Python 3.12, SQLite): reports, glossary, medicines, research, AI
-    deploy/     templates for a server: Caddy, systemd, backup (not yet run on a real server)
+    backend/    the API (Python 3.12, SQLite): accounts, reports, glossary, medicines, research, AI
+    deploy/     templates for a server (Caddy, systemd, backup: not yet run on a real server)
+                and a Docker image for the free demo (deploy/demo/)
     docs/       architecture, API, security, roadmap
     design/     logo files and earlier design directions
+
+## What is in the app
+
+After signing up, a person has:
+
+- **Home**: add a document (photo or PDF), see the latest result at a glance, and jump to the other parts.
+- **Reports**: every document as a card, with the page, each result against the lab's own range, a plain explanation and questions to ask the doctor. Explanations can be read aloud.
+- **Trends**: how a test changes across dated reports.
+- **Medicines** (MediDrug): official label information, a short list of common Indian brands, and a check of medicines together.
+- **Glossary** (MediGlossary): medical words in English, Hindi or Punjabi, one language at a time, with sourced profiles and read-aloud. Medicine and glossary pages can also be explained by AI on request.
+- **Questions** and **Saved**: questions for the doctor, and words, medicines or papers kept for later.
+- **Profile and settings** (open your name at the bottom of the sidebar): details, explanation language, light or dark appearance, change password, log out, delete account.
 
 ## Run it on your computer
 
@@ -27,9 +40,13 @@ You need Node 20+, Python 3.12 and Tesseract (`brew install tesseract`).
     npm install
     npm run dev
 
-Sign-in sends a code by SMS on a real server. On your computer there is no SMS sender,
-so the code is printed in terminal 1. Without a Gemini key everything works except AI
-explanations, translation and voice, which say they are off.
+Accounts use an email address and a password (the mobile number given at sign-up is kept as
+a record and is not used to sign in). Nothing is emailed, so no email service is needed, and
+there is no "forgot password" yet. Without a Gemini key everything works except AI
+explanations, translation and voice, which say they are off. If the AI voice is busy or off,
+the Listen button uses the voice built into your computer when it has one for the language.
+
+Your own keys go only in `backend/.env`, which git ignores. Never put a key in the frontend.
 
 ## Tests
 
@@ -37,7 +54,14 @@ explanations, translation and voice, which say they are off.
     cd frontend && npm test                             # screens with a stubbed backend (Vitest + Testing Library)
     cd frontend && npx playwright install chromium && npm run test:e2e   # real browser, three screen sizes
 
-The browser tests have been written but not yet run: the Chromium download needs doing once.
+The browser tests start the website with a stubbed backend, so they need no API key.
+
+## Free demo deployment
+
+The website runs on Vercel and the API on Render's free plan, as described in `render.yaml`,
+`frontend/vercel.json` and `deploy/demo/Dockerfile`. This is for showing the app, not for real
+users: the free plan erases accounts and reports whenever the service restarts, and it sleeps
+when idle. A real deployment is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Design lab
 

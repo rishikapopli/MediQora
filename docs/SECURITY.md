@@ -7,7 +7,7 @@ Nothing here is a compliance claim: MediQora has had no external security review
 
 | Area | What is true | Evidence |
 |---|---|---|
-| Sign-in | Mobile number plus six-digit code; code expires in 5 minutes, allows 5 tries, works once, and is stored only as a keyed hash. Limits per number (1 per 30 s, 5 per hour) and per address. Same answer whether or not an account exists | tests, live brute-force check |
+| Sign-in | Email address plus password. Only a salted scrypt hash is stored, inside the encrypted profile. 8 wrong tries per account per 15 minutes and 60 per address per hour. The same message for a wrong password and an unknown email; sign-up does say when an email already has an account. No password reset and no email check | tests |
 | Sessions | 256-bit random token, stored only as a SHA-256 hash, 7 days. Cookie is HttpOnly and SameSite=Strict, and Secure when `MEDIQORA_ENV` is not development. Logout deletes the session | tests, live |
 | Authorization | Every report, file, preview, analysis, question and saved item is looked up by the signed-in owner. Another person's id returns 404. Every module requires sign-in | tests, live cross-account check |
 | Stored data | Profile (name, number), questions, reports, AI explanations, saved items and uploaded files are encrypted with AES-256-GCM, bound to their owner. The phone number is also kept as a keyed hash for lookup | code, tests |
@@ -41,7 +41,6 @@ Nothing here is a compliance claim: MediQora has had no external security review
 | Gemini (Google) | Blood results as described above; document text with recognised details removed; text to be read aloud; public source text | Only after the person allows it for that action |
 | Claude (Anthropic) | The same, only if `ANTHROPIC_API_KEY` is set and Gemini fails. Never tried with the real service | Same |
 | RxNorm, DailyMed/openFDA, MedlinePlus, PubMed, ClinicalTrials.gov | The words someone searched for, and public identifiers | When they search or open a profile (signed in only) |
-| SMS provider | Number and code | At sign-in |
 
 Original files are never sent anywhere, and nothing personal is sent to the public sources. Report text goes to an AI service for translation (after a preview the person can edit) and for the analysis of documents that are not blood reports (with recognised details removed, but without a preview step: a gap).
 

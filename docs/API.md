@@ -8,11 +8,13 @@ and from an allowed website origin. Routes that send anything to an AI service n
 | Route | Does |
 |---|---|
 | `GET /api/health` | `{"ok": true}` if the database can be read, else 503. For uptime monitors |
-| `GET /api/status` | `{text: [providers], voice: bool, sms: "live" or "console"}` |
-| `POST /api/auth/code` `{phone}` | send a six-digit code (5 minutes, 5 tries); rate limited per number and address |
-| `POST /api/auth/verify` `{phone, code, name?, lang?, consent?}` | log in, or sign up with consent; sets the cookie |
+| `GET /api/status` | `{text: [providers], voice: bool, sms: "live", "console" or "off"}` |
+| `POST /api/auth/signup` `{email, password, mobile, name, lang, consent}` | create an account (password 8 to 128 characters, `consent` must be `true`); 409 if the email has one; 10 an hour per address; sets the cookie |
+| `POST /api/auth/login` `{email, password}` | log in; the same 401 for a wrong password and an unknown email; 8 wrong tries per account per 15 minutes and 60 per address per hour; sets the cookie |
+| `POST /api/me/password` `{current, new}` | change the password; every other session ends |
+| `POST /api/auth/code` `{phone}` · `POST /api/auth/verify` `{phone, code, ...}` | the older mobile-code sign-in; answers 400 when no SMS sender is set (`MEDIQORA_SMS=off`) |
 | `POST /api/auth/logout` | end the session |
-| `GET`, `PATCH`, `DELETE /api/me` | profile; delete needs `{"confirm": "delete my account"}` and removes reports, files and saved items |
+| `GET`, `PATCH`, `DELETE /api/me` | profile (`PATCH` takes `name`, `lang`, and `mobile` for email accounts); delete needs `{"confirm": "delete my account"}` and removes reports, files and saved items |
 | `GET /api/me/export` | everything stored about you, except the original files |
 | `GET`, `PUT /api/questions` `{questions}` | questions for the doctor (up to 30) |
 | `POST /api/reports?type=&pregnant=` | raw PDF, PNG or JPEG body, up to 10 MB and 10 pages; 20 an hour |

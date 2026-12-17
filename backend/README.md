@@ -1,12 +1,12 @@
 # MediQora backend
 
-A small API: sign in with a mobile number and code, upload a report, have it read
+A small API: sign up and log in with an email address and password, upload a report, have it read
 on this machine, and keep it encrypted. It also serves the medical glossary, medicine
 information and research from public sources. The frontend uses it through its `/api` proxy.
 
     .venv/bin/python -m mediqora      # http://127.0.0.1:8787, data in backend/var/
 
-Development has no SMS sender, so the sign-in code is printed in that terminal. A real server uses `mediqora.wsgi` and a provider: see [docs/SECURITY.md](../docs/SECURITY.md) and [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
+Sign-in is by email and password, so nothing needs sending. (A mobile-number code sender still exists in the code but the screens do not use it; it is off with `MEDIQORA_SMS=off`.) A real server uses `mediqora.wsgi`: see [docs/SECURITY.md](../docs/SECURITY.md) and [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
 
 To analyse a report without the server or an account:
 
@@ -35,8 +35,9 @@ number, unit or medical name. These checks catch slips, not every wrong sentence
 
 | Route | Does |
 |---|---|
-| `POST /api/auth/code` `{phone}` | send a six-digit code |
-| `POST /api/auth/verify` `{phone, code, name?, lang?, consent?}` | log in, or sign up with consent; sets a cookie |
+| `POST /api/auth/signup` `{email, password, mobile, name, lang, consent}` | create an account; sets a cookie |
+| `POST /api/auth/login` `{email, password}` | log in; sets a cookie |
+| `POST /api/me/password` `{current, new}` | change the password; other devices are logged out |
 | `POST /api/auth/logout` | end the session |
 | `GET`, `PATCH`, `DELETE /api/me` | profile; delete needs `{"confirm": "delete my account"}` |
 | `GET /api/me/export` | everything stored about you, except the original files |
