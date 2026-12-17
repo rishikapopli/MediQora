@@ -52,25 +52,29 @@ function AddOwn({ onAdded }: { onAdded: (report: Report, analyse: boolean) => vo
         <span className="text-sm text-soft">Drop a photo or PDF here, or choose one. Blood reports, prescriptions and doctor’s notes.</span>
         <input type="file" disabled={busy} accept="application/pdf,image/png,image/jpeg" className="sr-only" onChange={(e) => (choose(e.target.files?.[0]), (e.target.value = ''))} />
       </label>
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-        <label className="flex items-center gap-2">Type
-          <select aria-label="Type of document" value={kind} onChange={(e) => setKind(e.target.value)} className={select}>
-            <option value="auto">Find out</option>
-            {Object.entries(KINDS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-          </select>
-        </label>
-        <label className="flex items-center gap-2">Pregnant
-          <select aria-label="Pregnant?" value={pregnant} onChange={(e) => setPregnant(e.target.value)} className={select}>
-            <option value="">Not said</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-        </label>
-        <label className="flex min-h-11 items-center gap-2">
-          <input type="checkbox" checked={auto} onChange={(e) => (setAuto(e.target.checked), localStorage.setItem('mq-auto-ai', e.target.checked ? 'yes' : 'no'))} className="h-5 w-5 accent-plum" />
-          Analyse it with AI straight away (sends its values or text to the AI service)
-        </label>
-      </div>
+      <label className="mt-3 flex min-h-11 items-center gap-2 text-sm">
+        <input type="checkbox" checked={auto} onChange={(e) => (setAuto(e.target.checked), localStorage.setItem('mq-auto-ai', e.target.checked ? 'yes' : 'no'))} className="h-5 w-5 accent-plum" />
+        Analyse it with AI straight away (sends its values or text to the AI service)
+      </label>
+      <details className="text-sm">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">More details (optional)</summary>
+        <div className="mb-1 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl bg-card p-4">
+          <label className="flex items-center gap-2">Type
+            <select aria-label="Type of document" value={kind} onChange={(e) => setKind(e.target.value)} className={select}>
+              <option value="auto">Find out</option>
+              {Object.entries(KINDS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select>
+          </label>
+          <label className="flex items-center gap-2">Pregnant
+            <select aria-label="Pregnant?" value={pregnant} onChange={(e) => setPregnant(e.target.value)} className={select}>
+              <option value="">Not said</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <p className="basis-full text-soft">Pregnancy is only used to pick the right reference ranges for this document. It is kept only with this document, not in your profile.</p>
+        </div>
+      </details>
       <p role="status" className="mt-2 text-sm text-soft">{busy ? 'A photo can take up to half a minute.' : error}</p>
     </section>
   )

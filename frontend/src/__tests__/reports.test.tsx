@@ -78,6 +78,18 @@ describe('my reports', () => {
     await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.path.startsWith('/reports?type=auto'))).toBe(true))
   })
 
+  it('keeps the pregnancy and type choices tucked away until asked for, and sends them when set', async () => {
+    const calls = mockApi({ ...routes([]), 'POST /reports': report() })
+    render(<MyReports person={person} setPerson={() => {}} greet />)
+    await screen.findByText(/No documents yet/)
+    const details = screen.getByText('More details (optional)').closest('details')!
+    expect(details.open).toBe(false)
+    await userEvent.click(screen.getByText('More details (optional)'))
+    await userEvent.selectOptions(screen.getByLabelText('Pregnant?'), 'yes')
+    await userEvent.upload(screen.getByLabelText(/Add a document/), new File(['%PDF-1.4'], 'r.pdf', { type: 'application/pdf' }))
+    await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.path === '/reports?type=auto&pregnant=yes')).toBe(true))
+  })
+
   it('shows the problem when a file cannot be read', async () => {
     mockApi({ ...routes([]), 'POST /reports': { status: 422, body: { error: 'No text could be read from that file. Handwriting is not supported; try a clear printed page.' } } })
     render(<MyReports person={person} setPerson={() => {}} greet />)
