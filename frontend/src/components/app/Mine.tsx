@@ -14,7 +14,7 @@ const KINDS: Record<DocType, string> = { blood: 'Blood report', prescription: 'P
 const day = (r: Report) => new Date(r.report_date ?? r.added * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 const select = 'min-h-11 rounded-full border border-rule bg-card px-4 text-sm'
 
-function AddOwn({ onAdded }: { onAdded: (report: Report, analyse: boolean) => void }) {
+export function AddOwn({ onAdded }: { onAdded: (report: Report, analyse: boolean) => void }) {
   // Off until the person turns it on, and remembered on this device.
   const [auto, setAuto] = useState(() => localStorage.getItem('mq-auto-ai') === 'yes')
   const [kind, setKind] = useState('auto')
@@ -147,7 +147,7 @@ function Words({ text, lang }: { text: string; lang: ViewProps['person']['lang']
   )
 }
 
-export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boolean }) {
+export function MyReports({ person, setPerson }: ViewProps) {
   const [reports, setReports] = useState<Report[]>()
   const [chosen, setChosen] = useState('')
   const [analysis, setAnalysis] = useState<Analysis>()
@@ -174,7 +174,14 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
     setReports((await api<{ reports: Report[] }>('/reports')).reports)
     if (select) setChosen(select)
   }), [run])
-  useEffect(() => void load(), [load])
+  // A document added on Home arrives here already chosen, and is analysed at once if that was asked for.
+  useEffect(() => {
+    const fresh = sessionStorage.getItem('mq-open-id') ?? ''
+    if (fresh && sessionStorage.getItem('mq-auto-id') === fresh) setAuto(fresh)
+    sessionStorage.removeItem('mq-open-id')
+    sessionStorage.removeItem('mq-auto-id')
+    void load(fresh || undefined)
+  }, [load])
   useEffect(() => void api<AiStatus>('/status').then(setAi, () => {}), [])
   const analyse = useCallback((id: string) => run(async () => setAnalysis(await api<Analysis>(`/reports/${id}/analysis?lang=${lang}`))), [run, lang])
   useEffect(() => {
@@ -198,34 +205,27 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
 
   return (
     <>
-      <Title note={reports && !reports.length ? 'Add your first document to begin.' : greet ? 'Your newest document is below.' : 'Choose a document.'}>{greet ? `Hello, ${person.name}.` : 'My reports'}</Title>
-      <div className="mb-6"><AddOwn onAdded={(r, analyseToo) => (setAuto(analyseToo ? r.id : ''), void load(r.id))} /></div>
+      <Title note={reports && !reports.length ? 'Add your first document to begin.' : 'All your documents. Choose one to read it.'}>My reports</Title>
+      <p className="mb-5"><a href="#/app" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4"><Upload size={15} aria-hidden /> Add a document</a></p>
 
       {!reports && !message && <div role="status" className="space-y-3"><span className="sr-only">Loading your documents…</span><Skeleton className="h-12 w-2/3" /><Skeleton className="h-40 w-full" /></div>}
-      {reports && !report && (
-        <section aria-label="How it works" className="mb-4 rounded-3xl bg-card p-6 sm:p-8">
-          <h2 className="text-3xl">No documents yet</h2>
-          <ol className="mt-4 grid gap-4 md:grid-cols-3">
-            {[['Add a report', 'A photo or PDF of a blood report, prescription or doctor’s note.'], ['Read it in plain words', 'Each result is explained in English, हिन्दी or ਪੰਜਾਬੀ, and you can listen to it.'], ['Ask your doctor', 'You get questions worth asking at your next visit. MediQora explains. It does not diagnose.']].map(([title, text], i) => (
-              <li key={title} className="flex gap-3">
-                <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lavender font-serif text-xl">{i + 1}</span>
-                <span><strong className="block">{title}</strong><span className="text-soft">{text}</span></span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      {reports && !report && <p className="mb-4 rounded-3xl bg-card p-6 text-lg">No documents yet. <a href="#/app" className="font-semibold underline underline-offset-4">Add a photo or PDF on Home</a>: a blood report, prescription or doctor’s note.</p>}
       {ai && !ai.text.length && <p className="mb-4 rounded-2xl bg-blush px-5 py-3 text-sm"><strong>AI explanations and translation are off.</strong> They are not available right now. Your reports, trends, glossary and medicines still work.</p>}
       <p role="alert" className="mb-3 text-sm font-semibold text-emph">{message}</p>
 
       {report && (
         <>
           {reports!.length > 1 && (
-            <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Document">
+            <ul className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Your documents">
               {reports!.map((r) => (
-                <button key={r.id} type="button" aria-pressed={r === report} onClick={() => setChosen(r.id)} className={`min-h-11 rounded-full border px-5 text-sm font-semibold ${r === report ? 'border-plum bg-plum text-porcelain' : 'border-rule bg-card'}`}>{KINDS[r.doc_type]} · {day(r)}</button>
+                <li key={r.id}>
+                  <button type="button" aria-pressed={r === report} onClick={() => setChosen(r.id)} className={`flex w-full flex-col rounded-2xl border p-4 text-left ${r === report ? 'border-plum bg-blush' : 'border-rule bg-card hover:bg-oat'}`}>
+                    <span className="font-semibold">{KINDS[r.doc_type]} · {day(r)}</span>
+                    <span className="text-sm text-soft">{r.results.length ? `${r.results.length} ${r.results.length === 1 ? 'test' : 'tests'} found` : 'No test values found'}</span>
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <label className="flex flex-wrap items-center gap-2 text-sm">

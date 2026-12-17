@@ -5,6 +5,7 @@ import type { Route } from '../../useRoute'
 import { Logo } from '../brand/Logo'
 import { Glossary } from './Glossary'
 import { Medicines } from './Medicines'
+import { Home } from './Home'
 import { MyReports, MyTrends } from './Mine'
 import { Avatar, Profile } from './Profile'
 import { Questions } from './Questions'
@@ -46,7 +47,8 @@ export function Dashboard({ view, me, onSignOut, onUpdate, notice, ...props }: V
     view === 'saved' ? <Saved /> :
     view === 'questions' ? <Questions {...props} /> :
     view === 'profile' ? <Profile {...props} me={me} onUpdate={onUpdate} onSignOut={onSignOut} /> :
-    <MyReports key={view} {...props} greet={view === 'today'} />
+    view === 'today' ? <Home {...props} /> :
+    <MyReports key={view} {...props} />
   const logOut = () => void api('/auth/logout', 'POST').then(onSignOut, (e: Error) => window.alert(`Could not log out: ${e.message}`))
   return (
     <div className="min-h-dvh bg-porcelain lg:grid lg:grid-cols-[15rem_1fr]">

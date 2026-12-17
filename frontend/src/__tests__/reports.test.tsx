@@ -69,38 +69,17 @@ describe('my reports', () => {
     'GET /glossary': { terms: [], suggestions: [], categories: {}, types: {} },
   })
 
-  it('shows the empty state, then reads an uploaded file and selects it', async () => {
-    const calls = mockApi({ ...routes([]), 'POST /reports': report() })
-    render(<MyReports person={person} setPerson={() => {}} greet />)
+  it('shows the empty state with a way to add a document from Home', async () => {
+    mockApi(routes([]))
+    render(<MyReports person={person} setPerson={() => {}} />)
     expect(await screen.findByText(/No documents yet/)).toBeInTheDocument()
-    const file = new File(['%PDF-1.4'], 'report.pdf', { type: 'application/pdf' })
-    await userEvent.upload(screen.getByLabelText(/Add a document/), file)
-    await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.path.startsWith('/reports?type=auto'))).toBe(true))
-  })
-
-  it('keeps the pregnancy and type choices tucked away until asked for, and sends them when set', async () => {
-    const calls = mockApi({ ...routes([]), 'POST /reports': report() })
-    render(<MyReports person={person} setPerson={() => {}} greet />)
-    await screen.findByText(/No documents yet/)
-    const details = screen.getByText('More details (optional)').closest('details')!
-    expect(details.open).toBe(false)
-    await userEvent.click(screen.getByText('More details (optional)'))
-    await userEvent.selectOptions(screen.getByLabelText('Pregnant?'), 'yes')
-    await userEvent.upload(screen.getByLabelText(/Add a document/), new File(['%PDF-1.4'], 'r.pdf', { type: 'application/pdf' }))
-    await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.path === '/reports?type=auto&pregnant=yes')).toBe(true))
-  })
-
-  it('shows the problem when a file cannot be read', async () => {
-    mockApi({ ...routes([]), 'POST /reports': { status: 422, body: { error: 'No text could be read from that file. Handwriting is not supported; try a clear printed page.' } } })
-    render(<MyReports person={person} setPerson={() => {}} greet />)
-    await screen.findByText(/No documents yet/)
-    await userEvent.upload(screen.getByLabelText(/Add a document/), new File(['x'], 'scan.png', { type: 'image/png' }))
-    expect(await screen.findByText(/Handwriting is not supported/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Add a photo or PDF on Home/ })).toHaveAttribute('href', '#/app')
+    expect(screen.queryByLabelText(/Add a document/)).not.toBeInTheDocument()
   })
 
   it('shows loading, then the report with its results and a preview error that does not break the page', async () => {
     mockApi(routes([report()]))
-    render(<MyReports person={person} setPerson={() => {}} greet={false} />)
+    render(<MyReports person={person} setPerson={() => {}} />)
     expect(screen.getByText('Loading your documents…')).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: 'TSH' })).toBeInTheDocument()
     expect(await screen.findByText(/preview could not be shown/i)).toBeInTheDocument()
@@ -113,7 +92,7 @@ describe('my reports', () => {
       'GET /reports/r1/analysis': () => analysis([result({ status: confirmed ? 'high' : 'check', review: confirmed ? [] : ['more than one number on the line'], confirmed })]),
       'PATCH /reports/r1': () => ((confirmed = true), report()),
     })
-    render(<MyReports person={person} setPerson={() => {}} greet={false} />)
+    render(<MyReports person={person} setPerson={() => {}} />)
     const card = (await screen.findByRole('heading', { name: 'TSH' })).closest('article')!
     expect(within(card).getByText(/more than one number/)).toBeInTheDocument()
     await userEvent.click(within(card).getByRole('button', { name: 'This is right' }))
@@ -123,7 +102,7 @@ describe('my reports', () => {
 
   it('says AI is off when the server has no key', async () => {
     mockApi({ ...routes([report()]), 'GET /status': { text: [], voice: false } })
-    render(<MyReports person={person} setPerson={() => {}} greet />)
+    render(<MyReports person={person} setPerson={() => {}} />)
     expect(await screen.findByText(/AI explanations and translation are off/)).toBeInTheDocument()
   })
 })
