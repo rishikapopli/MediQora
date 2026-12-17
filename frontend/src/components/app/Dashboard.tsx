@@ -1,5 +1,5 @@
-import { Bookmark, BookOpen, ChartLine, FileText, House, LogOut, MessageCircleQuestion, Pill } from 'lucide-react'
-import type { Dispatch, SetStateAction } from 'react'
+import { Bookmark, BookOpen, ChartLine, FileText, House, LogOut, MessageCircleQuestion, Pill, X } from 'lucide-react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { api, type Lang, type Me } from '../../api'
 import type { Route } from '../../useRoute'
 import { Logo } from '../brand/Logo'
@@ -25,6 +25,18 @@ const NAV = [
 ] as const
 /* A phone bar fits five; the others sit in the top corner there. */
 const TOP = ['trends', 'saved']
+
+/* A message that sits above the page and can be closed, instead of red text pushed into the layout. */
+function Toast({ message }: { message: string }) {
+  const [closed, setClosed] = useState('')
+  if (!message || closed === message) return null
+  return (
+    <div role="alert" className="fixed inset-x-4 bottom-20 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-plum px-5 py-3 text-sm font-semibold text-porcelain shadow-lift lg:bottom-6">
+      <span className="min-w-0 flex-1">{message.replace(/^Not saved: /, 'Could not save: ')}</span>
+      <button type="button" onClick={() => setClosed(message)} aria-label="Close message" className="grid h-9 w-9 shrink-0 place-items-center rounded-full hover:bg-porcelain/15"><X size={16} aria-hidden /></button>
+    </div>
+  )
+}
 
 export function Dashboard({ view, me, onSignOut, onUpdate, notice, ...props }: ViewProps & { view: Route; me: Me; onSignOut: () => void; onUpdate: (me: Me) => void; notice: string }) {
   const screen =
@@ -67,12 +79,12 @@ export function Dashboard({ view, me, onSignOut, onUpdate, notice, ...props }: V
           </span>
         </header>
         <p className="bg-blush px-5 py-2 text-center text-xs font-semibold lg:px-8">Early version on this computer. Always check numbers against your paper report.</p>
-        <p role="alert" className="px-5 text-center text-sm font-semibold text-emph">{notice}</p>
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl px-5 py-7 outline-none lg:px-10 lg:py-9">
           {screen}
         </main>
       </div>
 
+      <Toast message={notice} />
       <nav aria-label="Dashboard" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-rule bg-card lg:hidden">
         {NAV.filter((n) => !TOP.includes(n.view)).map(({ view: v, href, label, Icon }) => (
           <a key={v} href={href} aria-current={view === v ? 'page' : undefined} className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-semibold ${view === v ? 'bg-blush' : 'text-muted'}`}>

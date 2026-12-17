@@ -3,6 +3,7 @@ import { Bookmark, BookmarkCheck, ExternalLink, Sparkles } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { api, LANGS, type AiStatus, type Explanation, type Lang, type Saved, type SourceRef, type Translation } from '../../api'
 import { Listen } from './Listen'
+import { Skeleton } from './parts'
 
 export function useLoad<T>(path: string | null) {
   const [state, setState] = useState<{ path: string | null; data?: T; error?: string }>({ path: null })
@@ -24,7 +25,12 @@ export function useLoad<T>(path: string | null) {
 export const useAi = () => useLoad<AiStatus>('/status').data
 
 export function Loading({ state }: { state: { loading: boolean; error?: string; retry: () => void } }) {
-  if (state.loading) return <p role="status" className="rounded-3xl bg-card p-7">Fetching from the source… the first time can take a few seconds.</p>
+  if (state.loading) return (
+    <div role="status" className="space-y-3">
+      <Skeleton className="h-16 w-full" /><Skeleton className="h-16 w-4/5" />
+      <p className="text-sm text-soft">Fetching from the source… the first time can take a few seconds.</p>
+    </div>
+  )
   if (!state.error) return null
   return (
     <div role="alert" className="rounded-3xl bg-blush p-7">
