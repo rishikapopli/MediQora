@@ -63,6 +63,11 @@ The website runs on Vercel and the API on Render's free plan, as described in `r
 users: the free plan erases accounts and reports whenever the service restarts, and it sleeps
 when idle. A real deployment is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+The deployed website counts visits with Vercel Web Analytics (`@vercel/analytics`). It sends only the home
+address, never a screen inside the app, a search or anything from an account, and it does nothing on your
+own computer. Switch it on in the Vercel project's Analytics tab; remove `<Analytics />` from
+`frontend/src/main.tsx` to drop it.
+
 ## Design lab
 
 Six experimental website concepts live at `#/design-lab` (for example `http://localhost:5173/#/design-lab`). They are separate from the real app, use only invented sample data, and are loaded on demand. Code: `frontend/src/design-lab/`. The only change outside it is `frontend/src/main.tsx`, which shows the lab for those addresses.

@@ -40,6 +40,7 @@ Nothing here is a compliance claim: MediQora has had no external security review
 |---|---|---|
 | Gemini (Google) | Blood results as described above; document text with recognised details removed; text to be read aloud; public source text | Only after the person allows it for that action |
 | Claude (Anthropic) | The same, only if `ANTHROPIC_API_KEY` is set and Gemini fails. Never tried with the real service | Same |
+| Vercel Web Analytics (demo website only) | That the home address was opened, with country, browser and device. The page address is cut off at `#` and `?` in the browser first, so no screen, search, id or report detail is sent. Not sent when running with `npm run dev` | On each visit to the deployed site |
 | RxNorm, DailyMed/openFDA, MedlinePlus, PubMed, ClinicalTrials.gov | The words someone searched for, and public identifiers | When they search or open a profile (signed in only) |
 
 Original files are never sent anywhere, and nothing personal is sent to the public sources. Report text goes to an AI service for translation (after a preview the person can edit) and for the analysis of documents that are not blood reports (with recognised details removed, but without a preview step: a gap).
