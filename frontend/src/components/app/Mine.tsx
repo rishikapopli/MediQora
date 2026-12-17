@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api, LANGS, type AiStatus, type Analysis, type Context, type DocType, type Interpretation, type Report, type ReportAnswer, type Term, type TrendPoint, type Trends, type Lang } from '../../api'
 import type { ViewProps } from './Dashboard'
 import { Listen } from './Listen'
-import { Title } from './parts'
+import { Skeleton, Title } from './parts'
 import { ReportAI } from './ReportAI'
 import { ResultCard } from './ResultCard'
 import { statusLabel, words } from './i18n'
@@ -32,29 +32,47 @@ function AddOwn({ onAdded }: { onAdded: (report: Report, analyse: boolean) => vo
       setBusy(false)
     }
   }
+  const ACCEPT = ['application/pdf', 'image/png', 'image/jpeg']
+  const [over, setOver] = useState(false)
+  const choose = (file?: File) => {
+    if (!file) return
+    if (!ACCEPT.includes(file.type)) return setError('Add a PDF, or a PNG or JPEG photo.')
+    void send(file)
+  }
   return (
-    <div className="max-w-md">
-      <div className="flex flex-wrap gap-2">
-        <select aria-label="Type of document" value={kind} onChange={(e) => setKind(e.target.value)} className={select}>
-          <option value="auto">Type: find out</option>
-          {Object.entries(KINDS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-        </select>
-        <select aria-label="Pregnant?" value={pregnant} onChange={(e) => setPregnant(e.target.value)} className={select}>
-          <option value="">Pregnant: not said</option>
-          <option value="yes">Pregnant: yes</option>
-          <option value="no">Pregnant: no</option>
-        </select>
-        <label className={`inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full bg-plum px-6 text-sm font-semibold text-porcelain focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent hover:bg-plum-soft ${busy ? 'opacity-60' : ''}`}>
-          <Upload size={17} aria-hidden /> {busy ? 'Reading…' : 'Add a document'}
-          <input type="file" disabled={busy} accept="application/pdf,image/png,image/jpeg" className="sr-only" onChange={(e) => (e.target.files?.[0] && send(e.target.files[0]), (e.target.value = ''))} />
+    <section aria-label="Upload area" className="w-full">
+      <label
+        onDragOver={(e) => (e.preventDefault(), setOver(true))}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => (e.preventDefault(), setOver(false), choose(e.dataTransfer.files[0]))}
+        className={`flex cursor-pointer flex-col items-center gap-2 rounded-3xl border-2 border-dashed px-6 py-8 text-center focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent ${over ? 'border-plum bg-blush' : 'border-plum/40 bg-card hover:bg-blush'} ${busy ? 'opacity-60' : ''}`}
+      >
+        <Upload size={28} aria-hidden className="text-plum" />
+        <span className="text-lg font-semibold">{busy ? 'Reading…' : 'Add a document'}</span>
+        <span className="text-sm text-soft">Drop a photo or PDF here, or choose one. Blood reports, prescriptions and doctor’s notes.</span>
+        <input type="file" disabled={busy} accept="application/pdf,image/png,image/jpeg" className="sr-only" onChange={(e) => (choose(e.target.files?.[0]), (e.target.value = ''))} />
+      </label>
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <label className="flex items-center gap-2">Type
+          <select aria-label="Type of document" value={kind} onChange={(e) => setKind(e.target.value)} className={select}>
+            <option value="auto">Find out</option>
+            {Object.entries(KINDS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+          </select>
+        </label>
+        <label className="flex items-center gap-2">Pregnant
+          <select aria-label="Pregnant?" value={pregnant} onChange={(e) => setPregnant(e.target.value)} className={select}>
+            <option value="">Not said</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+        <label className="flex min-h-11 items-center gap-2">
+          <input type="checkbox" checked={auto} onChange={(e) => (setAuto(e.target.checked), localStorage.setItem('mq-auto-ai', e.target.checked ? 'yes' : 'no'))} className="h-5 w-5 accent-plum" />
+          Analyse it with AI straight away (sends its values or text to the AI service)
         </label>
       </div>
-      <label className="mt-2 flex min-h-11 items-center gap-2 text-sm">
-        <input type="checkbox" checked={auto} onChange={(e) => (setAuto(e.target.checked), localStorage.setItem('mq-auto-ai', e.target.checked ? 'yes' : 'no'))} className="h-5 w-5 accent-plum" />
-        Analyse it with AI straight away (sends its values or text to the AI service)
-      </label>
       <p role="status" className="mt-2 text-sm text-soft">{busy ? 'A photo can take up to half a minute.' : error}</p>
-    </div>
+    </section>
   )
 }
 
@@ -176,14 +194,24 @@ export function MyReports({ person, setPerson, greet }: ViewProps & { greet: boo
 
   return (
     <>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <Title note={greet ? 'Your newest document is below.' : 'Choose a document.'}>{greet ? `Hello, ${person.name}.` : 'My reports'}</Title>
-        <AddOwn onAdded={(r, analyseToo) => (setAuto(analyseToo ? r.id : ''), void load(r.id))} />
-      </div>
+      <Title note={reports && !reports.length ? 'Add your first document to begin.' : greet ? 'Your newest document is below.' : 'Choose a document.'}>{greet ? `Hello, ${person.name}.` : 'My reports'}</Title>
+      <div className="mb-6"><AddOwn onAdded={(r, analyseToo) => (setAuto(analyseToo ? r.id : ''), void load(r.id))} /></div>
 
-      {!reports && !message && <p role="status" className="rounded-3xl bg-card p-8">Loading your documents…</p>}
-      {reports && !report && <p className="rounded-3xl bg-card p-8 text-lg">No documents yet. Add a photo or PDF of a blood report, prescription or doctor’s note.</p>}
-      {ai && !ai.text.length && <p className="mb-4 rounded-2xl bg-blush px-5 py-3 text-sm"><strong>AI explanations and translation are off.</strong> Add GEMINI_API_KEY to <code>backend/.env</code> and restart the backend.</p>}
+      {!reports && !message && <div role="status" className="space-y-3"><span className="sr-only">Loading your documents…</span><Skeleton className="h-12 w-2/3" /><Skeleton className="h-40 w-full" /></div>}
+      {reports && !report && (
+        <section aria-label="How it works" className="mb-4 rounded-3xl bg-card p-6 sm:p-8">
+          <h2 className="text-3xl">No documents yet</h2>
+          <ol className="mt-4 grid gap-4 md:grid-cols-3">
+            {[['Add a report', 'A photo or PDF of a blood report, prescription or doctor’s note.'], ['Read it in plain words', 'Each result is explained in English, हिन्दी or ਪੰਜਾਬੀ, and you can listen to it.'], ['Ask your doctor', 'You get questions worth asking at your next visit. MediQora explains. It does not diagnose.']].map(([title, text], i) => (
+              <li key={title} className="flex gap-3">
+                <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lavender font-serif text-xl">{i + 1}</span>
+                <span><strong className="block">{title}</strong><span className="text-soft">{text}</span></span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {ai && !ai.text.length && <p className="mb-4 rounded-2xl bg-blush px-5 py-3 text-sm"><strong>AI explanations and translation are off.</strong> They are not available right now. Your reports, trends, glossary and medicines still work.</p>}
       <p role="alert" className="mb-3 text-sm font-semibold text-emph">{message}</p>
 
       {report && (

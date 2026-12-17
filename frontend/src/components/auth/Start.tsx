@@ -59,7 +59,7 @@ export function Start({ onOpen, onSignedIn }: { onOpen: (p: PanelId) => void; on
           <Heading title="Get started">This account is just for you, and your own reports.</Heading>
           <Field label="Your first name" autoComplete="given-name" value={name} error={errors.name} onChange={(e) => (setName(e.target.value), setErrors({ ...errors, name: undefined }))} />
           <Field label="Email address" type="email" inputMode="email" autoComplete="email" value={email} error={errors.email} onChange={(e) => (setEmail(e.target.value), setErrors({ ...errors, email: undefined }))} />
-          <PasswordField label="Password" autoComplete="new-password" value={password} error={errors.password} onChange={(e) => (setPassword(e.target.value), setErrors({ ...errors, password: undefined }))} />
+          <PasswordField label="Password" hint={password.length >= PASSWORD_MIN ? `Long enough: ${password.length} characters.` : `At least ${PASSWORD_MIN} characters. ${password.length} so far.`} autoComplete="new-password" value={password} error={errors.password} onChange={(e) => (setPassword(e.target.value), setErrors({ ...errors, password: undefined }))} />
           <Field label="Mobile number" prefix="+91" type="tel" inputMode="numeric" autoComplete="tel-national" value={mobile} error={errors.mobile} onChange={(e) => (setMobile(digits(e.target.value, 10)), setErrors({ ...errors, mobile: undefined }))} />
           <Submit>Continue</Submit>
           <p className="text-center text-sm text-soft">Been here before? <a href="#/login" className="font-semibold underline underline-offset-4">Log in</a></p>

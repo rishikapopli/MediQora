@@ -40,7 +40,7 @@ export function Submit({ children }: { children: ReactNode }) {
 }
 
 /* A password box with a button to show what was typed. */
-export function PasswordField({ label, error, ...input }: { label: string; error?: string } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+export function PasswordField({ label, error, hint, ...input }: { label: string; error?: string; hint?: string } & Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
   const [shown, setShown] = useState(false)
   const id = useId()
   return (
@@ -50,7 +50,7 @@ export function PasswordField({ label, error, ...input }: { label: string; error
         <input id={id} type={shown ? 'text' : 'password'} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} className="min-h-14 w-full min-w-0 bg-transparent px-4 text-lg outline-none" {...input} />
         <button type="button" aria-pressed={shown} onClick={() => setShown(!shown)} className="mr-2 min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold text-soft hover:text-plum">{shown ? 'Hide' : 'Show'}</button>
       </div>
-      {error && <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-semibold text-emph">{error}</p>}
+      {error ? <p id={`${id}-error`} role="alert" className="mt-2 text-sm font-semibold text-emph">{error}</p> : hint && <p className="mt-2 text-sm text-soft">{hint}</p>}
     </div>
   )
 }

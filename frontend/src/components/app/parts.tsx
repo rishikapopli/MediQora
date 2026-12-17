@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
 
+/* A soft grey block that stands in for something still loading. */
+export const Skeleton = ({ className = '' }: { className?: string }) => <div aria-hidden className={`animate-pulse rounded-2xl bg-rule/70 ${className}`} />
+
 export function Title({ children, note }: { children: ReactNode; note: ReactNode }) {
   return (
     <header className="mb-7">
