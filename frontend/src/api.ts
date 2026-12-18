@@ -45,6 +45,23 @@ export type Medicine = {
   sections: { key: string; heading: string; text: string; cut: boolean }[]; source: SourceRef | null
   links: { title: string; url: string }[]; india: { status: string; links: { title: string; url: string }[] }
 }
+export type MedReport = {
+  lang: Lang; emergency: string; note: string; cut: string[]
+  facts: {
+    name: string; indian_name: string | null; ingredients: string[]; classes: string[]; brands: string[]; forms: string[]; manufacturer: string | null
+    dosing: { text: string; cut: boolean } | null; source: SourceRef | Record<string, never>; jurisdiction: string
+    india: { status: string; links: { title: string; url: string }[] }; links: { title: string; url: string }[]
+  }
+  report: {
+    summary: string; uses: { conditions: string[]; symptoms: string[] }; how: { simple: string; inside_body: string[] }
+    side_effects: { common: string[]; less_common: string[]; serious: string[]; urgent: string[] }
+    precautions: { conditions: string[]; allergies: string[]; pregnancy_breastfeeding: string[]; age: string[]; liver_kidney: string[] }
+    interactions: { medicines: { with: string; why: string }[]; warnings: string[] }; storage: string[]; faqs: { question: string; answer: string }[]
+  }
+  references: Record<string, { key: string; heading: string }[]>
+}
+export type MedAnswer = { points: { text: string; sections: string[] }[]; not_covered: string[]; enough: 'yes' | 'partly' | 'no'; lang: Lang; emergency: string; note: string; used: { key: string; heading: string; quote: string }[] }
+export type Resolved = { brand: string; ingredients: { rxcui: string; name: string }[]; unconfirmed: string[]; sure: boolean; note: string }
 export type Check = {
   identified: { asked: string; rxcui: string; name: string; ingredients: string[]; has_label: boolean }[]
   unidentified: { name: string; suggestions: string[] }[]

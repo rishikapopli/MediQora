@@ -10,6 +10,7 @@ from urllib.parse import parse_qs
 from . import ai, analyse, auth, glossary, interactions, interpret, library, read, reports, translate
 from .glossary import Glossary
 from .medicines import Medicines
+from .medreport import MedReport
 from .rag import Rag
 from .research import Research
 from .sources import Sources
@@ -53,6 +54,9 @@ class Api:
                 ("GET", r"/api/glossary/topics", self.glossary_topics),
                 ("GET", r"/api/medicines", self.medicines),
                 ("GET", r"/api/medicines/(\d+)", self.medicine),
+                ("POST", r"/api/medicines/resolve", self.resolve_brand),
+                ("POST", r"/api/medicines/(\d+)/report", self.medicine_report),
+                ("POST", r"/api/medicines/(\d+)/ask", self.medicine_ask),
                 ("POST", r"/api/interactions", self.interactions),
                 ("GET", r"/api/research/papers", self.papers),
                 ("GET", r"/api/research/trials", self.trials),
@@ -402,6 +406,25 @@ class Api:
         self.allowed(environ, user_id, body)
         explainer = Explain(self.ai, self.words, self.drugs, self.research)
         return explainer.explain(body.get("kind"), body.get("ref"), body.get("lang") or self.profile(user_id)["lang"])
+
+    def medicine_report(self, environ, headers, rxcui):
+        user_id = self.seeker(environ)
+        body = self.json_body(environ)
+        self.allowed(environ, user_id, body)
+        return MedReport(self.ai, self.drugs).report(rxcui, body.get("lang") or self.profile(user_id)["lang"])
+
+    def medicine_ask(self, environ, headers, rxcui):
+        user_id = self.seeker(environ)
+        body = self.json_body(environ)
+        self.allowed(environ, user_id, body)
+        profile = self.profile(user_id)
+        return MedReport(self.ai, self.drugs).ask(rxcui, body.get("question"), body.get("lang") or profile["lang"], profile["name"])
+
+    def resolve_brand(self, environ, headers):
+        user_id = self.seeker(environ)
+        body = self.json_body(environ)
+        self.allowed(environ, user_id, body)
+        return MedReport(self.ai, self.drugs).resolve(body.get("name"))
 
     def ask_report(self, environ, headers, report_id):
         """An analysis of one report, or an answer about it, from the report and public sources."""

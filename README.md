@@ -20,7 +20,7 @@ After signing up, a person has:
 - **Home**: add a document (photo or PDF), see the latest result at a glance, and jump to the other parts.
 - **Reports**: every document as a card, with the page, each result against the lab's own range, a plain explanation and questions to ask the doctor. Explanations can be read aloud.
 - **Trends**: how a test changes across dated reports.
-- **Medicines** (MediDrug): official label information, a short list of common Indian brands, and a check of medicines together.
+- **Medicines** (MediDrug): official label information, a nine-section AI-written report built only from that label (with sources, label date and the 112 emergency number), a medicine-specific Ask AI, a short list of common Indian brands plus an AI suggestion marked as a guess for brands it does not list, and a check of medicines together. The reports come from US FDA labels: a US label is not proof that an Indian brand has the same formulation.
 - **Glossary** (MediGlossary): medical words in English, Hindi or Punjabi, one language at a time, with sourced profiles and read-aloud. Medicine and glossary pages can also be explained by AI on request.
 - **Questions** and **Saved**: questions for the doctor, and words, medicines or papers kept for later.
 - **Profile and settings** (open your name at the bottom of the sidebar): details, explanation language, light or dark appearance, change password, log out, delete account.

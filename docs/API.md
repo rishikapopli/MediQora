@@ -30,6 +30,9 @@ and from an allowed website origin. Routes that send anything to an AI service n
 | `GET /api/trends` | values across dated reports |
 | `GET /api/glossary?q&category&type` · `/entry?id=` · `/topics?q=` | word search; sourced profile; MedlinePlus topics |
 | `GET /api/medicines?q&by&page` · `/api/medicines/{rxcui}` | RxNorm search; label profile |
+| `POST /api/medicines/{rxcui}/report` `{lang, allow_ai}` | nine-section medicine report written by AI from one US label only; sections the label lacks stay empty; returns sources, jurisdiction, label date and the 112 emergency line; cached per label and language |
+| `POST /api/medicines/{rxcui}/ask` `{question, lang, allow_ai}` | answer to one question from that label only, citing label sections |
+| `POST /api/medicines/resolve` `{name, allow_ai}` | for a brand no list knows: AI suggests usual ingredients, only ones RxNorm confirms are kept; marked as a guess |
 | `POST /api/interactions` `{medicines, conditions?}` | label-based interaction check, quoting the labels |
 | `GET /api/research/papers` · `/trials` | PubMed, ClinicalTrials.gov |
 | `POST /api/translate` `{text, lang, names?, allow_ai}` | plain words for public source text |

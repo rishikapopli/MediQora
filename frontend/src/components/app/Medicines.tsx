@@ -1,11 +1,12 @@
 /* MediDrug: search and profiles. Every line of medicine information is quoted from a source. */
 import { Search } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { LANGS, type Found, type Lang, type Medicine, type Saved } from '../../api'
+import { api, LANGS, type Found, type Lang, type Medicine, type Resolved, type Saved } from '../../api'
 import type { ViewProps } from './Dashboard'
 import { Interactions } from './Interactions'
 import { Chips, Explain, Loading, note, Out, PlainWords, Save, Source, useAi, useLoad } from './lib'
 import { Listen } from './Listen'
+import { MedicineReport } from './MedicineReport'
 import { Title } from './parts'
 import { Research } from './Research'
 
@@ -75,6 +76,7 @@ function Find({ start }: { start: string }) {
           {data.suggestions.length > 0 && <> Did you mean {data.suggestions.map((s) => <button key={s} type="button" onClick={() => search(s)} className="mx-1 font-semibold underline underline-offset-4">{s}</button>)}? Check the spelling on the pack before choosing: similar names can be very different medicines.</>}
         </p>
       )}
+      {data && !data.results.length && !data.missed?.length && asked.by === 'name' && <Unlisted key={asked.q} name={asked.q} />}
       {data && data.results.length > 0 && (
         <>
           <p className="mb-2 text-sm text-muted">From {data.source}. Check that the name matches the active ingredient on your pack: some brand names are shared by different substances.</p>
@@ -96,6 +98,45 @@ function Find({ start }: { start: string }) {
         </>
       )}
     </>
+  )
+}
+
+/* A brand no list here knows: the AI may suggest what it usually contains, but only ingredients RxNorm confirms are kept. */
+function Unlisted({ name }: { name: string }) {
+  const ai = useAi()
+  const [found, setFound] = useState<Resolved>()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const ask = async () => {
+    setBusy(true)
+    setError('')
+    try {
+      setFound(await api<Resolved>('/medicines/resolve', 'POST', { name, allow_ai: true }))
+    } catch (problem) {
+      setError((problem as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="mt-3 rounded-3xl bg-lavender p-6">
+      <h2 className="font-serif text-2xl">Not found? Ask AI what “{name}” usually contains</h2>
+      <p className="mt-1 text-sm">No official source here lists this brand. The AI can suggest its usual ingredients. Only the brand name is sent, and each suggested ingredient is checked against RxNorm. This is a guess: compare it with the composition on your strip.</p>
+      <button type="button" disabled={busy || !ai?.text.length} onClick={ask} className="mt-3 min-h-11 rounded-full bg-plum px-5 text-sm font-semibold text-porcelain disabled:opacity-50">{busy ? 'Asking…' : 'Ask AI for a suggestion'}</button>
+      {ai && !ai.text.length && <span className="ml-2 text-xs">AI is off on this server.</span>}
+      {error && <p role="alert" className="mt-2 text-sm font-semibold text-emph">{error}</p>}
+      {found && (
+        <div aria-live="polite" className="mt-3">
+          {found.ingredients.length > 0 ? (
+            <ul className="grid gap-3 md:grid-cols-2">
+              {found.ingredients.map((i) => <li key={i.rxcui}><a href={drugLink(i.rxcui)} className="block rounded-2xl bg-card p-5 hover:bg-oat"><span className="font-serif text-3xl">{i.name}</span><span className="block text-sm text-muted">AI suggestion, confirmed as a real ingredient in RxNorm</span></a></li>)}
+            </ul>
+          ) : <p className="rounded-2xl bg-card p-4">The AI could not name this brand’s ingredients with confidence. Type the ingredient from the “IP” line on the pack instead.</p>}
+          {found.unconfirmed.length > 0 && <p className="mt-2 text-sm">Not found in RxNorm, so left out: {found.unconfirmed.join(', ')}.</p>}
+          <p className="mt-2 text-xs">{found.note}{!found.sure && ' The AI was not fully sure.'}</p>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -123,6 +164,8 @@ function Profile({ rxcui, person, setPerson }: ViewProps & { rxcui: string }) {
               <button type="button" disabled={person.own.includes(question!)} onClick={() => setPerson((p) => ({ ...p, own: [...p.own, question!] }))} className="min-h-11 rounded-full bg-plum px-5 text-sm font-semibold text-porcelain disabled:opacity-60">{person.own.includes(question!) ? 'In your questions' : 'Ask my doctor about this'}</button>
             </span>
           </div>
+          <MedicineReport rxcui={rxcui} lang={lang} setLang={(l) => setPerson((p) => ({ ...p, lang: l }))} title={title!} />
+          <h2 className="mb-3 font-serif text-3xl">The full label, word for word</h2>
           <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
             <article className="rounded-3xl bg-card p-6 shadow-lift">
               {!m.sections.length && <p>No US label was found for this name, so no medicine information is shown. If this is an Indian brand, search the active ingredient printed on the pack.</p>}
