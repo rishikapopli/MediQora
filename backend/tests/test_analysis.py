@@ -190,3 +190,28 @@ def test_gemini_request_shape_retry_and_fallback():
     backup.generate = lambda *a: '{"a": "from backup"}'
     answer, provider = ai.Service([ai.Gemini("k", refused), backup]).generate("s", {}, ai.obj({"a": ai.TEXT}), lambda a: None)
     assert provider == "fake" and answer["a"] == "from backup"
+
+
+INVOICE = ["TAX INVOICE", "Invoice No : 20418", "Bill To : Sharma Traders", "Item   Qty   Rate   Amount",
+           "Laptop stand   2   1,200   2,400", "GST 18%   432", "Total payable : 2,832", "Thank you for your business."]
+RECIPE = ["Dal tadka", "Ingredients : 1 cup toor dal, 2 tomatoes, 1 tsp cumin, ghee, salt", "Method : pressure cook the dal for 3 whistles."]
+DISCHARGE = ["City Hospital", "Discharge Summary", "Patient Name : Mrs. Ananya Verma", "Diagnosis : Viral fever",
+             "Consultant : Dr. Meera Iyer", "Advice : rest, plenty of fluids and review after one week."]
+
+
+@pytest.mark.parametrize("lines", [INVOICE, RECIPE], ids=["invoice", "recipe"])
+def test_a_document_that_is_not_medical_is_refused_and_not_kept(setup, lines):
+    app = setup[0]
+    app.ai = service(fake := FakeProvider())
+    client = signed_in(setup)
+    for query in ("", "?type=other", "?type=note"):
+        status, out = client("POST", f"/api/reports{query}", document(lines), "application/pdf")
+        assert status == 422 and "does not look like a medical document" in out["error"]
+    assert client("GET", "/api/reports")[1]["reports"] == []
+    assert fake.requests == []  # nothing was passed to an AI
+
+
+def test_a_medical_document_without_known_tests_is_still_accepted(setup):
+    client = signed_in(setup)
+    assert add(client, document(DISCHARGE))["doc_type"] == "other"
+    assert add(client, document(NOTE))["doc_type"] == "prescription"

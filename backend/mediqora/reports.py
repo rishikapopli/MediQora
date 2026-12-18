@@ -14,7 +14,7 @@ from pathlib import Path
 import pypdfium2
 from PIL import Image, ImageOps
 
-from . import mask, read
+from . import mask, medical, read
 from .errors import Problem
 from .parse import cross_check, other_rows, parse
 from .store import Store
@@ -108,6 +108,7 @@ def add(store: Store, user_id: int, content_type: str, content: bytes, doc_type:
         except Exception:
             raise Problem(422, "Could not read that file.")
 
+    known = list(rows)  # tests we recognise, before any unknown ones are added
     if doc_type in ("auto", "blood"):
         # Unknown tests read from a picture have only one reader behind them.
         for row in other_rows(text):
@@ -120,6 +121,9 @@ def add(store: Store, user_id: int, content_type: str, content: bytes, doc_type:
         raise Problem(422, "No blood test results were found in that file. Try a clear photo or PDF, or choose another document type.")
     if not rows and len(text.strip()) < 10:
         raise Problem(422, "No text could be read from that file. Handwriting is not supported; try a clear printed page.")
+    # Only medical documents are kept. This runs before anything is stored or passed to an AI.
+    if not medical.is_medical(text, known):
+        raise Problem(422, medical.REFUSAL)
     if doc_type == "auto":
         looks_prescribed = re.search(r"(?m)^\s*(Rx\b|(Tab|Cap|Syp|Inj)\.? )", text)
         doc_type = "blood" if rows else "prescription" if looks_prescribed else "other"
